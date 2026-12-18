@@ -1,28 +1,34 @@
 :root {
   color-scheme: light dark;
-  --bg: #fdfdfc;
-  --surface: #ffffff;
-  --text: #1c1f23;
-  --muted: #5f6b76;
-  --border: #dfe3e7;
-  --accent: #0b5cad;
+  /* Gruvbox Day — palette from gmk3 src/gmk3_app/gruvbox.rs & components/colors.rs */
+  --bg: #f6f2e7;
+  --surface: #faf7ef;
+  --text: #3a3733;
+  --muted: #797165;
+  --border: #d0c8b7;
+  --accent: #aa5e7a;
   --on-accent: #ffffff;
-  --accent-soft: #eef5fc;
-  --code-bg: #f2f4f6;
+  --accent-soft: #ffd8e4;
+  --on-accent-soft: #3b0a20;
+  --link: #387478;
+  --code-bg: #f1ece1;
   --max: 860px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111417;
-    --surface: #171b1f;
-    --text: #e6eaee;
-    --muted: #9aa6b2;
-    --border: #2b323a;
-    --accent: #8ab4f8;
-    --on-accent: #111417;
-    --accent-soft: #1a2635;
-    --code-bg: #1d2329;
+    /* Gruvbox Night — panel #171510, window #1a1812, stroke #322e25, fg #ebdbb2 */
+    --bg: #171510;
+    --surface: #1a1812;
+    --text: #ebdbb2;
+    --muted: #a89a84;
+    --border: #322e25;
+    --accent: #f7b3c8;
+    --on-accent: #541d33;
+    --accent-soft: #6e344b;
+    --on-accent-soft: #ffd8e4;
+    --link: #83a598;
+    --code-bg: #12110d;
   }
 }
 
@@ -62,7 +68,7 @@ body {
 }
 
 a {
-  color: var(--accent);
+  color: var(--link);
   text-underline-offset: 0.18em;
 }
 
@@ -208,7 +214,7 @@ li {
 .btn-examples {
   border-color: var(--accent);
   background: var(--accent-soft);
-  color: var(--accent);
+  color: var(--on-accent-soft);
   font-weight: 600;
 }
 
@@ -480,14 +486,14 @@ blockquote {
   color: var(--muted);
 }
 
-/* .gmk3 syntax highlighting — scopes mirror gmk3/editors/vscode/syntaxes/gmk3.tmLanguage.json (VS Code Dark+ palette) */
+/* .gmk3 syntax highlighting — scopes mirror gmk3/editors/vscode/syntaxes/gmk3.tmLanguage.json; colors follow GMK3's fixed Gruvbox Night editor palette */
 .code-card {
   margin: 20px 0;
   overflow: hidden;
-  border: 1px solid #2a3038;
+  border: 1px solid #3c3836;
   border-radius: 10px;
-  background: #161b22;
-  color: #d4d4d4;
+  background: #282828;
+  color: #ebdbb2;
 }
 
 .code-card figcaption {
@@ -497,19 +503,19 @@ blockquote {
   align-items: center;
   gap: 4px 14px;
   padding: 9px 15px;
-  border-bottom: 1px solid #2a3038;
-  background: #1c232b;
-  color: #9da7b3;
+  border-bottom: 1px solid #3c3836;
+  background: #32302f;
+  color: #a89984;
   font-size: 0.82rem;
 }
 
 .code-card figcaption code {
-  background: rgba(255, 255, 255, 0.08);
-  color: #e6edf3;
+  background: rgba(235, 219, 178, 0.1);
+  color: #ebdbb2;
 }
 
 .code-card figcaption a {
-  color: #8ab4f8;
+  color: #83a598;
 }
 
 .dsl-highlight {
@@ -518,8 +524,8 @@ blockquote {
   overflow-x: auto;
   border: 0;
   border-radius: 0;
-  background: #161b22;
-  color: #d4d4d4;
+  background: #282828;
+  color: #ebdbb2;
   tab-size: 2;
 }
 
@@ -538,25 +544,25 @@ blockquote {
   white-space: pre;
 }
 
-/* TextMate scope mapping */
+/* TextMate scope mapping — Gruvbox Night palette (gmk3 code editor & dark Palette) */
 .c-comment { color: #6a9955; font-style: italic; }
-.c-punct-section { color: #808080; }
-.c-keyword-section { color: #c586c0; }
-.c-section-name { color: #4ec9b0; }
-.c-punct-attr { color: #808080; }
-.c-attr-color { color: #e5c07b; }
-.c-attr-linestyle { color: #4ec9b0; }
-.c-attr-style { color: #c586c0; }
-.c-string { color: #ce9178; }
-.c-string-escape { color: #d7ba7d; }
-.c-property { color: #9cdcfe; }
-.c-operator { color: #d4d4d4; }
-.c-function { color: #dcdcaa; }
-.c-keyword { color: #c586c0; }
-.c-constant { color: #569cd6; }
-.c-number { color: #b5cea8; }
-.c-punct { color: #d4d4d4; }
-.c-identifier { color: #9cdcfe; }
+.c-punct-section { color: #928374; }
+.c-keyword-section { color: #f7b3c8; }
+.c-section-name { color: #59dee6; }
+.c-punct-attr { color: #a89984; }
+.c-attr-color { color: #f5db4d; }
+.c-attr-linestyle { color: #59dee6; }
+.c-attr-style { color: #ad70d1; }
+.c-string { color: #59b873; }
+.c-string-escape { color: #faa652; }
+.c-property { color: #8cc7fa; }
+.c-operator { color: #a89984; }
+.c-function { color: #a89984; }
+.c-keyword { color: #faa652; }
+.c-constant { color: #59dee6; }
+.c-number { color: #f2efe5; }
+.c-punct { color: #a89984; }
+.c-identifier { color: #ebdbb2; }
 
 .faq-item {
   margin: 22px 0;

@@ -135,7 +135,7 @@
 ### 4.4 语法高亮方案
 
 - 作用域参考 `E:\Project\Rust\gmk3\editors\vscode\syntaxes\gmk3.tmLanguage.json`：注释（`//`、`/* */`、整行 `#`）、分区头（`[document]`、`[geometry 名字]`、`[views 名字]`）、方法名、属性 `#`、颜色/线型/样式 token、属性键与 `=`、`view`/`active` 关键字、内置常量（XA/YA/INF/I/J）、数字、标点、Unicode 标识符、字符串与转义字符。
-- 生成方式：离线将每个示例转换为静态 `<span class="c-*">`；CSS 位于 `assets/style.css`，配色参考 VS Code Dark+；无 JavaScript。
+- 生成方式：离线将每个示例转换为静态 `<span class="c-*">`；CSS 位于 `assets/style.css`，配色参考 GMK3 固定的 Gruvbox Night 编辑器与暗色对象色板；无 JavaScript。
 - 校验要求：每个详情页去除标签后的源码文本必须与 `examples/<slug>.gmk3` 原文件逐字一致。
 
 ## 5. 历史页 `/history/`
