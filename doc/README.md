@@ -19,8 +19,8 @@
 ## 3. 当前状态（2026-12-18）
 
 - **静态站点已实现**：共 23 个页面（首页 `/`、GMK3 深页 `/gmk3/`、示例库 `/examples/`、19 个示例详情页 `/examples/<slug>/`、历史页 `/history/`），配套 `assets/style.css`、`robots.txt`、`sitemap.xml`、`llms.txt`。
-- **技术形态**：纯静态 HTML + 极少 CSS，无 JavaScript、无前端框架、无数据库、无图片 / 字体资源依赖；支持系统亮暗色与移动端流式排版；站内使用相对路径，外链使用 HTTPS。
-- **功能内容**：GMK3 定位、能力、架构、边界与路线图；GMK1 → GMK2 → GMK3 历史与归档；GMK3 仓库 `examples/` 现有全部 19 个 `.gmk3` 示例的完整源码与静态语法高亮。
+- **技术形态**：纯静态 HTML + 极少 CSS，无 JavaScript、无前端框架、无数据库、无字体 / 外部图片依赖；仅首页示例橱窗使用 6 张本地压缩截图（`assets/examples/`）；支持系统亮暗色与移动端流式排版；站内使用相对路径，外链使用 HTTPS。
+- **功能内容**：GMK3 定位、能力、架构、边界与路线图；GMK1 → GMK2 → GMK3 历史与归档；GMK3 仓库 `examples/` 现有全部 19 个 `.gmk3` 示例的完整源码与静态语法高亮；每个示例详情页内嵌 GMK3 在线版预览窗口（`?ex=<slug>.gmk3`）；首页首屏设示例图书馆主按钮与 CSS 流水线截图橱窗。
 - **语法高亮**：作用域参考 GMK3 仓库 `editors/vscode/syntaxes/gmk3.tmLanguage.json`（VS Code TextMate 语法），使用预生成静态 `<span>` + CSS（VS Code Dark+ 配色），无运行时高亮库。
 - **检索支持**：每页均有唯一 `title`、`description`、`canonical`、OG / Twitter 字段与 JSON-LD；包含 `WebSite`、`SoftwareApplication`、`FAQPage`、`CollectionPage` + `ItemList`、`SoftwareSourceCode`、`BreadcrumbList`；`sitemap.xml` 覆盖 23 个 URL，`llms.txt` 含站点事实与 19 个示例索引。
 - **已核对关键事实**：

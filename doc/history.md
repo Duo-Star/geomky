@@ -14,3 +14,5 @@
 - **文档目录整理**：将 `doc/` 调整为只保存开发历史、需求、计划与现状；移除页面文本草稿文件及其引用，页面文本直接由站点 HTML 维护。
 - **GitHub Pages 自动部署**：新增 `.github/workflows/pages.yml` 与 `CNAME`（`geomky.cloud`）；推送 `main` 或手动触发时，仅打包公开站点文件（`index.html`、`gmk3/`、`examples/`、`history/`、`assets/`、`robots.txt`、`sitemap.xml`、`llms.txt`、`CNAME`）并通过官方 Pages Actions 部署，排除 `doc/`、`.github/`、`.winc/` 等内部目录。
 - **Pages 首次配置修正**：移除 `actions/configure-pages@v5` 的 `enablement: true`（`GITHUB_TOKEN` 无法自动创建 Pages 站点，会报 `Resource not accessible by integration`）；改为在 GitHub 仓库 Settings → Pages → Source 手动选择 GitHub Actions 后，由每推送工作流正常部署。
+- **示例在线预览**：19 个示例详情页均加入“在线预览”区块，以原生 `<iframe>` 嵌入 `https://gmk3.mduo.cloud/?ex=<slug>.gmk3` 直接启动对应示例，并附新窗口打开链接；新增 `.example-embed` 响应式样式，保持无站点 JavaScript。
+- **首页示例入口强化**：首屏操作区新增“浏览示例图书馆（19 个）”按钮，并在其下加入示例图书馆橱窗卡片；从 GMK3 `doc/res/` 选取 6 张示例截图压缩为本地 `assets/examples/*.jpg`，用纯 CSS 横向流水线循环展示并链接到对应示例详情页，支持悬停/聚焦暂停与 `prefers-reduced-motion` 降级；同步更新文档中的资源约束表述。
