@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>射影几何｜GeoMKY 维基</title>
+  <meta name="description" content="射影几何研究在射影变换下保持不变的关联关系，用齐次坐标把无穷远点、平行、相切与复交点统一到同一个平面模型中。">
+  <link rel="canonical" href="https://geomky.cloud/wiki/projective-geometry/">
+  <meta name="theme-color" content="#f6f2e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171510" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="射影几何｜GeoMKY 维基">
+  <meta property="og:description" content="射影几何研究在射影变换下保持不变的关联关系，用齐次坐标把无穷远点、平行、相切与复交点统一到同一个平面模型中。">
+  <meta property="og:url" content="https://geomky.cloud/wiki/projective-geometry/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="射影几何｜GeoMKY 维基">
+  <meta name="twitter:description" content="射影几何研究在射影变换下保持不变的关联关系，用齐次坐标把无穷远点、平行、相切与复交点统一到同一个平面模型中。">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/wiki.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://geomky.cloud/wiki/projective-geometry/#article",
+      "headline": "射影几何",
+      "description": "射影几何研究在射影变换下保持不变的关联关系，用齐次坐标把无穷远点、平行、相切与复交点统一到同一个平面模型中。",
+      "url": "https://geomky.cloud/wiki/projective-geometry/",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-19",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "name": "GeoMKY 维基",
+        "url": "https://geomky.cloud/wiki/"
+      },
+      "keywords": "射影平面, 齐次坐标, 对偶, 圆锥曲线, 无穷远直线"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/wiki/projective-geometry/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://geomky.cloud/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "维基",
+          "item": "https://geomky.cloud/wiki/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "射影几何",
+          "item": "https://geomky.cloud/wiki/projective-geometry/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud 首页">GeoMKY</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../gmk3_doc/">文档</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../">维基</a>
+      <a href="../../history/">历史</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+      <span class="lang-switch" aria-label="语言"><span aria-current="true">中文</span> / <a href="../../en/" hreflang="en" lang="en">EN</a></span>
+    </nav>
+  </header>
+
+  <main id="main" class="wiki-main" data-wiki-root="../">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../">首页</a> / <a href="../">维基</a> / <span aria-current="page">射影几何</span>
+    </nav>
+
+    <article class="wiki-article">
+      <header class="wiki-article-head">
+        <p class="wiki-kicker">基础概念</p>
+        <h1>射影几何</h1>
+        <p class="lead">射影几何研究在射影变换下保持不变的关联关系，用齐次坐标把无穷远点、平行、相切与复交点统一到同一个平面模型中。</p>
+        <p class="wiki-meta">最后更新：2026-12-19</p>
+      </header>
+      <div class="wiki-content">
+<p><strong>射影几何</strong>是研究几何图形在射影变换下不变性质的几何分支。它关心的不是长度、角度和距离，而是点与直线的关联、交比、共线与共点等结构。在射影几何中，“两条平行直线相交于无穷远”不再是特例，而是统一模型中的自然结论。</p>
+
+<h2 id="projective-plane">射影平面与齐次坐标</h2>
+<p>实数或复数域上的射影平面 \(\mathbb{P}^2\) 可以由三维向量空间的一维子空间构成：非零向量 \(\mathbf{x}=(x,y,z)^{\mathsf T}\) 与任意非零标量倍 \(\lambda\mathbf{x}\) 表示同一个点。通常用齐次坐标记作</p>
+\[
+\mathbf{p} = (x:y:z), \qquad \lambda(x:y:z) = (\lambda x:\lambda y:\lambda z).
+\]
+<p>直线同样用三维坐标表示。若直线坐标为 \(\mathbf{l}=(a,b,c)^{\mathsf T}\)，则点 \(\mathbf{p}\) 在直线 \(\mathbf{l}\) 上的关联条件为</p>
+\[
+a x + b y + c z = 0, \qquad \mathbf{l}^{\mathsf T}\mathbf{p} = 0.
+\]
+<p>这种写法让点与直线处在完全对称的位置：两点 \(\mathbf{p},\mathbf{q}\) 确定直线 \(\mathbf{l}=\mathbf{p}\times\mathbf{q}\)，两直线 \(\mathbf{l},\mathbf{m}\) 确定交点 \(\mathbf{p}=\mathbf{l}\times\mathbf{m}\)。</p>
+
+<h2 id="affine-chart">仿射坐标与无穷远直线</h2>
+<p>当 \(z\neq 0\) 时，可以把点归一化为 \(z=1\)，得到仿射坐标</p>
+\[
+(X,Y) = \left(\frac{x}{z},\frac{y}{z}\right).
+\]
+<p>满足 \(z=0\) 的点构成<strong>无穷远直线</strong></p>
+\[
+l_\infty:\ z=0.
+\]
+<p>在射影平面中，两条平行直线 \(aX+bY+c_1=0\) 与 \(aX+bY+c_2=0\) 化为齐次方程后相减立即得到 \(z=0\)，它们的交点是一个无穷远点 \((-b:a:0)\)。这正是欧氏平行关系在射影模型中的统一表达。</p>
+
+<h2 id="duality">对偶与圆锥曲线</h2>
+<p>射影平面具有点—线对偶性：关于点的定理经过“点与直线互换、共线共点互换”即可得到对偶定理。例如帕斯卡定理与布利安桑定理就是一对经典对偶定理。</p>
+<p>圆锥曲线在射影平面中由二次齐次方程给出：</p>
+\[
+\mathbf{x}^{\mathsf T} Q \mathbf{x} = 0,
+\]
+<p>其中 \(Q\) 是 \(3\times 3\) 对称矩阵。椭圆、抛物线、双曲线在射影几何中不是三种完全不同的方程类型，而是同一条射影圆锥曲线与无穷远直线处于不同相对位置的结果。</p>
+
+<h2 id="complex-projective">复射影平面与统一处理</h2>
+<p>把系数域从实数扩展到复数，得到复射影平面 \(\mathbb{CP}^2\)。此时任意两条直线总有交点，直线与圆锥曲线按重数计算总有两个交点，而圆则统一通过无穷远直线上的两个<strong>虚圆点</strong> \(I\) 与 \(J\)。复交点、重合点、无穷远点和退化对象都可以作为合法几何对象继续参与后续构造。</p>
+
+<h2 id="gmk3">在 GeoMKY 3 中的体现</h2>
+<p>GeoMKY 3 的核心几何模型正是复射影平面 \(\mathbb{CP}^2\)：点用三维复齐次向量表示，直线用三维复协变向量表示，圆锥曲线用复对称矩阵表示；点、直线、圆锥曲线以及骈点、交叉直线等复合对象通过同一套线性代数统一处理。</p>
+<p class="wiki-note">延伸阅读：<a href="../extended-euclidean-plane/">扩展欧几里得平面</a>、<a href="../circular-points/">虚圆点</a>、<a href="../conic-sections/">圆锥曲线</a>。</p>
+      </div>
+      <footer class="wiki-article-foot">
+        <div class="wiki-tags" aria-label="条目标签"><a class="wiki-tag" href="../search/?q=射影平面">射影平面</a> <a class="wiki-tag" href="../search/?q=齐次坐标">齐次坐标</a> <a class="wiki-tag" href="../search/?q=对偶">对偶</a> <a class="wiki-tag" href="../search/?q=圆锥曲线">圆锥曲线</a> <a class="wiki-tag" href="../search/?q=无穷远直线">无穷远直线</a></div>
+      </footer>
+    </article>
+    <section class="wiki-related" aria-labelledby="related">
+      <h2 id="related">相关条目</h2>
+      <div class="wiki-related-grid">
+        <a class="wiki-related-card" href="../extended-euclidean-plane/"><strong>扩展欧几里得平面</strong><span>扩展欧几里得平面在普通欧氏平面的基础上加入无穷远点与无穷远直线，使平行线相交、直线的方向成为可操作的对象。</span></a>
+        <a class="wiki-related-card" href="../circular-points/"><strong>虚圆点</strong><span>虚圆点是无穷远直线上的两个复点 I 与 J，所有圆都经过它们，是复射影几何中统一处理圆与圆锥曲线的关键对象。</span></a>
+        <a class="wiki-related-card" href="../conic-sections/"><strong>圆锥曲线</strong><span>圆锥曲线由二次齐次方程定义，在射影平面中统一了椭圆、抛物线、双曲线与退化情形，是 GeoMKY 3 的核心研究对象。</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="页脚导航">
+      <a href="../../">首页</a>
+      <a href="../">维基</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../../gmk3_doc/">GMK3 文档</a>
+      <a href="../../history/">历史与归档</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 在线版</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 源码</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 归档仓库</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 归档仓库</a>
+    </nav>
+    <p>geomky.cloud 是 GeoMKY 系列的官方信息源，由 Duo / Duo-Star 维护。最后更新：2026-12-19。</p>
+    <p>维基内容采用中文编写，遵循 MIT 许可证；具体条款以仓库 <code>LICENSE</code> 为准。</p>
+  </footer>
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <script defer src="../../assets/wiki.js"></script>
+</body>
+</html>

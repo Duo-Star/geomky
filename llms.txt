@@ -40,6 +40,16 @@ Canonical: https://geomky.cloud/
 - [投掷代数计算器](https://geomky.cloud/examples/calculate/): 投掷代数计算器：七个图表分别实现与非、加法、取负、减法、乘法、倒数、除法，只使用点、直线与无穷远结构以及射影关联与调和构造。（7 个图表、170 条构造语句） · [English](https://geomky.cloud/en/examples/calculate/)
 - [无聊：大规模构图压力示例](https://geomky.cloud/examples/boring/): 压力与图案测试示例：包含“线线”“星星”“坏苹果”三个几何图表与七千余条构造语句，用来展示大规模圆锥曲线与点线场景的加载和绘制。（3 个图表、7434 条构造语句） · [English](https://geomky.cloud/en/examples/boring/)
 
+
+## GeoMKY Wiki (Chinese)
+
+- [维基首页](https://geomky.cloud/wiki/): 可搜索资料库，当前收录射影几何、圆锥曲线等 4 个中文条目。
+- [搜索](https://geomky.cloud/wiki/search/): 客户端全文搜索入口（标题、摘要、标签、小标题与正文）。
+- [射影几何](https://geomky.cloud/wiki/projective-geometry/): 射影平面、齐次坐标、无穷远直线、对偶与复射影平面。
+- [扩展欧几里得平面](https://geomky.cloud/wiki/extended-euclidean-plane/): 欧氏平面加入无穷远点与无穷远直线后的统一模型。
+- [虚圆点](https://geomky.cloud/wiki/circular-points/): 无穷远直线上的复点 I 与 J，所有圆共同经过的虚圆点。
+- [圆锥曲线](https://geomky.cloud/wiki/conic-sections/): 二次齐次方程、射影分类、极线极点、切线与五点定曲线。
+
 ## Key facts — GeoMKY 3 (GMK3)
 
 - Definition: 基于复齐次坐标与射影视角的交互式几何构造与可视化软件，专为圆锥曲线、射影几何与经典几何设计。

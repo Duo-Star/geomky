@@ -1,0 +1,68 @@
+---
+title: 圆锥曲线
+slug: conic-sections
+category: 几何对象
+tags: 二次曲线, 圆锥曲线, 极线, 极点, 切线, 二次型
+aliases: Conic Sections, Conic, 二次曲线
+summary: 圆锥曲线由二次齐次方程定义，在射影平面中统一了椭圆、抛物线、双曲线与退化情形，是 GeoMKY 3 的核心研究对象。
+updated: 2026-12-19
+order: 4
+related: projective-geometry, circular-points, extended-euclidean-plane
+---
+<p><strong>圆锥曲线</strong>（conic section，简称 conic）是平面上由二次方程定义的曲线。在射影几何与复射影平面中，椭圆、抛物线、双曲线以及退化情形统一为同一类几何对象，可以用对称矩阵和线性代数进行构造与求交。</p>
+
+<h2 id="equation">二次方程与矩阵表示</h2>
+<p>在欧氏坐标 \((x,y)\) 下，圆锥曲线的一般方程为</p>
+\[
+Ax^2+Bxy+Cy^2+Dx+Ey+F=0.
+\]
+<p>引入齐次坐标 \(\mathbf{x}=(x:y:z)\) 后，可以统一写成</p>
+\[
+\mathbf{x}^{\mathsf T} Q \mathbf{x}=0,
+\]
+<p>其中 \(Q\) 是 \(3\times 3\) 复对称矩阵：</p>
+\[
+Q=\begin{pmatrix}
+A & B/2 & D/2\\
+B/2 & C & E/2\\
+D/2 & E/2 & F
+\end{pmatrix}, \qquad Q^{\mathsf T}=Q.
+\]
+<p>当 \(\det Q\neq 0\) 时，圆锥曲线是非退化的；当 \(\det Q=0\) 时出现退化情形，例如两条直线、重合直线或点。</p>
+
+<h2 id="projective-classification">射影分类</h2>
+<p>在射影平面中，非退化圆锥曲线没有欧氏意义下的三种本质类型差异，它们都与无穷远直线 \(z=0\) 的相交情况有关：</p>
+<ul>
+  <li><strong>椭圆</strong>：与无穷远直线没有实交点（在复射影平面中交于两个共轭复点）；</li>
+  <li><strong>抛物线</strong>：与无穷远直线相切于一个点；</li>
+  <li><strong>双曲线</strong>：与无穷远直线相交于两个不同的实点，对应两条渐近方向。</li>
+</ul>
+<p>因此同一圆锥曲线在参数连续变化时，可以在椭圆、抛物线、双曲线与退化情形之间连续过渡，而不需要切换对象类型。</p>
+
+<h2 id="polarity">极线、极点与切线</h2>
+<p>对于非退化圆锥曲线 \(Q\)，点 \(\mathbf{p}\) 的<strong>极线</strong>为</p>
+\[
+\mathbf{l} = Q\mathbf{p},
+\]
+<p>反过来直线 \(\mathbf{l}\) 的<strong>极点</strong>为 \(\mathbf{p}\propto Q^{-1}\mathbf{l}\)。当点 \(\mathbf{p}\) 在圆锥曲线上时，其极线正是该点处的切线；因此切线、极线与极点可以用同一个线性公式处理，不需要区分点在曲线内、上、外。</p>
+<p>直线 \(\mathbf{l}\) 与圆锥曲线相切的条件也可以直接用对偶二次型表示：</p>
+\[
+\mathbf{l}^{\mathsf T} Q^{-1}\mathbf{l}=0.
+\]
+<p>对偶圆锥曲线因此由 \(Q^{-1}\) 描述，点与线的对偶关系在这里体现为 \(Q\) 与 \(Q^{-1}\) 的对称。</p>
+
+<h2 id="determining-conics">由几何条件确定圆锥曲线</h2>
+<p>五个点（在一般位置下）唯一确定一条圆锥曲线。射影几何还提供多种由混合条件确定圆锥曲线的方法：</p>
+<ul>
+  <li>四点加一点处的切线；</li>
+  <li>三点加两点处的切线；</li>
+  <li>中心加曲线上三点；</li>
+  <li>中心、一点及其切线，再加另一点；</li>
+  <li>两点与切线交点或两条切线确定抛物线；</li>
+  <li>四条切线与一个切点（对偶形式）。</li>
+</ul>
+<p>这些方法在 GeoMKY 3 中都有对应的注册构造方法，配套示例可在<a href="../../examples/">示例库</a>中查看。</p>
+
+<h2 id="gmk3">在 GeoMKY 3 中的体现</h2>
+<p>GeoMKY 3 用复对称矩阵表示圆锥曲线，支持五点定曲线、极线极点、切线、焦点准线、渐近线、共轭关系等构造。直线与圆锥曲线求交返回一个<strong>骈点</strong>整体，两个交点可能是实的、虚的或重合的；下游构造直接引用这个整体，避免交点顺序跳变或对象消失。</p>
+<p class="wiki-note">延伸阅读：<a href="../projective-geometry/">射影几何</a>、<a href="../circular-points/">虚圆点</a>、<a href="../extended-euclidean-plane/">扩展欧几里得平面</a>。</p>

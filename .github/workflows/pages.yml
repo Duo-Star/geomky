@@ -29,10 +29,11 @@ jobs:
           rm -rf _site
           mkdir -p _site
           cp index.html robots.txt sitemap.xml llms.txt CNAME _site/
-          cp -R assets gmk3_doc examples history en _site/
+          cp -R assets gmk3_doc examples history en wiki _site/
           test -f _site/index.html
           test -f _site/gmk3_doc/index.html
           test -f _site/en/index.html
+          test -f _site/wiki/index.html
           test -f _site/examples/index.html
           test -f _site/history/index.html
           test -f _site/assets/style.css

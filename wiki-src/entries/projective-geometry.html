@@ -1,0 +1,49 @@
+---
+title: 射影几何
+slug: projective-geometry
+category: 基础概念
+tags: 射影平面, 齐次坐标, 对偶, 圆锥曲线, 无穷远直线
+aliases: Projective Geometry, 射影空间, 复射影平面
+summary: 射影几何研究在射影变换下保持不变的关联关系，用齐次坐标把无穷远点、平行、相切与复交点统一到同一个平面模型中。
+updated: 2026-12-19
+order: 1
+related: extended-euclidean-plane, circular-points, conic-sections
+---
+<p><strong>射影几何</strong>是研究几何图形在射影变换下不变性质的几何分支。它关心的不是长度、角度和距离，而是点与直线的关联、交比、共线与共点等结构。在射影几何中，“两条平行直线相交于无穷远”不再是特例，而是统一模型中的自然结论。</p>
+
+<h2 id="projective-plane">射影平面与齐次坐标</h2>
+<p>实数或复数域上的射影平面 \(\mathbb{P}^2\) 可以由三维向量空间的一维子空间构成：非零向量 \(\mathbf{x}=(x,y,z)^{\mathsf T}\) 与任意非零标量倍 \(\lambda\mathbf{x}\) 表示同一个点。通常用齐次坐标记作</p>
+\[
+\mathbf{p} = (x:y:z), \qquad \lambda(x:y:z) = (\lambda x:\lambda y:\lambda z).
+\]
+<p>直线同样用三维坐标表示。若直线坐标为 \(\mathbf{l}=(a,b,c)^{\mathsf T}\)，则点 \(\mathbf{p}\) 在直线 \(\mathbf{l}\) 上的关联条件为</p>
+\[
+a x + b y + c z = 0, \qquad \mathbf{l}^{\mathsf T}\mathbf{p} = 0.
+\]
+<p>这种写法让点与直线处在完全对称的位置：两点 \(\mathbf{p},\mathbf{q}\) 确定直线 \(\mathbf{l}=\mathbf{p}\times\mathbf{q}\)，两直线 \(\mathbf{l},\mathbf{m}\) 确定交点 \(\mathbf{p}=\mathbf{l}\times\mathbf{m}\)。</p>
+
+<h2 id="affine-chart">仿射坐标与无穷远直线</h2>
+<p>当 \(z\neq 0\) 时，可以把点归一化为 \(z=1\)，得到仿射坐标</p>
+\[
+(X,Y) = \left(\frac{x}{z},\frac{y}{z}\right).
+\]
+<p>满足 \(z=0\) 的点构成<strong>无穷远直线</strong></p>
+\[
+l_\infty:\ z=0.
+\]
+<p>在射影平面中，两条平行直线 \(aX+bY+c_1=0\) 与 \(aX+bY+c_2=0\) 化为齐次方程后相减立即得到 \(z=0\)，它们的交点是一个无穷远点 \((-b:a:0)\)。这正是欧氏平行关系在射影模型中的统一表达。</p>
+
+<h2 id="duality">对偶与圆锥曲线</h2>
+<p>射影平面具有点—线对偶性：关于点的定理经过“点与直线互换、共线共点互换”即可得到对偶定理。例如帕斯卡定理与布利安桑定理就是一对经典对偶定理。</p>
+<p>圆锥曲线在射影平面中由二次齐次方程给出：</p>
+\[
+\mathbf{x}^{\mathsf T} Q \mathbf{x} = 0,
+\]
+<p>其中 \(Q\) 是 \(3\times 3\) 对称矩阵。椭圆、抛物线、双曲线在射影几何中不是三种完全不同的方程类型，而是同一条射影圆锥曲线与无穷远直线处于不同相对位置的结果。</p>
+
+<h2 id="complex-projective">复射影平面与统一处理</h2>
+<p>把系数域从实数扩展到复数，得到复射影平面 \(\mathbb{CP}^2\)。此时任意两条直线总有交点，直线与圆锥曲线按重数计算总有两个交点，而圆则统一通过无穷远直线上的两个<strong>虚圆点</strong> \(I\) 与 \(J\)。复交点、重合点、无穷远点和退化对象都可以作为合法几何对象继续参与后续构造。</p>
+
+<h2 id="gmk3">在 GeoMKY 3 中的体现</h2>
+<p>GeoMKY 3 的核心几何模型正是复射影平面 \(\mathbb{CP}^2\)：点用三维复齐次向量表示，直线用三维复协变向量表示，圆锥曲线用复对称矩阵表示；点、直线、圆锥曲线以及骈点、交叉直线等复合对象通过同一套线性代数统一处理。</p>
+<p class="wiki-note">延伸阅读：<a href="../extended-euclidean-plane/">扩展欧几里得平面</a>、<a href="../circular-points/">虚圆点</a>、<a href="../conic-sections/">圆锥曲线</a>。</p>

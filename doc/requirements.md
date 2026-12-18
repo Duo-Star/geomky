@@ -24,7 +24,7 @@ GeoMKY 系列已经历三代：
 - 不做通用课件平台、函数绘图器或 CAS 产品介绍站。
 - 不做在线版功能复刻；官网只负责说明、示例展示与导流。
 - 不把官网做成博客、论坛或文档全文镜像。
-- 不引入前端框架、数据库、账号、评论、分析弹窗、JavaScript 或重 CSS 动效。
+- 非维基页面不引入 JavaScript；维基页面仅使用本地原生 JS 实现搜索与 KaTeX 公式渲染。全站不引入前端框架、数据库、账号、评论、分析弹窗或重 CSS 动效。
 - 不宣称 GMK3 已具备内置 AI 助手、自动定理证明、3D 作图，或已上线 PNG / SVG / PDF 图片文件导出、保存与下载入口。
 
 ## 2. 受众
@@ -41,7 +41,7 @@ GeoMKY 系列已经历三代：
 
 ## 3. 信息架构与导航
 
-站点共 46 个页面（23 个中文 + 23 个英文镜像页），已全部实现；任意页面可通过主导航、面包屑或正文在两次点击内到达。中文位于根路径，英文位于 `/en/` 下对应路径；语言切换由右上角“中文 / EN”链接完成，不使用 JavaScript，也不按浏览器语言自动跳转：
+站点共 52 个页面（中文 23 页 + 英文镜像 23 页 + 维基 6 页：首页、搜索页与 4 个条目），已全部实现；任意页面可通过主导航、面包屑或正文在两次点击内到达。中文位于根路径，英文位于 `/en/` 下对应路径，维基目前仅中文位于 `/wiki/`；语言切换由右上角“中文 / EN”链接完成（维基页 EN 暂链到英文首页），不按浏览器语言自动跳转：
 
 ```
 /                       首页：定位、速览、示例橱窗、核心能力、进展与边界、历史入口、分发入口、作者卡片、FAQ、English Quick Facts
@@ -50,9 +50,10 @@ GeoMKY 系列已经历三代：
 /examples/<slug>/       19 个示例详情页：说明、在线预览、结构统计、所用方法、完整高亮源码、前后导航
 /history/               历史页：GMK1 → GMK2 → GMK3，三代对照、继承与取舍、归档仓库与旧版归档入口
 /en/                    以上全部页面的英文镜像：/en/、/en/gmk3_doc/、/en/examples/、/en/examples/<slug>/、/en/history/
+/wiki/                  中文维基中心：可搜索资料库首页、/wiki/search/ 搜索页与 /wiki/<slug>/ 条目
 ```
 
-- **顶部导航**：`文档` / `示例库` / `历史` / `在线体验`（外链 GMK3） / `GitHub`（外链 GMK3 仓库） / 语言切换（中文页链到当前页 `/en/...` 对应版本，英文页链回中文对应版本；当前语言用 `aria-current` 标记）。
+- **顶部导航**：`文档` / `示例库` / `维基` / `历史` / `在线体验`（外链 GMK3） / `GitHub`（外链 GMK3 仓库） / 语言切换（英文页为 `Docs / Examples / Wiki / History / Try Online / GitHub`）（中文页链到当前页 `/en/...` 对应版本，英文页链回中文对应版本；当前语言用 `aria-current` 标记）。
 - **面包屑**：内页为 `首页 / 当前页` 或 `首页 / 示例库 / 示例标题`（英文页为 `Home / Examples / Title` 等），其中“首页”链接回对应语言首页；正文也包含回首页链接。
 - **正文内链**：首页链接到 `/gmk3_doc/`、`/examples/` 与 `/history/`；GMK3 文档与首页链接到示例库；示例详情页提供返回示例库、上一个/下一个示例与 GitHub 原文件链接；英文页链接保持在同一英文子树内。
 - **页脚**：维护者署名 Duo / Duo-Star、首页 / 示例库 / GMK3 文档 / 历史页导航、GMK3 在线入口、三个 GitHub 仓库、最后更新日期、许可证说明（GMK1 Apache-2.0；GMK2、GMK3 MIT，指向仓库 LICENSE）。
@@ -117,6 +118,14 @@ GeoMKY 系列已经历三代：
 - 语法高亮作用域参考 `editors/vscode/syntaxes/gmk3.tmLanguage.json` 的 TextMate 语法，使用预生成静态 HTML `<span>` + CSS，无 JavaScript；关闭 CSS 后仍显示完整原始文本。
 - 首页、GMK3 深页、主导航与页脚均需有示例库入口；首页首屏需有显著的示例图书馆按钮与 CSS 流水线截图橱窗（悬停/聚焦暂停，`prefers-reduced-motion` 下静止展示，无 JavaScript）；首页需有指向作者个人网站 `https://www.mduo.cloud/` 的头像入口卡片。
 
+### 5.5 维基中心要求
+
+- 维基中心位于 `/wiki/`，当前仅中文；收录射影几何、扩展欧几里得平面、虚圆点、圆锥曲线等条目，规模规划为几十到上百条。
+- 条目内容源位于 `wiki-src/entries/`（front matter + HTML 正文），由 `python3 scripts/build_wiki.py` 生成 `wiki/<slug>/index.html`、`wiki/index.html`、`wiki/search/index.html` 与 `wiki/search-index.json`；不手动修改生成产物。
+- 每个条目包含标题、摘要、分类、标签、别名、更新日期、相关条目与正文；正文支持 LaTeX 公式，由本地 KaTeX 在浏览器端渲染，无外部 CDN。
+- 搜索为纯前端静态索引搜索，覆盖标题、别名、标签、小标题、摘要与正文，支持多关键词、结果排序、高亮、URL `?q=` 分享、空结果提示与索引加载失败提示；搜索页设置 `noindex,follow`。
+- 维基条目与首页可被搜索引擎收录：独立 `title` / `description` / `canonical`、`Article` / `CollectionPage` + `ItemList` / `BreadcrumbList` JSON-LD，维基首页含 `WebSite` + `SearchAction`。
+
 ## 6. 搜索引擎与 AI 检索要求
 
 ### 6.1 基本原则
@@ -138,7 +147,7 @@ GeoMKY 系列已经历三代：
 ### 6.3 站点级要求（已实现）
 
 - `robots.txt`：允许所有搜索与 AI 抓取器访问公开内容（显式允许常见 AI 抓取器并保留通配允许），不使用 `noai`；声明 sitemap 地址。
-- `sitemap.xml`：覆盖全部 46 个页面（23 个中文 + 23 个英文 `/en/` 镜像），带 `lastmod` 与 `xhtml:link` 中英文 `hreflang` alternate。
+- `sitemap.xml`：覆盖 51 个可索引页面（46 个中英文页面带 `xhtml:link` 中英文 `hreflang` alternate + 维基首页与 4 个条目），带 `lastmod`；维基搜索页 `noindex` 不收录。
 - JSON-LD：
   - `WebSite`：站点名、URL、描述；
   - `SoftwareApplication`（GMK3）：名称、类别、操作系统、URL、`applicationUrl`、GitHub `sameAs`、MIT 许可证、版本；
@@ -147,7 +156,7 @@ GeoMKY 系列已经历三代：
   - `SoftwareSourceCode`：每个示例详情页；
   - `BreadcrumbList`：所有内页面包屑。
 - `llms.txt`：站点根提供 Markdown 索引，列出中英文栏目页、19 个示例的中英文链接与摘要、关键事实、边界与更新日期，与页面同步。
-- 仅首页示例橱窗使用本地压缩截图；不设置登录墙、验证码、noscript 空白页、自动播放媒体；无 JavaScript。
+- 仅首页示例橱窗使用本地压缩截图；不设置登录墙、验证码、noscript 空白页、自动播放媒体；非维基页面无 JavaScript，维基使用本地原生 JS 与本地 KaTeX，无外部 CDN。
 
 ### 6.4 反模式
 
@@ -159,7 +168,7 @@ GeoMKY 系列已经历三代：
 ## 7. 技术与呈现约束
 
 - 纯静态站点，规范域名为 `https://geomky.cloud/`；支持 GitHub Pages 与 Vercel 两种静态托管，两者均只发布公开站点文件；不依赖数据库、服务端或运行时框架。
-- 语义化 HTML + 极少 CSS；无 JavaScript；关闭 CSS 后仍可读、可导航、链接可用；语法高亮依赖静态 `<span>`，关闭 CSS 后仍显示完整原始 `.gmk3` 文本；亮 / 暗主题采用 Gruvbox 风格，配色参考 GMK3 内部 Gruvbox 主题与代码编辑器。
+- 语义化 HTML + 极少 CSS；非维基页面无 JavaScript，维基页面仅使用本地原生 JS（搜索 + KaTeX）并提供 `<noscript>` 搜索提示；关闭 CSS / JS 后内容仍可读、可导航、链接可用；语法高亮依赖静态 `<span>`，关闭 CSS 后仍显示完整原始 `.gmk3` 文本；亮 / 暗主题采用 Gruvbox 风格，配色参考 GMK3 内部 Gruvbox 主题与代码编辑器。
 - 英文非代码字体使用本地 Jost 可变字体（`assets/fonts/Jost-Variable.ttf`，`font-display: swap`，附 `OFL-Jost.txt` 许可证）；中文回退系统字体，代码保持系统等宽字体；除首页示例橱窗的本地压缩截图外无其他图片资源请求；响应式流式排版，宽表格可横向滚动，320–400px 宽度可读。
 - 基本可访问性：颜色对比、可见焦点、跳到正文链接、语义标签、`lang`、标题层级；可横向滚动代码块支持键盘聚焦。
 - 性能目标：首屏纯文本为主，本地 Jost 字体使用 `font-display: swap`，无脚本、无远程字体与大图；大示例页（`boring.gmk3`）仅在其自身页面加载。
@@ -188,9 +197,9 @@ GeoMKY 系列已经历三代：
 
 ### 技术 / 检索
 
-- [x] 无 JavaScript；禁用 CSS / JS 后内容完整可读。
+- [x] 非维基页面无 JavaScript；维基仅本地原生 JS（搜索 + KaTeX）并提供 noscript 提示；禁用 CSS / JS 后核心内容完整可读。
 - [x] 每页 title / description / canonical / OG / Twitter 字段完成。
-- [x] `robots.txt`、`sitemap.xml`（23 URL）、JSON-LD 本地校验通过，FAQ 文本与 JSON-LD 一致；`llms.txt` 覆盖全部页面与示例。
+- [x] `robots.txt`、`sitemap.xml`（51 URL）、JSON-LD 本地校验通过，FAQ 文本与 JSON-LD 一致；`llms.txt` 覆盖全部页面、示例与维基条目。
 - [x] 初始 HTML（纯静态）包含全部核心事实与 19 个示例完整源码。
 - [x] 响应式排版，宽表格与代码块可横向滚动。
 - [ ] 部署后运行 Lighthouse（移动端）复测 SEO / 无障碍 / 最佳实践 / 性能。
@@ -217,4 +226,4 @@ GeoMKY 系列已经历三代：
 
 ## 10. 当前范围
 
-纯静态站点已实现：23 个 HTML 页面、`assets/style.css`、`robots.txt`、`sitemap.xml`、`llms.txt`，并通过本地一致性校验。仍不引入构建框架、JavaScript、数据库或服务端运行时。
+静态站点已实现：52 个 HTML 页面（中英文主站 + 维基中心）、`assets/style.css`、`assets/wiki.css`、`assets/wiki.js`、本地 KaTeX、`robots.txt`、`sitemap.xml`、`llms.txt`，并通过本地一致性校验。仍不引入前端框架、数据库或服务端运行时；维基由 `scripts/build_wiki.py` 离线生成静态页面与搜索索引。

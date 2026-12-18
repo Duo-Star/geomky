@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>扩展欧几里得平面｜GeoMKY 维基</title>
+  <meta name="description" content="扩展欧几里得平面在普通欧氏平面的基础上加入无穷远点与无穷远直线，使平行线相交、直线的方向成为可操作的对象。">
+  <link rel="canonical" href="https://geomky.cloud/wiki/extended-euclidean-plane/">
+  <meta name="theme-color" content="#f6f2e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171510" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="扩展欧几里得平面｜GeoMKY 维基">
+  <meta property="og:description" content="扩展欧几里得平面在普通欧氏平面的基础上加入无穷远点与无穷远直线，使平行线相交、直线的方向成为可操作的对象。">
+  <meta property="og:url" content="https://geomky.cloud/wiki/extended-euclidean-plane/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="扩展欧几里得平面｜GeoMKY 维基">
+  <meta name="twitter:description" content="扩展欧几里得平面在普通欧氏平面的基础上加入无穷远点与无穷远直线，使平行线相交、直线的方向成为可操作的对象。">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/wiki.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://geomky.cloud/wiki/extended-euclidean-plane/#article",
+      "headline": "扩展欧几里得平面",
+      "description": "扩展欧几里得平面在普通欧氏平面的基础上加入无穷远点与无穷远直线，使平行线相交、直线的方向成为可操作的对象。",
+      "url": "https://geomky.cloud/wiki/extended-euclidean-plane/",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-19",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "name": "GeoMKY 维基",
+        "url": "https://geomky.cloud/wiki/"
+      },
+      "keywords": "欧几里得平面, 无穷远直线, 齐次坐标, 平行线, 射影平面"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/wiki/extended-euclidean-plane/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://geomky.cloud/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "维基",
+          "item": "https://geomky.cloud/wiki/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "扩展欧几里得平面",
+          "item": "https://geomky.cloud/wiki/extended-euclidean-plane/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud 首页">GeoMKY</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../gmk3_doc/">文档</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../">维基</a>
+      <a href="../../history/">历史</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+      <span class="lang-switch" aria-label="语言"><span aria-current="true">中文</span> / <a href="../../en/" hreflang="en" lang="en">EN</a></span>
+    </nav>
+  </header>
+
+  <main id="main" class="wiki-main" data-wiki-root="../">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../">首页</a> / <a href="../">维基</a> / <span aria-current="page">扩展欧几里得平面</span>
+    </nav>
+
+    <article class="wiki-article">
+      <header class="wiki-article-head">
+        <p class="wiki-kicker">基础概念</p>
+        <h1>扩展欧几里得平面</h1>
+        <p class="lead">扩展欧几里得平面在普通欧氏平面的基础上加入无穷远点与无穷远直线，使平行线相交、直线的方向成为可操作的对象。</p>
+        <p class="wiki-meta">最后更新：2026-12-19</p>
+      </header>
+      <div class="wiki-content">
+<p><strong>扩展欧几里得平面</strong>（extended Euclidean plane）是在普通欧氏平面的基础上，为每个方向补充一个无穷远点，并把这些无穷远点收集成一条无穷远直线所得到的平面模型。它保留了欧氏平面的度量与直观，同时消除了“平行线没有交点”的分支。</p>
+
+<h2 id="construction">构造方式</h2>
+<p>从欧氏平面 \(\mathbb{R}^2\) 出发：</p>
+<ul>
+  <li>为每一组平行直线对应的方向添加一个<strong>无穷远点</strong>（理想点）；</li>
+  <li>所有无穷远点组成一条<strong>无穷远直线</strong> \(l_\infty\)；</li>
+  <li>欧氏平面中的点称为有限点，与无穷远点一起构成扩展欧几里得平面。</li>
+</ul>
+<p>扩展欧几里得平面是实射影平面的一部分：它保留了实射影平面中的实点，但还没有加入复点；继续加入<strong>虚圆点</strong>等复对象后，就得到更完整的复射影平面模型。</p>
+
+<h2 id="homogeneous">齐次坐标表示</h2>
+<p>用齐次坐标 \((x:y:z)\) 表示平面上的点：</p>
+\[
+(x:y:z)\ \longleftrightarrow\ \left(\frac{x}{z},\frac{y}{z}\right)\quad (z\neq 0).
+\]
+<p>当 \(z=0\) 时得到无穷远点 \((x:y:0)\)，非零向量 \((x,y)\) 的方向决定该点；也就是说，\((x:y:0)\) 与 \((-x:-y:0)\) 表示同一个无穷远点。所有满足 \(z=0\) 的点构成无穷远直线：</p>
+\[
+l_\infty:\ z=0.
+\]
+<p>欧氏平面中的直线 \(aX+bY+c=0\) 在齐次坐标下写作</p>
+\[
+a x + b y + c z = 0.
+\]
+<p>它的无穷远点是 \((-b:a:0)\)，只由直线方向 \((a,b)\) 决定。</p>
+
+<h2 id="parallel-lines">平行线的统一</h2>
+<p>两条直线
+\[
+l_1:\ a x+b y+c_1 z=0,\qquad l_2:\ a x+b y+c_2 z=0
+\]
+在 \(c_1\neq c_2\) 时是欧氏平面中的平行线。两式相减得 \((c_1-c_2)z=0\)，即 \(z=0\)，再代回得到 \(a x+b y=0\)。因此它们的交点为</p>
+\[
+l_1\cap l_2 = (-b:a:0),
+\]
+<p>恰好是它们共同方向上的无穷远点。这样“平行线相交于无穷远”和“非平行线相交于有限点”可以使用同一个求交公式，不再需要特殊判断。</p>
+
+<h2 id="conics">与圆锥曲线的关系</h2>
+<p>圆锥曲线在扩展欧几里得平面中按与无穷远直线的相交情况分类：</p>
+<ul>
+  <li><strong>椭圆</strong>：与无穷远直线没有实交点；</li>
+  <li><strong>抛物线</strong>：与无穷远直线相切于一个无穷远点；</li>
+  <li><strong>双曲线</strong>：与无穷远直线相交于两个不同的实无穷远点，这两个点给出双曲线的两条渐近方向。</li>
+</ul>
+<p>把平面进一步复化为复射影平面后，无穷远直线上还会出现两个虚圆点，圆也统一被描述为通过这两个虚点的圆锥曲线。</p>
+
+<h2 id="gmk3">在 GeoMKY 3 中的体现</h2>
+<p>GeoMKY 3 使用复射影平面作为统一工作空间，因此扩展欧几里得平面中的有限点、无穷远点和无穷远直线都可以直接作为对象显示、拾取与构造。画布可以在射影视角下平移、缩放、倾斜和旋转，从而把无穷远直线直接放进视野。</p>
+<p class="wiki-note">延伸阅读：<a href="../projective-geometry/">射影几何</a>、<a href="../circular-points/">虚圆点</a>、<a href="../conic-sections/">圆锥曲线</a>。</p>
+      </div>
+      <footer class="wiki-article-foot">
+        <div class="wiki-tags" aria-label="条目标签"><a class="wiki-tag" href="../search/?q=欧几里得平面">欧几里得平面</a> <a class="wiki-tag" href="../search/?q=无穷远直线">无穷远直线</a> <a class="wiki-tag" href="../search/?q=齐次坐标">齐次坐标</a> <a class="wiki-tag" href="../search/?q=平行线">平行线</a> <a class="wiki-tag" href="../search/?q=射影平面">射影平面</a></div>
+      </footer>
+    </article>
+    <section class="wiki-related" aria-labelledby="related">
+      <h2 id="related">相关条目</h2>
+      <div class="wiki-related-grid">
+        <a class="wiki-related-card" href="../projective-geometry/"><strong>射影几何</strong><span>射影几何研究在射影变换下保持不变的关联关系，用齐次坐标把无穷远点、平行、相切与复交点统一到同一个平面模型中。</span></a>
+        <a class="wiki-related-card" href="../circular-points/"><strong>虚圆点</strong><span>虚圆点是无穷远直线上的两个复点 I 与 J，所有圆都经过它们，是复射影几何中统一处理圆与圆锥曲线的关键对象。</span></a>
+        <a class="wiki-related-card" href="../conic-sections/"><strong>圆锥曲线</strong><span>圆锥曲线由二次齐次方程定义，在射影平面中统一了椭圆、抛物线、双曲线与退化情形，是 GeoMKY 3 的核心研究对象。</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="页脚导航">
+      <a href="../../">首页</a>
+      <a href="../">维基</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../../gmk3_doc/">GMK3 文档</a>
+      <a href="../../history/">历史与归档</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 在线版</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 源码</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 归档仓库</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 归档仓库</a>
+    </nav>
+    <p>geomky.cloud 是 GeoMKY 系列的官方信息源，由 Duo / Duo-Star 维护。最后更新：2026-12-19。</p>
+    <p>维基内容采用中文编写，遵循 MIT 许可证；具体条款以仓库 <code>LICENSE</code> 为准。</p>
+  </footer>
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <script defer src="../../assets/wiki.js"></script>
+</body>
+</html>
