@@ -1,0 +1,65 @@
+---
+title: 叉线·三点 · x_d3_d_d_d
+slug: x_d3_d_d_d
+category: 构造方法 · 骈点与叉线
+aliases: x_d3_d_d_d, CrossLine from center and two points, 叉线·三点
+tags: 构造方法, 叉线, 叉线·三点, 复生量
+summary: 以第一点为中心、分别过第二与第三点的两条直线组成叉线。
+updated: 2026-12-19
+order: 2300
+related: cross-line, construction-methods
+---
+<p><strong>叉线·三点</strong>（<code>x_d3_d_d_d</code>）：以第一点为中心、分别过第二与第三点的两条直线组成叉线。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>给定中心点 \(O\) 与两个点 \(P,Q\)，构造</p>
+\[
+X=\{O P,\ O Q\}=\{O\times P,\ O\times Q\}.
+\]
+<p>两条成员直线天然共点于 \(O\)，即叉线中心就是第一点 \(O\)。若 \(P=O\) 或 \(Q=O\)，对应成员直线为零直线。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>x_d3_d_d_d</code>，输出 <code>叉线</code>；输入 <code>点</code>、<code>点</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : x_d3_d_d_d P P2 P3</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">X : x_d3_d_d_d O P Q</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # red
+P : d_xy_f_f 2 1 # sky
+Q : d_xy_f_f -1 2 # forest
+X : x_d3_d_d_d O P Q # sun
+</code></pre>
+<gmk3-embed title="叉线·三点 x_d3_d_d_d 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # red
+P : d_xy_f_f 2 1 # sky
+Q : d_xy_f_f -1 2 # forest
+X : x_d3_d_d_d O P Q # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::XLine(XLine::from_d_d_d(
+        dot(args, 0),
+        dot(args, 1),
+        dot(args, 2),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/x_line.rs#L39" rel="noopener"><code>src/pakoo_forest/geo/x_line.rs:39</code></a></p>
+<pre><code class="language-rust">pub fn from_d_d_d(dot: Dot, d1: Dot, d2: Dot) -&gt; XLine {
+    XLine::from_d4(dot, d1, dot, d2)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>第一点同时是叉线中心；若第二/第三点与第一点重合，对应直线为零直线。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

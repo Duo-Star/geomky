@@ -1,0 +1,78 @@
+---
+title: 叉线与直线交骈点 · dd_meet_x_l
+slug: dd_meet_x_l
+category: 构造方法 · 骈点与叉线
+aliases: dd_meet_x_l, CrossLine-line intersections, 叉线与直线交骈点, dd_meet_l_x
+tags: 构造方法, 骈点, 叉线与直线交骈点, 复生量
+summary: 叉线两条成员直线分别与一条直线相交，两个交点组成骈点。
+updated: 2026-12-19
+order: 2300
+related: du-dot, construction-methods, cross-line
+---
+<p><strong>叉线与直线交骈点</strong>（<code>dd_meet_x_l</code>）：叉线两条成员直线分别与一条直线相交，两个交点组成骈点。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对叉线 \(X=\{l,m\}\) 与直线 \(s\)，返回</p>
+\[
+D=\{\,l\cap s,\; m\cap s\,\}.
+\]
+<p>两个交点是骈点的两个分点，无序；当 \(s\) 经过叉线中心（自交点）时两交点重合于该中心；当 \(s\) 平行于某成员直线时对应交点为无穷远点。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>dd_meet_x_l</code>，输出 <code>骈点</code>；输入 <code>叉线</code>、<code>直线</code>。</p>
+<pre><code class="language-gmk3">out : dd_meet_x_l X l</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">DD : dd_meet_x_l X s</code></pre>
+<p>等价写法：</p>
+<ul>
+<li><code>dd_meet_l_x</code>（实参类型：直线、叉线）与主方法等价，参数顺序相反。</li>
+</ul>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # hidden
+B : d_xy_f_f 2 1 # hidden
+l1 : l_join_d_d A B # navy
+C : d_xy_f_f -2 1 # hidden
+D : d_xy_f_f 2 -1 # hidden
+l2 : l_join_d_d C D # forest
+X : x_pair_l_l l1 l2 # hidden
+E : d_xy_f_f -2 0.8 # hidden
+F : d_xy_f_f 2 0.8 # hidden
+s : l_join_d_d E F # sky dashed
+DD : dd_meet_x_l X s # sun
+</code></pre>
+<gmk3-embed title="叉线与直线交骈点 dd_meet_x_l 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # hidden
+B : d_xy_f_f 2 1 # hidden
+l1 : l_join_d_d A B # navy
+C : d_xy_f_f -2 1 # hidden
+D : d_xy_f_f 2 -1 # hidden
+l2 : l_join_d_d C D # forest
+X : x_pair_l_l l1 l2 # hidden
+E : d_xy_f_f -2 0.8 # hidden
+F : d_xy_f_f 2 0.8 # hidden
+s : l_join_d_d E F # sky dashed
+DD : dd_meet_x_l X s # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Ddot(xline(args, 0).meet_line(line(args, 1))))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/x_line.rs#L66" rel="noopener"><code>src/pakoo_forest/geo/x_line.rs:66</code></a></p>
+<pre><code class="language-rust">pub fn meet_line(&amp;self, other: Line) -&gt; Ddot {
+    Ddot::new(self.lm.meet(other), self.ln.meet(other))
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>交点骈点两个分点与叉线两成员直线一般无固定顺序；若两直线是平行线对，则两个交点分别落在两支上。</li>
+<li>等价变体 <code>dd_meet_l_x</code> 实参顺序为“直线、叉线”。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

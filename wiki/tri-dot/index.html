@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>汆点｜GeoMKY 维基</title>
+  <meta name="description" content="汆点是三个射影点的无序整体，即三角形的直接抽象，承载四心、内外切圆、旁心、九点圆与欧拉线等经典构造。">
+  <link rel="canonical" href="https://geomky.cloud/wiki/tri-dot/">
+  <meta name="theme-color" content="#f6f2e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171510" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="汆点｜GeoMKY 维基">
+  <meta property="og:description" content="汆点是三个射影点的无序整体，即三角形的直接抽象，承载四心、内外切圆、旁心、九点圆与欧拉线等经典构造。">
+  <meta property="og:url" content="https://geomky.cloud/wiki/tri-dot/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="汆点｜GeoMKY 维基">
+  <meta name="twitter:description" content="汆点是三个射影点的无序整体，即三角形的直接抽象，承载四心、内外切圆、旁心、九点圆与欧拉线等经典构造。">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/wiki.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://geomky.cloud/wiki/tri-dot/#article",
+      "headline": "汆点",
+      "description": "汆点是三个射影点的无序整体，即三角形的直接抽象，承载四心、内外切圆、旁心、九点圆与欧拉线等经典构造。",
+      "url": "https://geomky.cloud/wiki/tri-dot/",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-19",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "name": "GeoMKY 维基",
+        "url": "https://geomky.cloud/wiki/"
+      },
+      "keywords": "复生量, 汆点, TriDot, Tdot, 三角形, 四心, 内切圆, 九点圆"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/wiki/tri-dot/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://geomky.cloud/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "维基",
+          "item": "https://geomky.cloud/wiki/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "汆点",
+          "item": "https://geomky.cloud/wiki/tri-dot/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud 首页">GeoMKY</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../gmk3_doc/">文档</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../">维基</a>
+      <a href="../../history/">历史</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+      <span class="lang-switch" aria-label="语言"><span aria-current="true">中文</span> / <a href="../../en/" hreflang="en" lang="en">EN</a></span>
+    </nav>
+  </header>
+
+  <main id="main" class="wiki-main" data-wiki-root="../">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../">首页</a> / <a href="../">维基</a> / <span aria-current="page">汆点</span>
+    </nav>
+
+    <article class="wiki-article">
+      <header class="wiki-article-head">
+        <p class="wiki-kicker">复生量</p>
+        <h1>汆点</h1>
+        <p class="lead">汆点是三个射影点的无序整体，即三角形的直接抽象，承载四心、内外切圆、旁心、九点圆与欧拉线等经典构造。</p>
+        <p class="wiki-meta">最后更新：2026-12-19</p>
+      </header>
+      <div class="wiki-content">
+<p><strong>汆点</strong>（<code>TriDot</code> / <code>Tdot</code>，DSL 类型码 <code>td</code>）是三个射影点的无序集合：</p>
+\[
+T=\{P,Q,R\},\qquad \{P,Q,R\}\text{ 与任意排列表示同一汆点。}
+\]
+<p>存储保留顺序 \(p,q,r\) 方便解构为三个点或按边顺序构造；但重心、外心、垂心、内心、外接圆等几何量都对三顶点对称。</p>
+
+<h2 id="centers">四心与圆的射影一阶构造</h2>
+<ul>
+  <li><strong>重心</strong>：<code>d_centroid_td</code>，齐次等权仿射组合 \((P+Q+R)/3\)，只用到无穷远直线。</li>
+  <li><strong>外心</strong>：<code>d_circumcenter_td</code>，两条边中垂线交点；共线时落在法向无穷远点。</li>
+  <li><strong>垂心</strong>：<code>d_orthocenter_td</code>，两条高线交点；共线时落在法向无穷远点。</li>
+  <li><strong>内心</strong>：<code>d_incenter_td</code>，带边长重心坐标 \((aP+bQ+cR)/(a+b+c)\)；实三角形给出普通内心，复三角形取主值平方根分支。</li>
+  <li><strong>外接圆</strong>：<code>c_circumcircle_td</code>，过 \(A,B,C,I,J\) 的圆锥曲线；三点共线退化为“直线 ∪ 无穷远直线”。</li>
+  <li><strong>内切圆</strong>：<code>c_incircle_td</code>，圆心为内心 \(I\)、过 \(I\) 到任一边的垂足。</li>
+</ul>
+
+<h2 id="derived">派生三角形与经典点线</h2>
+<ul>
+  <li>垂足汆点 <code>td_orthic_td</code>、内切点汆点 <code>td_intouch_td</code>、中点汆点 <code>td_medial_td</code>。</li>
+  <li>旁心汆点 <code>td_excenters_td</code>、旁切点汆点 <code>td_extouch_td</code>、三旁切圆汆圆 <code>tc_excircles_td</code>。</li>
+  <li>热尔冈点 <code>d_gergonne_td</code>、奈格尔点 <code>d_nagel_td</code>（塞瓦线共点）。</li>
+  <li>九点圆 <code>c_ninepoint_td</code>（中点三角形外接圆）、九点圆心 <code>d_ninecenter_td</code>（外心与垂心中点）、欧拉线 <code>l_euler_td</code>（外心与垂心连线）。</li>
+  <li>与汆线互转：<code>tl_sides_td</code> 得三边汆线，<code>td_vertices_tl</code> 得三线顶点汆点；<code>d_d_d_td</code> 按存储顺序解构三点。</li>
+</ul>
+
+<h2 id="example">交互示例</h2>
+<p>拖动三个红色顶点，可观察内心、内切圆与重心的连续变化：</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 0 0 # red
+B : d_xy_f_f 1.6 0 # red
+C1 : d_xy_f_f 0.4 1.2 # red
+T : td_d_d_d A B C1 # hidden
+In : d_incenter_td T # sun
+G : d_centroid_td T # forest
+CI : c_incircle_td T # navy
+[views]
+active 0
+view mode=projective center=0.9,0.7 half_height=1.9 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</code></pre>
+<figure class="gmk3-embed" data-display="canvas">
+  <template class="gmk3-source">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 0 0 # red
+B : d_xy_f_f 1.6 0 # red
+C1 : d_xy_f_f 0.4 1.2 # red
+T : td_d_d_d A B C1 # hidden
+In : d_incenter_td T # sun
+G : d_centroid_td T # forest
+CI : c_incircle_td T # navy
+[views]
+active 0
+view mode=projective center=0.9,0.7 half_height=1.9 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0</template>
+  <iframe src="https://gmk3.mduo.cloud/" title="汆点：三角形内心、重心与内切圆" loading="lazy" style="height: 480px"></iframe>
+  <p class="gmk3-embed-error" role="alert" hidden></p>
+</figure>
+
+<h2 id="caveats">退化与注意</h2>
+<ul>
+  <li>实三角形的内心/内切点/内切圆为普通内切分支；复三角形按复数主值距离分支，拖动经过分支切割时可能在四个内/旁切中心间跳变。</li>
+  <li>共线三点仍有四心/圆构造的合法退化结果（常落在无穷远或广义直线），不会报错。</li>
+  <li><code>d_d_d_td</code> 按存储顺序输出三点；几何计算本身与顶点排列无关。</li>
+</ul>
+<p class="wiki-note">延伸阅读：<a href="../composite-objects/">复生量总览</a>、<a href="../tri-line/">汆线</a>、<a href="../tri-circle/">汆圆</a>、<a href="../conic-sections/">圆锥曲线</a>、<a href="../construction-methods/">构造方法总览</a>。</p>
+      </div>
+      <footer class="wiki-article-foot">
+        <div class="wiki-tags" aria-label="条目标签"><a class="wiki-tag" href="../search/?q=复生量">复生量</a> <a class="wiki-tag" href="../search/?q=汆点">汆点</a> <a class="wiki-tag" href="../search/?q=TriDot">TriDot</a> <a class="wiki-tag" href="../search/?q=Tdot">Tdot</a> <a class="wiki-tag" href="../search/?q=三角形">三角形</a> <a class="wiki-tag" href="../search/?q=四心">四心</a> <a class="wiki-tag" href="../search/?q=内切圆">内切圆</a> <a class="wiki-tag" href="../search/?q=九点圆">九点圆</a></div>
+      </footer>
+    </article>
+    <section class="wiki-related" aria-labelledby="related">
+      <h2 id="related">相关条目</h2>
+      <div class="wiki-related-grid">
+        <a class="wiki-related-card" href="../composite-objects/"><strong>复生量</strong><span>复生量是 GMK3 把成对、三元或四元几何结构作为无序整体保存的一等对象体系，覆盖骈点、合点、叉线、骈叉线、汆点、汆线与汆圆。</span></a>
+        <a class="wiki-related-card" href="../tri-line/"><strong>汆线</strong><span>汆线是三条射影直线的无序整体，与汆点对偶，常用于三角形三边、三线内切圆与三线顶点构造。</span></a>
+        <a class="wiki-related-card" href="../tri-circle/"><strong>汆圆</strong><span>汆圆是三个（广义）圆的复合整体，成员仍用圆锥曲线表示，圆心与半径按需现算，并可整体求根心与拆出三圆。</span></a>
+        <a class="wiki-related-card" href="../du-dot/"><strong>骈点</strong><span>骈点是一对无序射影点 {P,Q} 的整体，用来无分支地表示直线与圆锥曲线的交点、两圆交点、焦点对等成对结构。</span></a>
+        <a class="wiki-related-card" href="../c_ninepoint_td/"><strong>汆点九点圆 · c_ninepoint_td</strong><span>三角形三边中点汆点的外接圆（也过三垂足与顶点到垂心中点）。</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="页脚导航">
+      <a href="../../">首页</a>
+      <a href="../">维基</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../../gmk3_doc/">GMK3 文档</a>
+      <a href="../../history/">历史与归档</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 在线版</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 源码</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 归档仓库</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 归档仓库</a>
+    </nav>
+    <p>geomky.cloud 是 GeoMKY 系列的官方信息源，由 Duo / Duo-Star 维护。最后更新：2026-12-19。</p>
+    <p>维基内容采用中文编写，遵循 MIT 许可证；具体条款以仓库 <code>LICENSE</code> 为准。</p>
+  </footer>
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <script defer src="../../assets/wiki.js"></script>
+  <script defer src="../../assets/gmk3-embed.js"></script>
+</body>
+</html>

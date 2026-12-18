@@ -1,0 +1,85 @@
+---
+title: 合点衍线 · l_deriv_qd
+slug: l_deriv_qd
+category: 构造方法 · 直线
+aliases: l_deriv_qd, Derived line, 衍线
+tags: 构造方法, 直线, 衍线
+summary: 合点的两个衍骈分点连线，依赖合点配对约定。
+updated: 2026-12-19
+order: 2100
+related: construction-methods, qu-dot
+---
+<p><strong>合点衍线</strong>（<code>l_deriv_qd</code>）：合点的两个衍骈分点连线，依赖合点配对约定。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对合点 \(Q=\{\{p,q\},\{m,n\}\}\)，两个衍点为</p>
+\[
+X_1=(p\times n)\cap(m\times q),\qquad
+X_2=(p\times m)\cap(n\times q),
+\]
+<p>衍线就是 \(X_1X_2\)。它也可看作完全四点形由该配对确定的第三条对角线的极线/调和共轭结构。配对改变时衍线会改变。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>l_deriv_qd</code>，输出 <code>直线</code>；输入 <code>合点</code>。</p>
+<pre><code class="language-gmk3">out : l_deriv_qd QD</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">l : l_deriv_qd Q</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+L1 : d_xy_f_f 0 -2 # hidden
+L2 : d_xy_f_f 0 2 # hidden
+ym : l_join_d_d L1 L2 # hidden
+L3 : d_xy_f_f -2 0 # hidden
+L4 : d_xy_f_f 2 0 # hidden
+xm : l_join_d_d L3 L4 # hidden
+xa : x_pair_l_l ym xm # hidden
+M1 : d_xy_f_f 0 1 # hidden
+M2 : d_xy_f_f 1 0 # hidden
+la : l_join_d_d M1 M2 # hidden
+M3 : d_xy_f_f 1 -1 # hidden
+M4 : d_xy_f_f 3 1 # hidden
+lb : l_join_d_d M3 M4 # hidden
+xb : x_pair_l_l la lb # hidden
+Q : qd_ins_x_x xa xb # red
+l : l_deriv_qd Q # sun
+</code></pre>
+<gmk3-embed title="合点衍线 l_deriv_qd 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+L1 : d_xy_f_f 0 -2 # hidden
+L2 : d_xy_f_f 0 2 # hidden
+ym : l_join_d_d L1 L2 # hidden
+L3 : d_xy_f_f -2 0 # hidden
+L4 : d_xy_f_f 2 0 # hidden
+xm : l_join_d_d L3 L4 # hidden
+xa : x_pair_l_l ym xm # hidden
+M1 : d_xy_f_f 0 1 # hidden
+M2 : d_xy_f_f 1 0 # hidden
+la : l_join_d_d M1 M2 # hidden
+M3 : d_xy_f_f 1 -1 # hidden
+M4 : d_xy_f_f 3 1 # hidden
+lb : l_join_d_d M3 M4 # hidden
+xb : x_pair_l_l la lb # hidden
+Q : qd_ins_x_x xa xb # red
+l : l_deriv_qd Q # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Line(qdot(args, 0).line()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/q_dot.rs#L90" rel="noopener"><code>src/pakoo_forest/geo/q_dot.rs:90</code></a></p>
+<pre><code class="language-rust">pub fn line(&amp;self) -&gt; Line {
+    self.d_dot().line()
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>衍线依赖合点配对：<code>qd_ins_x_x</code> 使用交错配对；<code>qd_d4</code> 使用输入顺序配对。</li>
+<li>配对不同可能得到不同的对角点连线；交换两骈点或骈点内部次序不改变几何结果。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

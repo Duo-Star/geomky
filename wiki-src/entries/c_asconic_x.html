@@ -1,0 +1,69 @@
+---
+title: 叉线退化二次曲线 · c_asconic_x
+slug: c_asconic_x
+category: 构造方法 · 圆锥曲线
+aliases: c_asconic_x, CrossLine quadratic, 交叉直线二次型
+tags: 构造方法, 圆锥曲线, 交叉直线二次型
+summary: 两条直线的并：Q = ½(l mᵀ + m lᵀ)，方程 l(x)m(x)=0。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods, cross-line
+---
+<p><strong>叉线退化二次曲线</strong>（<code>c_asconic_x</code>）：两条直线的并：Q = ½(l mᵀ + m lᵀ)，方程 l(x)m(x)=0。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对叉线 \(X=\{l,m\}\) 构造对称矩阵</p>
+\[
+Q=\tfrac12(\mathbf l\,\mathbf m^{\mathsf T}+\mathbf m\,\mathbf l^{\mathsf T}),
+\]
+<p>其二次方程为 \(l(\mathbf x)\,m(\mathbf x)=0\)，恰好是两条成员直线的并。两直线不重合时矩阵秩为 2；公共交点是唯一奇异点。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_asconic_x</code>，输出 <code>圆锥曲线</code>；输入 <code>叉线</code>。</p>
+<pre><code class="language-gmk3">out : c_asconic_x X</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_asconic_x X</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A1 : d_xy_f_f -2 -2 # hidden
+A2 : d_xy_f_f 2 2 # hidden
+l1 : l_join_d_d A1 A2 # navy
+B1 : d_xy_f_f -2 2 # hidden
+B2 : d_xy_f_f 2 -2 # hidden
+l2 : l_join_d_d B1 B2 # forest
+X : x_pair_l_l l1 l2 # hidden
+C : c_asconic_x X # sun
+</code></pre>
+<gmk3-embed title="叉线退化二次曲线 c_asconic_x 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A1 : d_xy_f_f -2 -2 # hidden
+A2 : d_xy_f_f 2 2 # hidden
+l1 : l_join_d_d A1 A2 # navy
+B1 : d_xy_f_f -2 2 # hidden
+B2 : d_xy_f_f 2 -2 # hidden
+l2 : l_join_d_d B1 B2 # forest
+X : x_pair_l_l l1 l2 # hidden
+C : c_asconic_x X # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Conic(xline(args, 0).as_conic()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/x_line.rs#L97" rel="noopener"><code>src/pakoo_forest/geo/x_line.rs:97</code></a></p>
+<pre><code class="language-rust">pub fn as_conic(&amp;self) -&gt; Conic {
+    let m = Mat3C::from_outer(Vec3C::from_array(self.lm.to_array()), self.ln.to_cov3c());
+    Conic::from_matrix(m)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>平行直线对的交叉点在无穷远，仍是合法秩 2 退化曲线（其奇异点在无穷远）。</li>
+<li>两成员直线重合时退化为秩 1 二重直线。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

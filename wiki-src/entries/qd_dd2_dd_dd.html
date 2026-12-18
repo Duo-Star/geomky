@@ -1,0 +1,76 @@
+---
+title: 合点·两骈点 · qd_dd2_dd_dd
+slug: qd_dd2_dd_dd
+category: 构造方法 · 合点与骈叉线
+aliases: qd_dd2_dd_dd, QuDot from two DuDots, 合点·两骈点
+tags: 构造方法, 合点, 合点·两骈点, 复生量
+summary: 把两个骈点直接组成合点（配对由两个输入骈点给定）。
+updated: 2026-12-19
+order: 2400
+related: qu-dot, construction-methods, du-dot
+---
+<p><strong>合点·两骈点</strong>（<code>qd_dd2_dd_dd</code>）：把两个骈点直接组成合点（配对由两个输入骈点给定）。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>给定骈点 \(D_1=\{p,q\}\)、\(D_2=\{m,n\}\)，构造</p>
+\[
+Q=\{D_1,D_2\}=\bigl\{\{p,q\},\{m,n\}\bigr\}.
+\]
+<p>两个骈点整体无序，交换 \(D_1,D_2\) 不改变几何合点；每个骈点内部也无序。但四个单点如何分成两对由输入骈点决定。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>qd_dd2_dd_dd</code>，输出 <code>合点</code>；输入 <code>骈点</code>、<code>骈点</code>。</p>
+<pre><code class="language-gmk3">out : qd_dd2_dd_dd DD DD2</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">Q : qd_dd2_dd_dd DD1 DD2</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 -0.5 # red
+B : d_xy_f_f 1.5 0.5 # red
+C1 : d_xy_f_f -1 1.5 # sky
+D : d_xy_f_f 1.5 -1 # sky
+DD1 : dd_pair_d_d A B # hidden
+DD2 : dd_pair_d_d C1 D # hidden
+Q : qd_dd2_dd_dd DD1 DD2 # sun
+</code></pre>
+<gmk3-embed title="合点·两骈点 qd_dd2_dd_dd 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 -0.5 # red
+B : d_xy_f_f 1.5 0.5 # red
+C1 : d_xy_f_f -1 1.5 # sky
+D : d_xy_f_f 1.5 -1 # sky
+DD1 : dd_pair_d_d A B # hidden
+DD2 : dd_pair_d_d C1 D # hidden
+Q : qd_dd2_dd_dd DD1 DD2 # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Qdot(Qdot::from_ddot2(
+        ddot(args, 0),
+        ddot(args, 1),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/q_dot.rs#L42" rel="noopener"><code>src/pakoo_forest/geo/q_dot.rs:42</code></a></p>
+<pre><code class="language-rust">pub const fn from_ddot2(ddot_1: Ddot, ddot_2: Ddot) -&gt; Qdot {
+    Qdot {
+        p: ddot_1.p(),
+        q: ddot_1.q(),
+        m: ddot_2.p(),
+        n: ddot_2.q(),
+    }
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>存储仍保留第一/第二骈点槽位；<code>dd_pair1_qd</code>/<code>dd_pair2_qd</code> 读取槽位，但几何合点只把它们当无序二元组。</li>
+<li>交换两骈点或骈点内两点不改变心点/衍点等几何导出量（最多只是无序匹配）。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

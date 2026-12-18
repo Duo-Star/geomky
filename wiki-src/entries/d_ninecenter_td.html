@@ -1,0 +1,68 @@
+---
+title: 汆点九点圆心 · d_ninecenter_td
+slug: d_ninecenter_td
+category: 构造方法 · 点
+aliases: d_ninecenter_td, Nine-point center of TriDot, 汆点·九点圆心
+tags: 构造方法, 点, 汆点·九点圆心
+summary: 外心与垂心的中点，九点圆圆心。
+updated: 2026-12-19
+order: 2000
+related: construction-methods, tri-dot
+---
+<p><strong>汆点九点圆心</strong>（<code>d_ninecenter_td</code>）：外心与垂心的中点，九点圆圆心。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>九点圆心是外心 \(O\) 与垂心 \(H\) 的中点：</p>
+\[
+N=\frac{O+H}{2}.
+\]
+<p>它同时也是外接圆与九点圆位似中心关系的体现。实现直接取 <code>circumcenter().mid(&orthocenter())</code>，无需先构造九点圆。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>d_ninecenter_td</code>，输出 <code>点</code>；输入 <code>汆点</code>。</p>
+<pre><code class="language-gmk3">out : d_ninecenter_td TD</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">N : d_ninecenter_td T</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 0 0 # red
+B : d_xy_f_f 2 0 # sky
+C : d_xy_f_f 0.5 1.5 # forest
+T : td_d_d_d A B C # hidden
+N : d_ninecenter_td T # sun
+[views]
+active 0
+view mode=projective center=0.8,0.6 half_height=2.0 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</code></pre>
+<gmk3-embed title="汆点九点圆心 d_ninecenter_td 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 0 0 # red
+B : d_xy_f_f 2 0 # sky
+C : d_xy_f_f 0.5 1.5 # forest
+T : td_d_d_d A B C # hidden
+N : d_ninecenter_td T # sun
+[views]
+active 0
+view mode=projective center=0.8,0.6 half_height=2.0 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Dot(tdot(args, 0).ninepoint_center()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/t_dot/t_dot.rs#L292" rel="noopener"><code>src/pakoo_forest/geo/t_dot/t_dot.rs:292</code></a></p>
+<pre><code class="language-rust">pub fn ninepoint_center(&amp;self) -&gt; Dot {
+    self.circumcenter().mid(&amp;self.orthocenter())
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>对直角三角形，外心与垂心/重心等共点关系由齐次中点公式自然处理。</li>
+<li>共线三角形时外心与垂心都在法向无穷远方向，中点落在无穷远或零对象。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

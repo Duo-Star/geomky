@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>中点 · d_mid_d_d｜GeoMKY 维基</title>
+  <meta name="description" content="两点的仿射中点，用齐次坐标多项式消去代表元缩放。">
+  <link rel="canonical" href="https://geomky.cloud/wiki/d_mid_d_d/">
+  <meta name="theme-color" content="#f6f2e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171510" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="中点 · d_mid_d_d｜GeoMKY 维基">
+  <meta property="og:description" content="两点的仿射中点，用齐次坐标多项式消去代表元缩放。">
+  <meta property="og:url" content="https://geomky.cloud/wiki/d_mid_d_d/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="中点 · d_mid_d_d｜GeoMKY 维基">
+  <meta name="twitter:description" content="两点的仿射中点，用齐次坐标多项式消去代表元缩放。">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/wiki.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://geomky.cloud/wiki/d_mid_d_d/#article",
+      "headline": "中点 · d_mid_d_d",
+      "description": "两点的仿射中点，用齐次坐标多项式消去代表元缩放。",
+      "url": "https://geomky.cloud/wiki/d_mid_d_d/",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-19",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "name": "GeoMKY 维基",
+        "url": "https://geomky.cloud/wiki/"
+      },
+      "keywords": "构造方法, 点, 中点"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/wiki/d_mid_d_d/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://geomky.cloud/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "维基",
+          "item": "https://geomky.cloud/wiki/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "中点 · d_mid_d_d",
+          "item": "https://geomky.cloud/wiki/d_mid_d_d/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud 首页">GeoMKY</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../gmk3_doc/">文档</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../">维基</a>
+      <a href="../../history/">历史</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+      <span class="lang-switch" aria-label="语言"><span aria-current="true">中文</span> / <a href="../../en/" hreflang="en" lang="en">EN</a></span>
+    </nav>
+  </header>
+
+  <main id="main" class="wiki-main" data-wiki-root="../">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../">首页</a> / <a href="../">维基</a> / <span aria-current="page">中点 · d_mid_d_d</span>
+    </nav>
+
+    <article class="wiki-article">
+      <header class="wiki-article-head">
+        <p class="wiki-kicker">构造方法 · 点</p>
+        <h1>中点 · d_mid_d_d</h1>
+        <p class="lead">两点的仿射中点，用齐次坐标多项式消去代表元缩放。</p>
+        <p class="wiki-meta">最后更新：2026-12-19</p>
+      </header>
+      <div class="wiki-content">
+<p><strong>中点</strong>（<code>d_mid_d_d</code>）：两点的仿射中点，用齐次坐标多项式消去代表元缩放。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>设 \(P=(X_1:Y_1:Z_1)\)、\(Q=(X_2:Y_2:Z_2)\)，中点为</p>
+\[
+M=\left(X_1Z_2+X_2Z_1:\;Y_1Z_2+Y_2Z_1:\;2Z_1Z_2\right).
+\]
+<p>它只使用无穷远直线 \(z=0\) 定义，不使用虚圆点或角度长度，因此在仿射坐标中就是 \((P+Q)/2\)，且与两点代表性缩放无关。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>d_mid_d_d</code>，输出 <code>点</code>；输入 <code>点</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : d_mid_d_d P P2</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">M : d_mid_d_d A B</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 0 # red
+B : d_xy_f_f 2 1 # sky
+M : d_mid_d_d A B # sun
+</code></pre>
+<figure class="gmk3-embed" data-display="canvas">
+  <template class="gmk3-source">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 0 # red
+B : d_xy_f_f 2 1 # sky
+M : d_mid_d_d A B # sun</template>
+  <iframe src="https://gmk3.mduo.cloud/" title="中点 d_mid_d_d 交互示例" loading="lazy" style="height: 480px"></iframe>
+  <p class="gmk3-embed-error" role="alert" hidden></p>
+</figure>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Dot(dot(args, 0).mid(&amp;dot(args, 1))))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/dot/dot.rs#L285" rel="noopener"><code>src/pakoo_forest/geo/dot/dot.rs:285</code></a></p>
+<pre><code class="language-rust">pub fn mid(&amp;self, other: &amp;Dot) -&gt; Dot {
+    // 中点不是射影概念，属于仿射概念
+    // 在扩大欧氏平面里当然可以算，但它只用到了“无穷远直线”，不需要两个虚圆点，也不需要角度/长度
+    // 这里使用任意齐次坐标下的代表元无关公式
+    // P = (X_1:Y_1:Z_1), Q = (X_2:Y_2:Z_2), 且 Z_1  Z_2 ！=0 则
+    // M = (X_1 Z_2 + X_2 Z_1 : Y_1 Z_2 + Y_2 Z_1 : 2 Z_1 Z_2),
+    let (p, q) = (&amp;self.p.v, &amp;other.p.v);
+    let (z1, z2) = (p[2], q[2]);
+    Dot {
+        p: Vec3C::new(
+            z2 * p[0] + z1 * q[0],
+            z2 * p[1] + z1 * q[1],
+            z1 * z2 * Complex::from_f64(2.0),
+        ),
+    }
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>中点是仿射概念而非射影不变量：射影变换后一般不再是中点（除非保持无穷远直线）。</li>
+<li>某点为无穷远点（\(Z=0\)）或两点位于无穷远时，公式自然退化到无穷远或零对象。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>
+      </div>
+      <footer class="wiki-article-foot">
+        <div class="wiki-tags" aria-label="条目标签"><a class="wiki-tag" href="../search/?q=构造方法">构造方法</a> <a class="wiki-tag" href="../search/?q=点">点</a> <a class="wiki-tag" href="../search/?q=中点">中点</a></div>
+      </footer>
+    </article>
+    <section class="wiki-related" aria-labelledby="related">
+      <h2 id="related">相关条目</h2>
+      <div class="wiki-related-grid">
+        <a class="wiki-related-card" href="../construction-methods/"><strong>GMK3 构造方法总览</strong><span>按输出类型汇总 GMK3 的全部构造方法及其数学原理、DSL 写法、交互示例与 Rust 源码片段。</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="页脚导航">
+      <a href="../../">首页</a>
+      <a href="../">维基</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../../gmk3_doc/">GMK3 文档</a>
+      <a href="../../history/">历史与归档</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 在线版</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 源码</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 归档仓库</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 归档仓库</a>
+    </nav>
+    <p>geomky.cloud 是 GeoMKY 系列的官方信息源，由 Duo / Duo-Star 维护。最后更新：2026-12-19。</p>
+    <p>维基内容采用中文编写，遵循 MIT 许可证；具体条款以仓库 <code>LICENSE</code> 为准。</p>
+  </footer>
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <script defer src="../../assets/wiki.js"></script>
+  <script defer src="../../assets/gmk3-embed.js"></script>
+</body>
+</html>

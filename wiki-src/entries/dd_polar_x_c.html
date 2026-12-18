@@ -1,0 +1,75 @@
+---
+title: 叉线极点骈点 · dd_polar_x_c
+slug: dd_polar_x_c
+category: 构造方法 · 骈点与叉线
+aliases: dd_polar_x_c, Poles of CrossLine, 骈点·叉线极点
+tags: 构造方法, 骈点, 骈点·叉线极点, 复生量
+summary: 叉线两条成员直线分别关于圆锥曲线取极点，组成骈点。
+updated: 2026-12-19
+order: 2300
+related: du-dot, construction-methods, cross-line, conic-sections
+---
+<p><strong>叉线极点骈点</strong>（<code>dd_polar_x_c</code>）：叉线两条成员直线分别关于圆锥曲线取极点，组成骈点。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对叉线 \(X=\{l,m\}\) 与圆锥曲线 \(Q\)，</p>
+\[
+D=\{\,Q^{-1}l,\ Q^{-1}m\,\}\propto\{\operatorname{adj}(Q)l,\operatorname{adj}(Q)m\}.
+\]
+<p>它是点极线操作的对偶提升，也是合点极线、骈叉线极点阶梯中的一层；两条极线可能重合、为无穷远或零点。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>dd_polar_x_c</code>，输出 <code>骈点</code>；输入 <code>叉线</code>、<code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : dd_polar_x_c X C</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">DD : dd_polar_x_c X C</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+A1 : d_xy_f_f -2 -2 # hidden
+A2 : d_xy_f_f 2 2 # hidden
+l1 : l_join_d_d A1 A2 # forest
+B1 : d_xy_f_f -2 2 # hidden
+B2 : d_xy_f_f 2 -2 # hidden
+l2 : l_join_d_d B1 B2 # ube
+X : x_pair_l_l l1 l2 # hidden
+DD : dd_polar_x_c X C # sun
+</code></pre>
+<gmk3-embed title="叉线极点骈点 dd_polar_x_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+A1 : d_xy_f_f -2 -2 # hidden
+A2 : d_xy_f_f 2 2 # hidden
+l1 : l_join_d_d A1 A2 # forest
+B1 : d_xy_f_f -2 2 # hidden
+B2 : d_xy_f_f 2 -2 # hidden
+l2 : l_join_d_d B1 B2 # ube
+X : x_pair_l_l l1 l2 # hidden
+DD : dd_polar_x_c X C # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Ddot(xline(args, 0).polar_points(conic(args, 1))))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/x_line.rs#L73" rel="noopener"><code>src/pakoo_forest/geo/x_line.rs:73</code></a></p>
+<pre><code class="language-rust">pub fn polar_points(&amp;self, c: Conic) -&gt; Ddot {
+    Ddot::new(c.pole(&amp;self.lm), c.pole(&amp;self.ln))
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>零直线关于曲线的极点为零点；退化圆锥曲线使用伴随矩阵，可能产生零点/非唯一极点。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

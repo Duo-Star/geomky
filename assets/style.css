@@ -20,7 +20,7 @@
   --on-accent-soft: #3b0a20;
   --link: #387478;
   --code-bg: #f1ece1;
-  --max: 989px;
+  --max: 1123px;
 }
 
 @media (prefers-color-scheme: dark) {

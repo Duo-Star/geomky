@@ -1,0 +1,78 @@
+---
+title: 骈叉线·两骈点连线 · dx_join_dd_dd
+slug: dx_join_dd_dd
+category: 构造方法 · 合点与骈叉线
+aliases: dx_join_dd_dd, DuCrossLine joining two DuDots, 骈叉线·两骈点连线
+tags: 构造方法, 骈叉线, 骈叉线·两骈点连线, 复生量
+summary: 两个骈点两两连线，按对应/交叉配对各组成一条叉线，得到骈叉线。
+updated: 2026-12-19
+order: 2400
+related: du-cross-line, construction-methods, du-dot
+---
+<p><strong>骈叉线·两骈点连线</strong>（<code>dx_join_dd_dd</code>）：两个骈点两两连线，按对应/交叉配对各组成一条叉线，得到骈叉线。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>设两骈点 \(D_a=\{p,q\}\)、\(D_b=\{r,s\}\)，构造四条连线</p>
+\[
+l_{11}=pr,\quad l_{22}=qs,\quad l_{12}=ps,\quad l_{21}=qr,
+\]
+<p>再组成骈叉线</p>
+\[
+DX=\bigl\{\{l_{11},l_{22}\},\ \{l_{12},l_{21}\}\bigr\}.
+\]
+<p>每条叉线的两条直线对应一种配对方式；与“两骈点连线的完全四边形”结构相连。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>dx_join_dd_dd</code>，输出 <code>骈叉线</code>；输入 <code>骈点</code>、<code>骈点</code>。</p>
+<pre><code class="language-gmk3">out : dx_join_dd_dd DD DD2</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">DX : dx_join_dd_dd DD1 DD2</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 1.2 # red
+B : d_xy_f_f 1.5 1.2 # red
+C1 : d_xy_f_f -1 -1.2 # sky
+D : d_xy_f_f 1 -1.2 # sky
+DD1 : dd_pair_d_d A B # hidden
+DD2 : dd_pair_d_d C1 D # hidden
+DX : dx_join_dd_dd DD1 DD2 # sun
+</code></pre>
+<gmk3-embed title="骈叉线·两骈点连线 dx_join_dd_dd 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 1.2 # red
+B : d_xy_f_f 1.5 1.2 # red
+C1 : d_xy_f_f -1 -1.2 # sky
+D : d_xy_f_f 1 -1.2 # sky
+DD1 : dd_pair_d_d A B # hidden
+DD2 : dd_pair_d_d C1 D # hidden
+DX : dx_join_dd_dd DD1 DD2 # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::DXLine(DXLine::from_ddot2_join(
+        ddot(args, 0),
+        ddot(args, 1),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/d_x_line.rs#L47" rel="noopener"><code>src/pakoo_forest/geo/d_x_line.rs:47</code></a></p>
+<pre><code class="language-rust">pub fn from_ddot2_join(dda: Ddot, ddb: Ddot) -&gt; DXLine {
+    let l11 = dda.p().join(ddb.p());
+    let l22 = dda.q().join(ddb.q());
+    let l12 = dda.p().join(ddb.q());
+    let l21 = dda.q().join(ddb.p());
+    DXLine::new(XLine::new(l11, l22), XLine::new(l12, l21))
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>若某两点重合则对应连线为零直线；四个点共线时四条连线退化为同一直线/二重结构。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

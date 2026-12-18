@@ -1,0 +1,76 @@
+---
+title: 双曲线·骈焦点+点 · c_hyper_fp_dd_d
+slug: c_hyper_fp_dd_d
+category: 构造方法 · 圆锥曲线
+aliases: c_hyper_fp_dd_d, Hyperbola by foci pair & point, 双曲线·骈焦点+点, c_hyper_fp_d_dd
+tags: 构造方法, 圆锥曲线, 双曲线·骈焦点+点
+summary: 以骈点两分点为焦点、过给定点的双曲线。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods, du-dot
+---
+<p><strong>双曲线·骈焦点+点</strong>（<code>c_hyper_fp_dd_d</code>）：以骈点两分点为焦点、过给定点的双曲线。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>与椭圆共用共焦对偶铅笔，但取距离之差：</p>
+\[
+2a=|d_1-d_2|,\qquad
+\lambda=\tfrac14\bigl((d_1-d_2)^2-d_{12}^2\bigr),
+\]
+\[
+Q^*(\lambda)=-\tfrac12(F_1F_2^{\mathsf T}+F_2F_1^{\mathsf T})+\lambda z_1z_2 C_\infty^*,\qquad
+Q=\operatorname{adj}(Q^*).
+\]
+<p>复距离用主值平方根；构造对两焦点对称，支持复焦点与复点。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_hyper_fp_dd_d</code>，输出 <code>圆锥曲线</code>；输入 <code>骈点</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : c_hyper_fp_dd_d DD P</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_hyper_fp_dd_d FF P</code></pre>
+<p>等价写法：</p>
+<ul>
+<li><code>c_hyper_fp_d_dd</code>（实参类型：点、骈点）与主方法等价，参数顺序相反。</li>
+</ul>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+F1 : d_xy_f_f -1.5 0 # red
+F2 : d_xy_f_f 1.5 0 # red
+FF : dd_pair_d_d F1 F2 # hidden
+P : d_xy_f_f 1.5 1.25 # sky
+C : c_hyper_fp_dd_d FF P # navy
+</code></pre>
+<gmk3-embed title="双曲线·骈焦点+点 c_hyper_fp_dd_d 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+F1 : d_xy_f_f -1.5 0 # red
+F2 : d_xy_f_f 1.5 0 # red
+FF : dd_pair_d_d F1 F2 # hidden
+P : d_xy_f_f 1.5 1.25 # sky
+C : c_hyper_fp_dd_d FF P # navy
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Conic(Conic::conic_from_foci_point_hyperbola(
+        ddot(args, 0),
+        dot(args, 1),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L567" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:567</code></a></p>
+<pre><code class="language-rust">pub fn conic_from_foci_point_hyperbola(foci: Ddot, p: Dot) -&gt; Conic {
+    Conic::conic_from_2_foci_point_hyperbola(foci.p(), foci.q(), p)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>P 到两焦点距离之差必须非零（P 不落在线段中垂线上）才能得到非退化双曲线；退化时由公式自然产生退化对象。</li>
+<li>同一焦点对与点 P 唯一确定实分支过 P 的那条双曲线；等价变体 <code>c_hyper_fp_d_dd</code> 实参顺序相反。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

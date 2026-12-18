@@ -1,0 +1,68 @@
+---
+title: 点的极线 · l_polar_d_c
+slug: l_polar_d_c
+category: 构造方法 · 直线
+aliases: l_polar_d_c, Polar, 极线, l_polar_c_d
+tags: 构造方法, 直线, 极线
+summary: 点关于圆锥曲线的极线 l = Q p。
+updated: 2026-12-19
+order: 2100
+related: construction-methods, conic-sections
+---
+<p><strong>点的极线</strong>（<code>l_polar_d_c</code>）：点关于圆锥曲线的极线 l = Q p。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对圆锥曲线 \(Q\) 及点 \(\mathbf p\)，极线为</p>
+\[
+\mathbf l=Q\mathbf p
+\]
+<p>（对称矩阵使极线协变向量可直接用矩阵乘点得到）。当 \(\mathbf p\) 在曲线上时，极线就是该点处的切线；点在曲线外时得到两条切线的切点弦；点在曲线内时得到外部一条实/复极线。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>l_polar_d_c</code>，输出 <code>直线</code>；输入 <code>点</code>、<code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : l_polar_d_c P C</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">l : l_polar_d_c P C</code></pre>
+<p>等价写法：</p>
+<ul>
+<li><code>l_polar_c_d</code>（实参类型：圆锥曲线、点）与主方法等价，参数顺序相反。</li>
+</ul>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+P : d_xy_f_f 0 1.5 # red
+l : l_polar_d_c P C # sun
+</code></pre>
+<gmk3-embed title="点的极线 l_polar_d_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+P : d_xy_f_f 0 1.5 # red
+l : l_polar_d_c P C # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Line(conic(args, 1).polar(&amp;dot(args, 0))))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic.rs#L206" rel="noopener"><code>src/pakoo_forest/geo/conic/conic.rs:206</code></a></p>
+<pre><code class="language-rust">pub fn polar(&amp;self, p: &amp;Dot) -&gt; Line {
+    Line::from_cov3c(self.q.mul_vec(p.p).transpose())
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>极线与点的代表元缩放无关；零曲线时极线为零直线。</li>
+<li>点在虚圆点上或极线退化时仍是合法直线/零对象，不做特殊失败。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

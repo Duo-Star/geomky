@@ -1,0 +1,83 @@
+---
+title: 合点·叉线与曲线交点 · qd_ins_x_c
+slug: qd_ins_x_c
+category: 构造方法 · 合点与骈叉线
+aliases: qd_ins_x_c, QuDot of CrossLine-conic intersections, 合点·叉线与曲线交点
+tags: 构造方法, 合点, 合点·叉线与曲线交点, 复生量
+summary: 叉线两条成员直线分别与圆锥曲线交于一个骈点，两个骈点组成合点（按分支分组）。
+updated: 2026-12-19
+order: 2400
+related: qu-dot, construction-methods, cross-line, du-dot
+---
+<p><strong>合点·叉线与曲线交点</strong>（<code>qd_ins_x_c</code>）：叉线两条成员直线分别与圆锥曲线交于一个骈点，两个骈点组成合点（按分支分组）。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对叉线 \(X=\{l_1,l_2\}\) 与圆锥曲线 \(Q\)，分别求</p>
+\[
+D_1=Q\cap l_1,\qquad D_2=Q\cap l_2,\qquad Q_{\text{int}}=\{D_1,D_2\}.
+\]
+<p>每个骈点的两个分点都位于叉线的同一支上；交换两成员直线只会交换两个骈点，交换单支内交点的 p/q 槽不改变骈点，因此该分组是叉线结构内生的。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>qd_ins_x_c</code>，输出 <code>合点</code>；输入 <code>叉线</code>、<code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : qd_ins_x_c X C</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">Q : qd_ins_x_c X C</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+H1 : d_xy_f_f 0 -2 # hidden
+H2 : d_xy_f_f 0 2 # hidden
+lx : l_join_d_d H1 H2 # hidden
+H3 : d_xy_f_f -2 0 # hidden
+H4 : d_xy_f_f 2 0 # hidden
+ly : l_join_d_d H3 H4 # hidden
+X : x_pair_l_l lx ly # hidden
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+Q : qd_ins_x_c X C # sun
+</code></pre>
+<gmk3-embed title="合点·叉线与曲线交点 qd_ins_x_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+H1 : d_xy_f_f 0 -2 # hidden
+H2 : d_xy_f_f 0 2 # hidden
+lx : l_join_d_d H1 H2 # hidden
+H3 : d_xy_f_f -2 0 # hidden
+H4 : d_xy_f_f 2 0 # hidden
+ly : l_join_d_d H3 H4 # hidden
+X : x_pair_l_l lx ly # hidden
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+Q : qd_ins_x_c X C # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Qdot(
+        xline(args, 0).meet_conic(&amp;conic(args, 1)),
+    ))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/x_line.rs#L81" rel="noopener"><code>src/pakoo_forest/geo/x_line.rs:81</code></a></p>
+<pre><code class="language-rust">pub fn meet_conic(&amp;self, c: &amp;Conic) -&gt; Qdot {
+    Qdot::from_ddot2(
+        c.intersect_line(&amp;self.lm),
+        c.intersect_line(&amp;self.ln),
+    )
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>每条支上的交点可能是复点/重切点；只要任一成员交点非实，整个合点默认不绘制，但两个骈点仍可分别提取。</li>
+<li>对退化曲线或直线过叉线中心等情况，交骈点按代数重数退化。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

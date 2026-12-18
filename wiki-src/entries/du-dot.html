@@ -1,0 +1,92 @@
+---
+title: 骈点
+slug: du-dot
+category: 复生量
+tags: 复生量, 骈点, DuDot, 点对, 交点对, 焦点对
+aliases: 骈点, DuDot, Ddot, 一对点, 点对
+summary: 骈点是一对无序射影点 {P,Q} 的整体，用来无分支地表示直线与圆锥曲线的交点、两圆交点、焦点对等成对结构。
+updated: 2026-12-19
+order: 100
+related: composite-objects, cross-line, qu-dot, tri-dot, d_meet_l_l
+---
+<p><strong>骈点</strong>（<code>Ddot</code>，DSL 类型码 <code>dd</code>）是两个射影点的无序整体：</p>
+\[
+D=\{P,Q\},\qquad \{P,Q\}=\{Q,P\}.
+\]
+<p>它把“两个交点”“一对焦点”等自然成对但无先后顺序的几何对象作为一等公民保存，不强行给两个点编号。</p>
+
+<h2 id="structure">结构、中心与连线</h2>
+<ul>
+  <li><strong>连线</strong>：<code>l_line_dd(dd)</code> 给出 \(l=P\times Q\)。</li>
+  <li><strong>仿射中心</strong>：<code>d_center_dd(dd)</code> 给出中点 \(M=(P+Q)/2\)（仿射概念，依赖无穷远直线）。</li>
+  <li><strong>中点骈点</strong>：<code>dd_mid_d_dd(P,dd)</code> 给出 \(\{(P+A)/2,(P+B)/2\}\)。</li>
+  <li><strong>实性</strong>：两个分点都射影实才算实骈点；共轭复点对或部分虚的骈点仍存在、可参与运算，但默认不绘制/不拾取。任一分为零对象时绘制退化为零/跳过。</li>
+</ul>
+
+<h2 id="why-pair">为什么不拆成两个点</h2>
+<p>直线与圆锥曲线在复射影平面上按重数恰有两个交点（Bezout 计数）：切割时可得到两个实点，相离时是一对共轭复点，相切时重合成一个二重点。若拆成两个有名字的点：</p>
+<ul>
+  <li>没有一种无状态代数公式能在绕相切支点一周后保持两个分支不交换（单值性障碍）；</li>
+  <li>虚交点会在实视图中“消失”，导致下游对象不稳定；</li>
+  <li>“中心/连线”等对两点对称的量反而需要单独维护。</li>
+</ul>
+<p>骈点把“无序”写进类型，使这些操作成为语义清晰的整体运算。确实需要单点时，可以显式解构或消骈，但要接受分支顺序或度量选择。</p>
+
+<h2 id="methods">相关构造方法</h2>
+<div class="wiki-table-wrap">
+<table class="wiki-table">
+  <thead><tr><th>构造</th><th>方法</th><th>输出</th></tr></thead>
+  <tbody>
+    <tr><td>两点成骈</td><td><a href="../dd_pair_d_d/"><code>dd_pair_d_d</code></a></td><td>骈点</td></tr>
+    <tr><td>直线∩圆锥曲线</td><td><a href="../dd_ins_c_l/"><code>dd_ins_c_l</code></a></td><td>骈点（两个交点）</td></tr>
+    <tr><td>两圆交点</td><td><a href="../dd_ins_c_c/"><code>dd_ins_c_c</code></a></td><td>骈点</td></tr>
+    <tr><td>曲线∩无穷远线</td><td><a href="../dd_inf_c/"><code>dd_inf_c</code></a></td><td>骈点（无穷远方向）</td></tr>
+    <tr><td>实焦点对</td><td><a href="../dd_rfoci_c/"><code>dd_rfoci_c</code></a></td><td>骈点</td></tr>
+    <tr><td>点与骈点的中点骈点</td><td><a href="../dd_mid_d_dd/"><code>dd_mid_d_dd</code></a></td><td>骈点</td></tr>
+    <tr><td>中心 / 连线</td><td><a href="../d_center_dd/"><code>d_center_dd</code></a>、<a href="../l_line_dd/"><code>l_line_dd</code></a></td><td>点 / 直线</td></tr>
+    <tr><td>消骈（排除已知点）</td><td><a href="../d_dissocExcl_dd_d/"><code>d_dissocExcl_dd_d</code></a></td><td>单点</td></tr>
+    <tr><td>骈点解构</td><td><a href="../d_d_dissoc_dd/"><code>d_d_dissoc_dd</code></a></td><td>两个单点</td></tr>
+    <tr><td>圆以骈点为直径</td><td><a href="../c_circle_dia_dd/"><code>c_circle_dia_dd</code></a></td><td>圆</td></tr>
+    <tr><td>骈焦点定椭圆/双曲线</td><td><a href="../c_ellip_fp_dd_d/"><code>c_ellip_fp_dd_d</code></a>、<a href="../c_hyper_fp_dd_d/"><code>c_hyper_fp_dd_d</code></a></td><td>圆锥曲线</td></tr>
+    <tr><td>骈点的极线叉线</td><td><a href="../x_polar_c_dd/"><code>x_polar_c_dd</code></a></td><td>叉线</td></tr>
+    <tr><td>骈点两分点的垂线/平行线对</td><td><a href="../x_perp_dd_l/"><code>x_perp_dd_l</code></a>、<a href="../x_par_dd_l/"><code>x_par_dd_l</code></a></td><td>叉线</td></tr>
+    <tr><td>叉线与直线交于骈点</td><td><a href="../dd_meet_x_l/"><code>dd_meet_x_l</code></a></td><td>骈点</td></tr>
+    <tr><td>叉线极点骈点</td><td><a href="../dd_polar_x_c/"><code>dd_polar_x_c</code></a></td><td>骈点</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="example">交互示例</h2>
+<p>椭圆 \(x^2/4+y^2/2.25=1\) 与直线 \(y=0.4\) 交于一对实点，输出骈点整体：</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+L1 : d_xy_f_f -2 0.4 # hidden
+L2 : d_xy_f_f 2 0.4 # hidden
+l : l_join_d_d L1 L2 # forest
+DD : dd_ins_c_l C l # sun
+</code></pre>
+<gmk3-embed title="骈点：椭圆与直线相交" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+L1 : d_xy_f_f -2 0.4 # hidden
+L2 : d_xy_f_f 2 0.4 # hidden
+l : l_join_d_d L1 L2 # forest
+DD : dd_ins_c_l C l # sun
+</gmk3-embed>
+
+<h2 id="caveats">退化与注意</h2>
+<ul>
+  <li>骈点的“中心”是仿射中点而非一般射影不变量；射影变换后需重新计算。</li>
+  <li>解构或拆成两点的多输出方法只按存储顺序输出，不保证随拖动/跨分支连续；优先保留骈点整体，或使用带已知点的消骈。</li>
+  <li><code>d_dissocExcl_dd_d</code> 用欧氏距离排除较近分点，等距时固定排除第一个分点，属于人为约定而非射影构造。</li>
+  <li>虚骈点、重根骈点、无穷远骈点都是合法对象；绘制默认跳过非实对象。</li>
+</ul>
+<p class="wiki-note">延伸阅读：<a href="../composite-objects/">复生量总览</a>、<a href="../cross-line/">叉线</a>、<a href="../conic-sections/">圆锥曲线</a>、<a href="../construction-methods/">构造方法总览</a>。</p>

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>骈点｜GeoMKY 维基</title>
+  <meta name="description" content="骈点是一对无序射影点 P,Q 的整体，用来无分支地表示直线与圆锥曲线的交点、两圆交点、焦点对等成对结构。">
+  <link rel="canonical" href="https://geomky.cloud/wiki/du-dot/">
+  <meta name="theme-color" content="#f6f2e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171510" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="骈点｜GeoMKY 维基">
+  <meta property="og:description" content="骈点是一对无序射影点 P,Q 的整体，用来无分支地表示直线与圆锥曲线的交点、两圆交点、焦点对等成对结构。">
+  <meta property="og:url" content="https://geomky.cloud/wiki/du-dot/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="骈点｜GeoMKY 维基">
+  <meta name="twitter:description" content="骈点是一对无序射影点 P,Q 的整体，用来无分支地表示直线与圆锥曲线的交点、两圆交点、焦点对等成对结构。">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/wiki.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://geomky.cloud/wiki/du-dot/#article",
+      "headline": "骈点",
+      "description": "骈点是一对无序射影点 P,Q 的整体，用来无分支地表示直线与圆锥曲线的交点、两圆交点、焦点对等成对结构。",
+      "url": "https://geomky.cloud/wiki/du-dot/",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-19",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "name": "GeoMKY 维基",
+        "url": "https://geomky.cloud/wiki/"
+      },
+      "keywords": "复生量, 骈点, DuDot, 点对, 交点对, 焦点对"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/wiki/du-dot/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://geomky.cloud/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "维基",
+          "item": "https://geomky.cloud/wiki/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "骈点",
+          "item": "https://geomky.cloud/wiki/du-dot/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud 首页">GeoMKY</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../gmk3_doc/">文档</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../">维基</a>
+      <a href="../../history/">历史</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+      <span class="lang-switch" aria-label="语言"><span aria-current="true">中文</span> / <a href="../../en/" hreflang="en" lang="en">EN</a></span>
+    </nav>
+  </header>
+
+  <main id="main" class="wiki-main" data-wiki-root="../">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../">首页</a> / <a href="../">维基</a> / <span aria-current="page">骈点</span>
+    </nav>
+
+    <article class="wiki-article">
+      <header class="wiki-article-head">
+        <p class="wiki-kicker">复生量</p>
+        <h1>骈点</h1>
+        <p class="lead">骈点是一对无序射影点 {P,Q} 的整体，用来无分支地表示直线与圆锥曲线的交点、两圆交点、焦点对等成对结构。</p>
+        <p class="wiki-meta">最后更新：2026-12-19</p>
+      </header>
+      <div class="wiki-content">
+<p><strong>骈点</strong>（<code>Ddot</code>，DSL 类型码 <code>dd</code>）是两个射影点的无序整体：</p>
+\[
+D=\{P,Q\},\qquad \{P,Q\}=\{Q,P\}.
+\]
+<p>它把“两个交点”“一对焦点”等自然成对但无先后顺序的几何对象作为一等公民保存，不强行给两个点编号。</p>
+
+<h2 id="structure">结构、中心与连线</h2>
+<ul>
+  <li><strong>连线</strong>：<code>l_line_dd(dd)</code> 给出 \(l=P\times Q\)。</li>
+  <li><strong>仿射中心</strong>：<code>d_center_dd(dd)</code> 给出中点 \(M=(P+Q)/2\)（仿射概念，依赖无穷远直线）。</li>
+  <li><strong>中点骈点</strong>：<code>dd_mid_d_dd(P,dd)</code> 给出 \(\{(P+A)/2,(P+B)/2\}\)。</li>
+  <li><strong>实性</strong>：两个分点都射影实才算实骈点；共轭复点对或部分虚的骈点仍存在、可参与运算，但默认不绘制/不拾取。任一分为零对象时绘制退化为零/跳过。</li>
+</ul>
+
+<h2 id="why-pair">为什么不拆成两个点</h2>
+<p>直线与圆锥曲线在复射影平面上按重数恰有两个交点（Bezout 计数）：切割时可得到两个实点，相离时是一对共轭复点，相切时重合成一个二重点。若拆成两个有名字的点：</p>
+<ul>
+  <li>没有一种无状态代数公式能在绕相切支点一周后保持两个分支不交换（单值性障碍）；</li>
+  <li>虚交点会在实视图中“消失”，导致下游对象不稳定；</li>
+  <li>“中心/连线”等对两点对称的量反而需要单独维护。</li>
+</ul>
+<p>骈点把“无序”写进类型，使这些操作成为语义清晰的整体运算。确实需要单点时，可以显式解构或消骈，但要接受分支顺序或度量选择。</p>
+
+<h2 id="methods">相关构造方法</h2>
+<div class="wiki-table-wrap">
+<table class="wiki-table">
+  <thead><tr><th>构造</th><th>方法</th><th>输出</th></tr></thead>
+  <tbody>
+    <tr><td>两点成骈</td><td><a href="../dd_pair_d_d/"><code>dd_pair_d_d</code></a></td><td>骈点</td></tr>
+    <tr><td>直线∩圆锥曲线</td><td><a href="../dd_ins_c_l/"><code>dd_ins_c_l</code></a></td><td>骈点（两个交点）</td></tr>
+    <tr><td>两圆交点</td><td><a href="../dd_ins_c_c/"><code>dd_ins_c_c</code></a></td><td>骈点</td></tr>
+    <tr><td>曲线∩无穷远线</td><td><a href="../dd_inf_c/"><code>dd_inf_c</code></a></td><td>骈点（无穷远方向）</td></tr>
+    <tr><td>实焦点对</td><td><a href="../dd_rfoci_c/"><code>dd_rfoci_c</code></a></td><td>骈点</td></tr>
+    <tr><td>点与骈点的中点骈点</td><td><a href="../dd_mid_d_dd/"><code>dd_mid_d_dd</code></a></td><td>骈点</td></tr>
+    <tr><td>中心 / 连线</td><td><a href="../d_center_dd/"><code>d_center_dd</code></a>、<a href="../l_line_dd/"><code>l_line_dd</code></a></td><td>点 / 直线</td></tr>
+    <tr><td>消骈（排除已知点）</td><td><a href="../d_dissocExcl_dd_d/"><code>d_dissocExcl_dd_d</code></a></td><td>单点</td></tr>
+    <tr><td>骈点解构</td><td><a href="../d_d_dissoc_dd/"><code>d_d_dissoc_dd</code></a></td><td>两个单点</td></tr>
+    <tr><td>圆以骈点为直径</td><td><a href="../c_circle_dia_dd/"><code>c_circle_dia_dd</code></a></td><td>圆</td></tr>
+    <tr><td>骈焦点定椭圆/双曲线</td><td><a href="../c_ellip_fp_dd_d/"><code>c_ellip_fp_dd_d</code></a>、<a href="../c_hyper_fp_dd_d/"><code>c_hyper_fp_dd_d</code></a></td><td>圆锥曲线</td></tr>
+    <tr><td>骈点的极线叉线</td><td><a href="../x_polar_c_dd/"><code>x_polar_c_dd</code></a></td><td>叉线</td></tr>
+    <tr><td>骈点两分点的垂线/平行线对</td><td><a href="../x_perp_dd_l/"><code>x_perp_dd_l</code></a>、<a href="../x_par_dd_l/"><code>x_par_dd_l</code></a></td><td>叉线</td></tr>
+    <tr><td>叉线与直线交于骈点</td><td><a href="../dd_meet_x_l/"><code>dd_meet_x_l</code></a></td><td>骈点</td></tr>
+    <tr><td>叉线极点骈点</td><td><a href="../dd_polar_x_c/"><code>dd_polar_x_c</code></a></td><td>骈点</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="example">交互示例</h2>
+<p>椭圆 \(x^2/4+y^2/2.25=1\) 与直线 \(y=0.4\) 交于一对实点，输出骈点整体：</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+L1 : d_xy_f_f -2 0.4 # hidden
+L2 : d_xy_f_f 2 0.4 # hidden
+l : l_join_d_d L1 L2 # forest
+DD : dd_ins_c_l C l # sun
+</code></pre>
+<figure class="gmk3-embed" data-display="canvas">
+  <template class="gmk3-source">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+L1 : d_xy_f_f -2 0.4 # hidden
+L2 : d_xy_f_f 2 0.4 # hidden
+l : l_join_d_d L1 L2 # forest
+DD : dd_ins_c_l C l # sun</template>
+  <iframe src="https://gmk3.mduo.cloud/" title="骈点：椭圆与直线相交" loading="lazy" style="height: 480px"></iframe>
+  <p class="gmk3-embed-error" role="alert" hidden></p>
+</figure>
+
+<h2 id="caveats">退化与注意</h2>
+<ul>
+  <li>骈点的“中心”是仿射中点而非一般射影不变量；射影变换后需重新计算。</li>
+  <li>解构或拆成两点的多输出方法只按存储顺序输出，不保证随拖动/跨分支连续；优先保留骈点整体，或使用带已知点的消骈。</li>
+  <li><code>d_dissocExcl_dd_d</code> 用欧氏距离排除较近分点，等距时固定排除第一个分点，属于人为约定而非射影构造。</li>
+  <li>虚骈点、重根骈点、无穷远骈点都是合法对象；绘制默认跳过非实对象。</li>
+</ul>
+<p class="wiki-note">延伸阅读：<a href="../composite-objects/">复生量总览</a>、<a href="../cross-line/">叉线</a>、<a href="../conic-sections/">圆锥曲线</a>、<a href="../construction-methods/">构造方法总览</a>。</p>
+      </div>
+      <footer class="wiki-article-foot">
+        <div class="wiki-tags" aria-label="条目标签"><a class="wiki-tag" href="../search/?q=复生量">复生量</a> <a class="wiki-tag" href="../search/?q=骈点">骈点</a> <a class="wiki-tag" href="../search/?q=DuDot">DuDot</a> <a class="wiki-tag" href="../search/?q=点对">点对</a> <a class="wiki-tag" href="../search/?q=交点对">交点对</a> <a class="wiki-tag" href="../search/?q=焦点对">焦点对</a></div>
+      </footer>
+    </article>
+    <section class="wiki-related" aria-labelledby="related">
+      <h2 id="related">相关条目</h2>
+      <div class="wiki-related-grid">
+        <a class="wiki-related-card" href="../composite-objects/"><strong>复生量</strong><span>复生量是 GMK3 把成对、三元或四元几何结构作为无序整体保存的一等对象体系，覆盖骈点、合点、叉线、骈叉线、汆点、汆线与汆圆。</span></a>
+        <a class="wiki-related-card" href="../cross-line/"><strong>叉线</strong><span>叉线是两条无序射影直线 {l,m} 的整体，与骈点对偶，可表示切线对、渐近线、主轴、极线对等结构。</span></a>
+        <a class="wiki-related-card" href="../qu-dot/"><strong>合点</strong><span>合点是两个骈点的配对整体，带有一层分组约定；心点、衍骈点、衍线与骈叉线等导出量依赖该配对。</span></a>
+        <a class="wiki-related-card" href="../tri-dot/"><strong>汆点</strong><span>汆点是三个射影点的无序整体，即三角形的直接抽象，承载四心、内外切圆、旁心、九点圆与欧拉线等经典构造。</span></a>
+        <a class="wiki-related-card" href="../d_meet_l_l/"><strong>两线交点 · d_meet_l_l</strong><span>两直线叉积得到射影交点，平行线自然交于无穷远点。</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="页脚导航">
+      <a href="../../">首页</a>
+      <a href="../">维基</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../../gmk3_doc/">GMK3 文档</a>
+      <a href="../../history/">历史与归档</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 在线版</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 源码</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 归档仓库</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 归档仓库</a>
+    </nav>
+    <p>geomky.cloud 是 GeoMKY 系列的官方信息源，由 Duo / Duo-Star 维护。最后更新：2026-12-19。</p>
+    <p>维基内容采用中文编写，遵循 MIT 许可证；具体条款以仓库 <code>LICENSE</code> 为准。</p>
+  </footer>
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <script defer src="../../assets/wiki.js"></script>
+  <script defer src="../../assets/gmk3-embed.js"></script>
+</body>
+</html>

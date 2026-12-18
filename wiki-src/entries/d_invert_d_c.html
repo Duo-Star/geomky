@@ -1,0 +1,78 @@
+---
+title: 点关于圆反演 · d_invert_d_c
+slug: d_invert_d_c
+category: 构造方法 · 点
+aliases: d_invert_d_c, Invert point, 反演点
+tags: 构造方法, 点, 反演点
+summary: 圆反演：P' = O + r²/|P−O|² · (P−O)，广义直线圆退化为镜像。
+updated: 2026-12-19
+order: 2000
+related: construction-methods
+---
+<p><strong>点关于圆反演</strong>（<code>d_invert_d_c</code>）：圆反演：P' = O + r²/|P−O|² · (P−O)，广义直线圆退化为镜像。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>设圆 \(C\) 的齐次矩阵为圆系数形式 \(A(x^2+y^2)+2Dxz+2Eyz+Fz^2=0\)。实现用中心化齐次多项式构造反演像：圆心映射为零点，非 \(I,J\) 的无穷远点映射回圆心，圆上点固定。</p>
+<p>当 \(A=0\) 时圆退化为广义直线，公式自动变为关于该直线的镜像反射。这是射影平面上的标准 Cremona 二次变换在圆上的限制。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>d_invert_d_c</code>，输出 <code>点</code>；输入 <code>点</code>、<code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : d_invert_d_c P C</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">Q : d_invert_d_c P C</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+C : c_circle_cr_d_f O 1.5 # navy
+P : d_xy_f_f 0.75 0.5 # red
+Q : d_invert_d_c P C # sun
+</code></pre>
+<gmk3-embed title="点关于圆反演 d_invert_d_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+C : c_circle_cr_d_f O 1.5 # navy
+P : d_xy_f_f 0.75 0.5 # red
+Q : d_invert_d_c P C # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Dot(
+        conic(args, 1).circle_invert_dot(&amp;dot(args, 0)),
+    ))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_as_circle.rs#L299" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_as_circle.rs:299</code></a></p>
+<pre><code class="language-rust">pub fn circle_invert_dot(&amp;self, p: &amp;Dot) -&gt; Dot {
+    let q0 = self.normalize().unwrap_or(*self);
+    let pn = p.normalize().unwrap_or(*p);
+    let (a0, d0, e0, f0) = (q0.a(), q0.d(), q0.e(), q0.f());
+    let (x, y, z) = (pn.x(), pn.y(), pn.z());
+    let k0 = d0 * d0 + e0 * e0 - a0 * f0;
+
+    let out = if a0.is_zero() {
+        // 广义直线退化：反射公式
+        let p_q_p = d0 * x * z.mul_f64(2.0) + e0 * y * z.mul_f64(2.0) + f0 * z * z;
+        Dot::new(k0 * z * x - d0 * p_q_p, k0 * z * y - e0 * p_q_p, k0 * z * z)
+    } else {
+        let dx = a0 * x + d0 * z;
+        let dy = a0 * y + e0 * z;
+        let n2 = dx * dx + dy * dy;
+        Dot::new(k0 * z * dx - d0 * n2, k0 * z * dy - e0 * n2, a0 * n2)
+    };
+    out.normalize().unwrap_or(out)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>圆内部的点反演到圆外，反之亦然；圆心是反演的基点，映射到零对象 (0:0:0)。</li>
+<li>接口不校验第二个实参一定是圆；对任意圆锥曲线只按圆系数公式做代数延拓，未必是几何反演。</li>
+<li>反演由圆/广义直线系数定义，对复点同样成立；圆上点数值上可能不严格不动，需容差比较。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

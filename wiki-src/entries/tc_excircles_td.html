@@ -1,0 +1,74 @@
+---
+title: 汆点三旁切圆 · tc_excircles_td
+slug: tc_excircles_td
+category: 构造方法 · 汆点、汆线与汆圆
+aliases: tc_excircles_td, Excircles of TriDot, 汆点·三旁切圆
+tags: 构造方法, 汆圆, 汆点·三旁切圆, 复生量
+summary: 三角形三个旁切圆组成的汆圆。
+updated: 2026-12-19
+order: 2500
+related: tri-circle, construction-methods, tri-dot
+---
+<p><strong>汆点三旁切圆</strong>（<code>tc_excircles_td</code>）：三角形三个旁切圆组成的汆圆。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对每个旁心 \(I_a\)，取它到对边 \(BC\) 的垂足 \(E_a\) 作为圆上一点，构造圆</p>
+\[
+\Gamma_a=\text{circle}(I_a,E_a),
+\]
+<p>其余旁心同理；三个旁切圆作为成员组成汆圆 \(TC=\{\Gamma_a,\Gamma_b,\Gamma_c\}\)。这是“内心 + 垂足”构造在三个旁心上的自然提升。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>tc_excircles_td</code>，输出 <code>汆圆</code>；输入 <code>汆点</code>。</p>
+<pre><code class="language-gmk3">out : tc_excircles_td TD</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">TC : tc_excircles_td T</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 0 0 # red
+B : d_xy_f_f 1.6 0 # sky
+C1 : d_xy_f_f 0.4 1.2 # forest
+T : td_d_d_d A B C1 # hidden
+TC : tc_excircles_td T # sun
+[views]
+active 0
+view mode=projective center=0.9,0.7 half_height=2.6 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</code></pre>
+<gmk3-embed title="汆点三旁切圆 tc_excircles_td 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 0 0 # red
+B : d_xy_f_f 1.6 0 # sky
+C1 : d_xy_f_f 0.4 1.2 # forest
+T : td_d_d_d A B C1 # hidden
+TC : tc_excircles_td T # sun
+[views]
+active 0
+view mode=projective center=0.9,0.7 half_height=2.6 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Tcir(tdot(args, 0).excircles()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/t_dot/t_dot.rs#L226" rel="noopener"><code>src/pakoo_forest/geo/t_dot/t_dot.rs:226</code></a></p>
+<pre><code class="language-rust">pub fn excircles(&amp;self) -&gt; Tcir {
+    let ex = self.excenters();
+    let [bc, ca, ab] = self.side_lines();
+    Tcir::new(
+        Conic::circle_from_center_point(ex.p(), Self::foot(bc, &amp;ex.p())),
+        Conic::circle_from_center_point(ex.q(), Self::foot(ca, &amp;ex.q())),
+        Conic::circle_from_center_point(ex.r(), Self::foot(ab, &amp;ex.r())),
+    )
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>复三角形按主值边长分支可能交换内/旁切身份；三个圆仍返回合法广义圆成员。</li>
+<li>退化三角形时旁心/垂足退化，圆可能为点圆/广义直线/零对象。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

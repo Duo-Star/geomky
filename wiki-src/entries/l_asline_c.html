@@ -1,0 +1,75 @@
+---
+title: 退化曲线提取直线 · l_asline_c
+slug: l_asline_c
+category: 构造方法 · 直线
+aliases: l_asline_c, Degenerate line, 曲线退化为直线
+tags: 构造方法, 直线, 曲线退化为直线
+summary: 从秩 1 二重直线圆锥曲线 Q = l lᵀ 中提取直线 l。
+updated: 2026-12-19
+order: 2100
+related: construction-methods
+---
+<p><strong>退化曲线提取直线</strong>（<code>l_asline_c</code>）：从秩 1 二重直线圆锥曲线 Q = l lᵀ 中提取直线 l。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>二重直线圆锥曲线的矩阵为秩 1 对称矩阵</p>
+\[
+Q=\mathbf l\,\mathbf l^{\mathsf T},\qquad \mathbf l(\mathbf x)=0,
+\]
+<p>其方程等价于 \(l(x)^2=0\)。实现直接取矩阵模长最大的一行并归一化，恢复直线 \(l\)（与整体符号无关）。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>l_asline_c</code>，输出 <code>直线</code>；输入 <code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : l_asline_c C</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">m : l_asline_c C</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # hidden
+B : d_xy_f_f 2 1 # hidden
+l : l_join_d_d A B # navy
+C : c_asconic_l l # hidden
+m : l_asline_c C # sun
+</code></pre>
+<gmk3-embed title="退化曲线提取直线 l_asline_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # hidden
+B : d_xy_f_f 2 1 # hidden
+l : l_join_d_d A B # navy
+C : c_asconic_l l # hidden
+m : l_asline_c C # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Line(conic(args, 0).as_line()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic.rs#L436" rel="noopener"><code>src/pakoo_forest/geo/conic/conic.rs:436</code></a></p>
+<pre><code class="language-rust">pub fn as_line(&amp;self) -&gt; Line {
+    let mut r_max = 0usize;
+    let mut max_n = 0.0f64;
+    for r in 0..3 {
+        let n = self.q.row_cov(r).norm();
+        if n &gt; max_n {
+            max_n = n;
+            r_max = r;
+        }
+    }
+    self.q
+        .row_cov(r_max)
+        .normalize()
+        .map(Line::from_cov3c)
+        .unwrap_or(Line::from_cov3c(self.q.row_cov(0)))
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>数学前提是矩阵秩为 1；接口不校验，对秩 2/3 矩阵只按最大行系数返回，并不代表退化直线。</li>
+<li>注意 <code>c_asconic_l</code> 构造的是 \(l^2\) 二次型，而不是广义圆空间中的 \(l\cup l_\infty\)。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

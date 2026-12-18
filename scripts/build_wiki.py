@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 from pathlib import Path
 
@@ -17,6 +18,11 @@ SRC = ROOT / "wiki-src" / "entries"
 OUT = ROOT / "wiki"
 SITE = "https://geomky.cloud"
 UPDATED = "2026-12-19"
+GMK3_EMBED_URL = os.environ.get("GMK3_EMBED_URL", "https://gmk3.mduo.cloud/").strip()
+if not GMK3_EMBED_URL.endswith("/"):
+    GMK3_EMBED_URL += "/"
+if not re.match(r"^https?://", GMK3_EMBED_URL):
+    raise SystemExit(f"invalid GMK3_EMBED_URL: {GMK3_EMBED_URL}")
 
 
 def parse_entry(path: Path) -> dict:
@@ -82,6 +88,66 @@ def plain_math_text(value: str) -> str:
 def meta_desc(text: str, limit: int = 155) -> str:
     text = strip_tags(plain_math_text(text))
     return text if len(text) <= limit else text[: limit - 1] + "…"
+
+
+GMK3_EMBED_RE = re.compile(
+    r"<gmk3-embed(?P<attrs>[^>]*)>(?P<body>.*?)</gmk3-embed>", re.S
+)
+GMK3_ATTR_RE = re.compile(r'([A-Za-z][A-Za-z0-9_-]*)\s*=\s*"([^"]*)"')
+GMK3_ALLOWED_ATTRS = {"geometry", "view", "display", "title", "height"}
+
+
+def expand_gmk3_embeds(body: str) -> tuple[str, bool]:
+    """Expand <gmk3-embed ...>DSL</gmk3-embed> blocks into static iframe figures."""
+    found = False
+
+    def replace(match: re.Match) -> str:
+        nonlocal found
+        found = True
+        attrs = {
+            key: html.unescape(value)
+            for key, value in GMK3_ATTR_RE.findall(match.group("attrs"))
+        }
+        unknown = set(attrs) - GMK3_ALLOWED_ATTRS
+        if unknown:
+            raise SystemExit(f"unknown gmk3-embed attribute(s): {sorted(unknown)}")
+        dsl = match.group("body").strip("\n")
+        if not dsl.strip():
+            raise SystemExit("empty gmk3-embed block")
+        display = attrs.get("display", "canvas")
+        if display not in {"canvas", "overview"}:
+            raise SystemExit(f"invalid gmk3-embed display: {display}")
+        view = attrs.get("view")
+        if view is not None:
+            if not view.isdigit():
+                raise SystemExit(f"invalid gmk3-embed view: {view}")
+            view = str(int(view))
+        height_raw = attrs.get("height", "480")
+        if not height_raw.isdigit():
+            raise SystemExit(f"invalid gmk3-embed height: {height_raw}")
+        height = max(320, min(900, int(height_raw)))
+        title = attrs.get("title", "GMK3 交互图")
+
+        data_attrs = [f'data-display="{esc(display, True)}"']
+        geometry_attr = ""
+        if attrs.get("geometry"):
+            data_attrs.append(f'data-geometry="{esc(attrs["geometry"], True)}"')
+        if view is not None:
+            data_attrs.append(f'data-view="{view}"')
+        return (
+            f'<figure class="gmk3-embed" {" ".join(data_attrs)}>\n'
+            f'  <template class="gmk3-source">{html.escape(dsl, quote=False)}</template>\n'
+            f'  <iframe src="{esc(GMK3_EMBED_URL, True)}" '
+            f'title="{esc(title, True)}" loading="lazy" '
+            f'style="height: {height}px"></iframe>\n'
+            f'  <p class="gmk3-embed-error" role="alert" hidden></p>\n'
+            f'</figure>'
+        )
+
+    out = GMK3_EMBED_RE.sub(replace, body)
+    if "<gmk3-embed" in out:
+        raise SystemExit("unclosed or malformed <gmk3-embed> block")
+    return out, found
 
 
 def esc(value: str, attr: bool = False) -> str:
@@ -242,6 +308,7 @@ def main() -> None:
                 },
             ],
         }
+        entry_body, has_gmk3_embed = expand_gmk3_embeds(e["body"])
         body = f'''  <main id="main" class="wiki-main" data-wiki-root="../">
     <nav class="breadcrumb" aria-label="面包屑">
       <a href="../../">首页</a> / <a href="../">维基</a> / <span aria-current="page">{esc(e["title"])}</span>
@@ -255,7 +322,7 @@ def main() -> None:
         <p class="wiki-meta">最后更新：{esc(e["updated"])}</p>
       </header>
       <div class="wiki-content">
-{e["body"]}
+{entry_body}
       </div>
       <footer class="wiki-article-foot">
         <div class="wiki-tags" aria-label="条目标签">{tags_html}</div>
@@ -266,6 +333,8 @@ def main() -> None:
         scripts = '''  <script defer src="../../assets/katex/katex.min.js"></script>
   <script defer src="../../assets/katex/auto-render.min.js"></script>
   <script defer src="../../assets/wiki.js"></script>'''
+        if has_gmk3_embed:
+            scripts += '\n  <script defer src="../../assets/gmk3-embed.js"></script>'
         out = page_shell(
             title=f'{e["title"]}｜GeoMKY 维基',
             description=desc,

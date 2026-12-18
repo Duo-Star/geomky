@@ -1,0 +1,76 @@
+---
+title: 六系数圆锥曲线 · c_quad_f_f_f_f_f_f
+slug: c_quad_f_f_f_f_f_f
+category: 构造方法 · 圆锥曲线
+aliases: c_quad_f_f_f_f_f_f, Conic by coefficients, 六系数圆锥曲线
+tags: 构造方法, 圆锥曲线, 六系数圆锥曲线
+summary: 直接用六个实系数 (A,B,C,D,E,F) 给出对称矩阵二次型。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods
+---
+<p><strong>六系数圆锥曲线</strong>（<code>c_quad_f_f_f_f_f_f</code>）：直接用六个实系数 (A,B,C,D,E,F) 给出对称矩阵二次型。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>参数顺序为 \((A,B,C,D,E,F)\)，对应</p>
+\[
+Q=\begin{pmatrix}
+A&B&D\\
+B&C&E\\
+D&E&F
+\end{pmatrix},
+\qquad
+A x^2+2Bxy+C y^2+2Dxz+2Eyz+F z^2=0 .
+\]
+<p>注意交叉项 \(xy,xz,yz\) 的系数在方程中分别是 \(2B,2D,2E\)；若想用传统系数 \(B'xy\) 请传 \(B=B'/2\)。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_quad_f_f_f_f_f_f</code>，输出 <code>圆锥曲线</code>；输入 <code>实数</code>、<code>实数</code>、<code>实数</code>、<code>实数</code>、<code>实数</code>、<code>实数</code>。</p>
+<pre><code class="language-gmk3">out : c_quad_f_f_f_f_f_f 0 0 0 0 0 0</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_quad_f_f_f_f_f_f 1 0 1 0 0 -1</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+C : c_quad_f_f_f_f_f_f 1 0 1 0 0 -1 # navy
+</code></pre>
+<gmk3-embed title="六系数圆锥曲线 c_quad_f_f_f_f_f_f 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+C : c_quad_f_f_f_f_f_f 1 0 1 0 0 -1 # navy
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Conic(Conic::from_f64s(
+        lit(args, 0),
+        lit(args, 1),
+        lit(args, 2),
+        lit(args, 3),
+        lit(args, 4),
+        lit(args, 5),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic.rs#L76" rel="noopener"><code>src/pakoo_forest/geo/conic/conic.rs:76</code></a></p>
+<pre><code class="language-rust">pub const fn from_f64s(a: f64, b: f64, c: f64, d: f64, e: f64, f: f64) -&gt; Conic {
+    Conic::new(
+        Complex::from_f64(a),
+        Complex::from_f64(b),
+        Complex::from_f64(c),
+        Complex::from_f64(d),
+        Complex::from_f64(e),
+        Complex::from_f64(f),
+    )
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>六系数全为零时为零曲线；任意实系数都合法输入，可表示椭圆、双曲线、抛物线、退化线对、点圆或空集（如 x²+y²+1=0 无实点）。</li>
+<li>交叉项注意 2 倍因子。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

@@ -1,0 +1,110 @@
+---
+title: 圆锥曲线·四点+切线点 · c_conic_4pt_tangent_d_d_d_d_d
+slug: c_conic_4pt_tangent_d_d_d_d_d
+category: 构造方法 · 圆锥曲线
+aliases: c_conic_4pt_tangent_d_d_d_d_d, Conic by 4 points & tangent point, 圆锥曲线·四点+切线点
+tags: 构造方法, 圆锥曲线, 圆锥曲线·四点+切线点
+summary: 过四点且在一点处沿指定切线方向的圆锥曲线。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods
+---
+<p><strong>圆锥曲线·四点+切线点</strong>（<code>c_conic_4pt_tangent_d_d_d_d_d</code>）：过四点且在一点处沿指定切线方向的圆锥曲线。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>设 \(A,B,C,D\) 在曲线上，切线点为 \(T_A\)，则 \(t_A=A\times T_A\) 是 A 处切线。所有过 \(A,B,C\) 且 A 处切于 \(t_A\) 的圆锥曲线构成铅笔</p>
+\[
+Q(\lambda)=q_1+\lambda q_2,\quad
+q_1=t_A l_{BC}^{\mathsf T}+l_{BC}t_A^{\mathsf T},\quad
+q_2=l_{AB}l_{AC}^{\mathsf T}+l_{AC}l_{AB}^{\mathsf T}.
+\]
+<p>代入 \(D\) 得无分母组合</p>
+\[
+s_1=(l_{AB}\cdot D)(l_{AC}\cdot D),\quad
+s_2=(t_A\cdot D)(l_{BC}\cdot D),\quad
+Q=s_1q_1-s_2q_2.
+\]
+<p>输出归一化；对偶形式是四切线+切点。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_conic_4pt_tangent_d_d_d_d_d</code>，输出 <code>圆锥曲线</code>；输入 <code>点</code>、<code>点</code>、<code>点</code>、<code>点</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : c_conic_4pt_tangent_d_d_d_d_d P P2 P3 P4 P5</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_conic_4pt_tangent_d_d_d_d_d A B C1 D T</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 2 0 # red
+B : d_xy_f_f 0 1.5 # red
+C1 : d_xy_f_f -2 0 # sky
+D : d_xy_f_f 0 -1.5 # sky
+T : d_xy_f_f 2 1 # forest
+C : c_conic_4pt_tangent_d_d_d_d_d A B C1 D T # navy
+</code></pre>
+<gmk3-embed title="圆锥曲线·四点+切线点 c_conic_4pt_tangent_d_d_d_d_d 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 2 0 # red
+B : d_xy_f_f 0 1.5 # red
+C1 : d_xy_f_f -2 0 # sky
+D : d_xy_f_f 0 -1.5 # sky
+T : d_xy_f_f 2 1 # forest
+C : c_conic_4pt_tangent_d_d_d_d_d A B C1 D T # navy
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Conic(Conic::conic_from_4dots_tangent_point(
+        dot(args, 0),
+        dot(args, 1),
+        dot(args, 2),
+        dot(args, 3),
+        dot(args, 4),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L329" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:329</code></a></p>
+<pre><code class="language-rust">pub fn conic_from_4dots_tangent_point(
+    a: Dot,
+    b: Dot,
+    c: Dot,
+    d: Dot,
+    tangent_point: Dot,
+) -&gt; Conic {
+    Conic::conic_from_4dots_tangent(a, b, c, d, a.join(tangent_point))
+}</code></pre>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L303" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:303</code></a></p>
+<pre><code class="language-rust">pub fn conic_from_4dots_tangent(a: Dot, b: Dot, c: Dot, d: Dot, tangent: Line) -&gt; Conic {
+    let a = a.normalize().unwrap_or(a);
+    let b = b.normalize().unwrap_or(b);
+    let c = c.normalize().unwrap_or(c);
+    let d = d.normalize().unwrap_or(d);
+    let t = tangent.normalize().unwrap_or(tangent);
+
+    let l_ab = a.join(b);
+    let l_ac = a.join(c);
+    let l_bc = b.join(c);
+    let outer = |u: Line, v: Line| {
+        Mat3C::from_outer(Vec3C::from_array(u.to_array()), v.to_cov3c())
+    };
+    let q1 = outer(t, l_bc).add(&amp;outer(l_bc, t));
+    let q2 = outer(l_ab, l_ac).add(&amp;outer(l_ac, l_ab));
+
+    let s1 = l_ab.evaluate(&amp;d) * l_ac.evaluate(&amp;d);
+    let s2 = t.evaluate(&amp;d) * l_bc.evaluate(&amp;d);
+
+    let q = q1.mul_complex(s1).sub(&amp;q2.mul_complex(s2));
+    let out = Conic::from_matrix(q);
+    out.normalize().unwrap_or(out)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>点的顺序很重要：<code>in4</code> 是与 A 连成切线的点；四点中如有重合/三点共线可能退化或为零。</li>
+<li>不校验切线点不等于 A；T=A 时切线退化为零，结果通常为零对象。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

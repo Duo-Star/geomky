@@ -1,0 +1,87 @@
+---
+title: 骈叉线
+slug: du-cross-line
+category: 复生量
+tags: 复生量, 骈叉线, DuCrossLine, DXLine, 四条直线
+aliases: 骈叉线, 骈交叉直线, DuCrossLine, DXLine, 一对叉线
+summary: 骈叉线是一对叉线的无序组合（共四条成员直线），与合点对偶，用于全准线、合点交叉线与极点群等构造。
+updated: 2026-12-19
+order: 103
+related: composite-objects, cross-line, qu-dot, du-dot, dx_pair_x_x
+---
+<p><strong>骈叉线</strong>（<code>DuCrossLine</code> / <code>DXLine</code>，DSL 类型码 <code>dx</code>）是一对叉线的无序整体：</p>
+\[
+DX=\{X_1,X_2\},\qquad X_i=\{l_i,m_i\}.
+\]
+<p>绘制时展开为四条直线；它是合点的射影对偶：合点是两个骈点的二元组，骈叉线是两条叉线的二元组，因此处在 2/3/4 元对偶阶梯的第二层。</p>
+
+<h2 id="structure">结构</h2>
+<ul>
+  <li><strong>两中心骈点</strong>：<code>dd_center_dx(DX)</code> 返回 \(\{l_1\cap m_1,\ l_2\cap m_2\}\)。</li>
+  <li><strong>与直线交</strong>：<code>qd_meet_dx_l(DX,l)</code> 每条叉线分别与 l 交于一个骈点，按叉线分组组成合点。</li>
+  <li><strong>极点合点</strong>：<code>qd_polar_dx_c(DX,C)</code> 每条叉线的两条成员直线分别取极点成骈点，两骈点成合点。</li>
+  <li><strong>实性与绘制</strong>：四条成员直线都射影实时才绘制；任一成员为零直线则退化；整体无序，交换两叉线或叉线内两成员不改变几何对象。</li>
+</ul>
+
+<h2 id="methods">相关构造方法</h2>
+<div class="wiki-table-wrap">
+<table class="wiki-table">
+  <thead><tr><th>构造</th><th>方法</th><th>输出</th></tr></thead>
+  <tbody>
+    <tr><td>两叉线成骈叉</td><td><a href="../dx_pair_x_x/"><code>dx_pair_x_x</code></a></td><td>骈叉线</td></tr>
+    <tr><td>两骈点两两连线</td><td><a href="../dx_join_dd_dd/"><code>dx_join_dd_dd</code></a></td><td>骈叉线</td></tr>
+    <tr><td>合点的交叉骈叉线</td><td><a href="../dx_cross_qd/"><code>dx_cross_qd</code></a></td><td>骈叉线</td></tr>
+    <tr><td>曲线全部准线（实 + 复）</td><td><a href="../dx_directrix_c/"><code>dx_directrix_c</code></a></td><td>骈叉线</td></tr>
+    <tr><td>合点的极线骈叉线</td><td><a href="../dx_polar_c_qd/"><code>dx_polar_c_qd</code></a></td><td>骈叉线</td></tr>
+    <tr><td>两中心 / 与直线交 / 极点合点</td><td><a href="../dd_center_dx/"><code>dd_center_dx</code></a>、<a href="../qd_meet_dx_l/"><code>qd_meet_dx_l</code></a>、<a href="../qd_polar_dx_c/"><code>qd_polar_dx_c</code></a></td><td>骈点 / 合点 / 合点</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="example">交互示例</h2>
+<p>两条叉线分别由平行线对组成，形成四条直线的骈叉线：</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A1 : d_xy_f_f -1.5 -2 # hidden
+A2 : d_xy_f_f -1.5 2 # hidden
+l1 : l_join_d_d A1 A2 # hidden
+B1 : d_xy_f_f 1.5 -2 # hidden
+B2 : d_xy_f_f 1.5 2 # hidden
+l2 : l_join_d_d B1 B2 # hidden
+S1 : x_pair_l_l l1 l2 # hidden
+C1 : d_xy_f_f -2 -1 # hidden
+C2 : d_xy_f_f 2 -1 # hidden
+m1 : l_join_d_d C1 C2 # hidden
+D1 : d_xy_f_f -2 1 # hidden
+D2 : d_xy_f_f 2 1 # hidden
+m2 : l_join_d_d D1 D2 # hidden
+S2 : x_pair_l_l m1 m2 # hidden
+DX : dx_pair_x_x S1 S2 # sun
+</code></pre>
+<gmk3-embed title="骈叉线：一对叉线" height="480">
+// gmk3 0.0.5
+[geometry]
+A1 : d_xy_f_f -1.5 -2 # hidden
+A2 : d_xy_f_f -1.5 2 # hidden
+l1 : l_join_d_d A1 A2 # hidden
+B1 : d_xy_f_f 1.5 -2 # hidden
+B2 : d_xy_f_f 1.5 2 # hidden
+l2 : l_join_d_d B1 B2 # hidden
+S1 : x_pair_l_l l1 l2 # hidden
+C1 : d_xy_f_f -2 -1 # hidden
+C2 : d_xy_f_f 2 -1 # hidden
+m1 : l_join_d_d C1 C2 # hidden
+D1 : d_xy_f_f -2 1 # hidden
+D2 : d_xy_f_f 2 1 # hidden
+m2 : l_join_d_d D1 D2 # hidden
+S2 : x_pair_l_l m1 m2 # hidden
+DX : dx_pair_x_x S1 S2 # sun
+</gmk3-embed>
+
+<h2 id="caveats">退化与注意</h2>
+<ul>
+  <li><code>dx_directrix_c</code> 含虚焦点对应的复准线，因此这类骈叉线整个非实而不绘制；可分别用 <code>x_rdirectrix_c</code> 提取实准线对。</li>
+  <li><code>dx_join_dd_dd</code> 的两组连线共享原始点，重合点会使对应连线退化为零直线。</li>
+  <li>成员直线平行时叉线中心在无穷远，但骈叉线仍合法绘制为四条直线。</li>
+</ul>
+<p class="wiki-note">延伸阅读：<a href="../composite-objects/">复生量总览</a>、<a href="../cross-line/">叉线</a>、<a href="../qu-dot/">合点</a>、<a href="../construction-methods/">构造方法总览</a>。</p>

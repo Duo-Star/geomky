@@ -1,0 +1,74 @@
+---
+title: 汆点重心 · d_centroid_td
+slug: d_centroid_td
+category: 构造方法 · 点
+aliases: d_centroid_td, Centroid of TriDot, 汆点·重心
+tags: 构造方法, 点, 汆点·重心
+summary: 三角形三个顶点的仿射重心 (P+Q+R)/3。
+updated: 2026-12-19
+order: 2000
+related: construction-methods, tri-dot
+---
+<p><strong>汆点重心</strong>（<code>d_centroid_td</code>）：三角形三个顶点的仿射重心 (P+Q+R)/3。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对汆点 \(T=\{P,Q,R\}\)，重心是三点等权仿射组合：</p>
+\[
+G=\frac{P+Q+R}{3},
+\]
+<p>实现沿用齐次消去代表元缩放的 <code>affine_combo</code>：</p>
+\[
+G=\bigl(P_xQ_zR_z+Q_xP_zR_z+R_xP_zQ_z:\cdots:3P_zQ_zR_z\bigr).
+\]
+<p>它是仿射概念，只依赖无穷远直线，对三点置换对称。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>d_centroid_td</code>，输出 <code>点</code>；输入 <code>汆点</code>。</p>
+<pre><code class="language-gmk3">out : d_centroid_td TD</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">G : d_centroid_td T</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 0 0 # red
+B : d_xy_f_f 2 0 # sky
+C : d_xy_f_f 0.5 1.5 # forest
+T : td_d_d_d A B C # hidden
+G : d_centroid_td T # sun
+[views]
+active 0
+view mode=projective center=0.8,0.6 half_height=2.0 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</code></pre>
+<gmk3-embed title="汆点重心 d_centroid_td 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 0 0 # red
+B : d_xy_f_f 2 0 # sky
+C : d_xy_f_f 0.5 1.5 # forest
+T : td_d_d_d A B C # hidden
+G : d_centroid_td T # sun
+[views]
+active 0
+view mode=projective center=0.8,0.6 half_height=2.0 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Dot(tdot(args, 0).centroid()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/t_dot/t_dot.rs#L93" rel="noopener"><code>src/pakoo_forest/geo/t_dot/t_dot.rs:93</code></a></p>
+<pre><code class="language-rust">pub fn centroid(&amp;self) -&gt; Dot {
+    affine_combo(
+        [Complex::ONE, Complex::ONE, Complex::ONE],
+        [self.p, self.q, self.r],
+    )
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>顶点位于无穷远或点重复时，齐次公式自然落到无穷远或零对象。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

@@ -1,0 +1,69 @@
+---
+title: 骈叉线·全部准线 · dx_directrix_c
+slug: dx_directrix_c
+category: 构造方法 · 合点与骈叉线
+aliases: dx_directrix_c, Directrices, 骈叉线·虚实准线
+tags: 构造方法, 骈叉线, 骈叉线·虚实准线, 复生量
+summary: 实焦点对与虚焦点对分别取极线，得到包含四条准线（含复准线）的骈叉线。
+updated: 2026-12-19
+order: 2400
+related: du-cross-line, construction-methods, qu-dot
+---
+<p><strong>骈叉线·全部准线</strong>（<code>dx_directrix_c</code>）：实焦点对与虚焦点对分别取极线，得到包含四条准线（含复准线）的骈叉线。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对两对焦点骈点 \(\{D_{\text{real}},D_{\text{imag}}\}\)，每条焦点取极线成叉线：</p>
+\[
+X_i=\{Q\,F_{i,1},\ Q\,F_{i,2}\},\qquad
+DX=\{X_{\text{real}},X_{\text{imag}}\}.
+\]
+<p>椭圆/双曲线给出两条实准线与两条复准线；抛物线给出 \(\{d,l_\infty\}\) 与一组复准线。全部四条构成骈叉线，是对偶焦点铅笔的完整产物。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>dx_directrix_c</code>，输出 <code>骈叉线</code>；输入 <code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : dx_directrix_c C</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">DX : dx_directrix_c C</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 1.8 0 # hidden
+V : d_xy_f_f 0 1.4 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+DX : dx_directrix_c C # red
+RD : x_rdirectrix_c C # sun
+</code></pre>
+<gmk3-embed title="骈叉线·全部准线 dx_directrix_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 1.8 0 # hidden
+V : d_xy_f_f 0 1.4 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+DX : dx_directrix_c C # red
+RD : x_rdirectrix_c C # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::DXLine(conic(args, 0).conic_directrices()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L810" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:810</code></a></p>
+<pre><code class="language-rust">pub fn conic_directrices(&amp;self) -&gt; DXLine {
+    let (d1, d2) = self.conic_foci_pair();
+    DXLine::new(
+        XLine::new(self.polar(&amp;d1.p()), self.polar(&amp;d1.q())),
+        XLine::new(self.polar(&amp;d2.p()), self.polar(&amp;d2.q())),
+    )
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>对椭圆的虚焦点极线为共轭复直线，整个骈叉线含非实成员，因此默认不绘制；图中用 <code>x_rdirectrix_c</code> 单独显示两条实准线。</li>
+<li>抛物线含无穷远直线，实准线对为 {directrix, l∞}。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

@@ -1,0 +1,109 @@
+---
+title: 圆锥曲线·中心+切点+切线点+点 · c_conic_center_tangent_d_d_d_d
+slug: c_conic_center_tangent_d_d_d_d
+category: 构造方法 · 圆锥曲线
+aliases: c_conic_center_tangent_d_d_d_d, Conic by center & tangent, 圆锥曲线·中心+切点+切线点+点
+tags: 构造方法, 圆锥曲线, 圆锥曲线·中心+切点+切线点+点
+summary: 给定中心 O、曲线上点 A、切线方向点 T（AT 在 A 处切线）与另一点 B 的唯一中心圆锥曲线。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods
+---
+<p><strong>圆锥曲线·中心+切点+切线点+点</strong>（<code>c_conic_center_tangent_d_d_d_d</code>）：给定中心 O、曲线上点 A、切线方向点 T（AT 在 A 处切线）与另一点 B 的唯一中心圆锥曲线。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>利用中心对称得到 \(A'=2(l_\infty^{\mathsf T}A)O-(l_\infty^{\mathsf T}O)A\)，作直径 \(l=A\times O\)、切线 \(t=A\times T\)，取方向无穷远点并平移得到 \(t'=A'\times(t\times l_\infty)\)。所有以 O 为中心、在 A 处切于 t 的圆锥曲线构成双切铅笔；代入另一点 B 得到无除法组合</p>
+\[
+Q=(l\cdot B)^2\left(t\,t'^{\mathsf T}+t'\,t^{\mathsf T}\right)
+-2\,(t\cdot B)(t'\cdot B)\,(l\,l^{\mathsf T}),
+\]
+<p>最后做 Frobenius 归一化。当 B 从曲线内部扫过时结果可在椭圆与双曲线之间连续过渡。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_conic_center_tangent_d_d_d_d</code>，输出 <code>圆锥曲线</code>；输入 <code>点</code>、<code>点</code>、<code>点</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : c_conic_center_tangent_d_d_d_d P P2 P3 P4</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_conic_center_tangent_d_d_d_d O A T B</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # red
+A : d_xy_f_f 2 0 # sky
+T : d_xy_f_f 2 1 # hidden
+B : d_xy_f_f 0 1.5 # forest
+l : l_join_d_d A T # navy dashed
+C : c_conic_center_tangent_d_d_d_d O A T B # sun
+[views]
+active 0
+view mode=projective center=0.4,0.5 half_height=2.6 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</code></pre>
+<gmk3-embed title="圆锥曲线·中心+切点+切线点+点 c_conic_center_tangent_d_d_d_d 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # red
+A : d_xy_f_f 2 0 # sky
+T : d_xy_f_f 2 1 # hidden
+B : d_xy_f_f 0 1.5 # forest
+l : l_join_d_d A T # navy dashed
+C : c_conic_center_tangent_d_d_d_d O A T B # sun
+[views]
+active 0
+view mode=projective center=0.4,0.5 half_height=2.6 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Conic(Conic::conic_from_center_tangent(
+        dot(args, 0),
+        dot(args, 1),
+        dot(args, 2),
+        dot(args, 3),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L197" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:197</code></a></p>
+<pre><code class="language-rust">pub fn conic_from_center_tangent(
+    center: Dot,
+    a: Dot,
+    tangent_point: Dot,
+    b: Dot,
+) -&gt; Conic {
+    // 输入归一化只改变整体尺度，不改变几何；可避免高阶外积的数量级爆炸。
+    let o = center.normalize().unwrap_or(center);
+    let a = a.normalize().unwrap_or(a);
+    let t = tangent_point.normalize().unwrap_or(tangent_point);
+    let b = b.normalize().unwrap_or(b);
+
+    let a_prime = reflect_point(o, a);
+    let diameter = a.join(o);
+    let tangent = a.join(t);
+    let dir_inf = tangent.meet(Line::INF);
+    let tangent_prime = a_prime.join(dir_inf);
+
+    let outer = |u: Line, v: Line| {
+        Mat3C::from_outer(Vec3C::from_array(u.to_array()), v.to_cov3c())
+    };
+    let q_tangents = outer(tangent, tangent_prime).add(&amp;outer(tangent_prime, tangent));
+    let q_diameter = outer(diameter, diameter);
+
+    let s_a = tangent.evaluate(&amp;b);
+    let s_ap = tangent_prime.evaluate(&amp;b);
+    let s_l = diameter.evaluate(&amp;b);
+
+    let q = q_tangents
+        .mul_complex(s_l * s_l)
+        .sub(&amp;q_diameter.mul_complex((s_a * s_ap).mul_f64(2.0)));
+    let out = Conic::from_matrix(q);
+    out.normalize().unwrap_or(out)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>B 落在直径 AO 上时退化为二重直径线；B 落在切线 AT 上时退化为平行切线对；B=A 时为零对象。</li>
+<li>中心 O 在无穷远时自然得到抛物线型退化，不额外分支。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

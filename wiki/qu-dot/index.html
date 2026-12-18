@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>合点｜GeoMKY 维基</title>
+  <meta name="description" content="合点是两个骈点的配对整体，带有一层分组约定；心点、衍骈点、衍线与骈叉线等导出量依赖该配对。">
+  <link rel="canonical" href="https://geomky.cloud/wiki/qu-dot/">
+  <meta name="theme-color" content="#f6f2e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171510" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="合点｜GeoMKY 维基">
+  <meta property="og:description" content="合点是两个骈点的配对整体，带有一层分组约定；心点、衍骈点、衍线与骈叉线等导出量依赖该配对。">
+  <meta property="og:url" content="https://geomky.cloud/wiki/qu-dot/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="合点｜GeoMKY 维基">
+  <meta name="twitter:description" content="合点是两个骈点的配对整体，带有一层分组约定；心点、衍骈点、衍线与骈叉线等导出量依赖该配对。">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/wiki.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://geomky.cloud/wiki/qu-dot/#article",
+      "headline": "合点",
+      "description": "合点是两个骈点的配对整体，带有一层分组约定；心点、衍骈点、衍线与骈叉线等导出量依赖该配对。",
+      "url": "https://geomky.cloud/wiki/qu-dot/",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-19",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "name": "GeoMKY 维基",
+        "url": "https://geomky.cloud/wiki/"
+      },
+      "keywords": "复生量, 合点, QuDot, Qdot, 完全四点形, 配对"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/wiki/qu-dot/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://geomky.cloud/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "维基",
+          "item": "https://geomky.cloud/wiki/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "合点",
+          "item": "https://geomky.cloud/wiki/qu-dot/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud 首页">GeoMKY</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../gmk3_doc/">文档</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../">维基</a>
+      <a href="../../history/">历史</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+      <span class="lang-switch" aria-label="语言"><span aria-current="true">中文</span> / <a href="../../en/" hreflang="en" lang="en">EN</a></span>
+    </nav>
+  </header>
+
+  <main id="main" class="wiki-main" data-wiki-root="../">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../">首页</a> / <a href="../">维基</a> / <span aria-current="page">合点</span>
+    </nav>
+
+    <article class="wiki-article">
+      <header class="wiki-article-head">
+        <p class="wiki-kicker">复生量</p>
+        <h1>合点</h1>
+        <p class="lead">合点是两个骈点的配对整体，带有一层分组约定；心点、衍骈点、衍线与骈叉线等导出量依赖该配对。</p>
+        <p class="wiki-meta">最后更新：2026-12-19</p>
+      </header>
+      <div class="wiki-content">
+<p><strong>合点</strong>（<code>QuDot</code> / <code>Qdot</code>，DSL 类型码 <code>qd</code>）是两个骈点的无序对：</p>
+\[
+Q=\{D_1,D_2\}=\bigl\{\{p,q\},\{m,n\}\bigr\}.
+\]
+<p>它不是单纯的“四个无序点”：如何把四点分成两对（配对约定）是合点结构的一部分。四个点构成完全四点形时有三种对点分组方式，对应三个对角点；合点通过给定分组选定其中一个结构。</p>
+
+<h2 id="pairing">配对约定与导出量</h2>
+<p>设存储顺序为 \(p,q,m,n\)（第一骈点 \(\{p,q\}\)，第二骈点 \(\{m,n\}\)）。交换两骈点或交换骈点内部两点不改变几何合点；但改变分组（例如从 \(\{\{p,q\},\{m,n\}\}\) 改成 \(\{\{p,m\},\{q,n\}\}\)）通常改变对角点。</p>
+<ul>
+  <li><strong>心点</strong>：<code>d_center_qd(Q)</code> 为 \(l(p,q)\cap l(m,n)\)。</li>
+  <li><strong>衍骈点</strong>：<code>dd_deriv_qd(Q)</code> 为
+  \[
+  \{(p\cup n)\cap(m\cup q),\ (p\cup m)\cap(n\cup q)\}.
+  \]
+  它与心点一起构成完全四点形的三个对角点。</li>
+  <li><strong>衍线</strong>：<code>l_deriv_qd(Q)</code> 为两个衍分点的连线。</li>
+  <li><strong>骈叉线</strong>：<code>dx_cross_qd(Q)</code> 由两对交叉连线组成两条叉线（其中心正是两个衍分点）。</li>
+  <li><strong>拆出两骈点</strong>：<code>dd_pair1_qd</code> / <code>dd_pair2_qd</code> 按存储槽位返回 \(\{p,q\}\)、\(\{m,n\}\)；槽位不是几何不变量。</li>
+</ul>
+
+<h2 id="constructors">如何确定配对</h2>
+<ul>
+  <li><code>qd_d4_d_d_d_d(A,B,C,D)</code>：按输入顺序取 \(\{A,B\}\mid\{C,D\}\)。</li>
+  <li><code>qd_dd2_dd_dd(D1,D2)</code>：直接使用两个输入骈点作为分组。</li>
+  <li><code>qd_ins_x_x(Xa,Xb)</code>：交叉线 \(Xa=\{m,n\},Xb=\{a,b\}\) 的四个交点按交错配对 \(\{n\cap b,\ m\cap a\}\)、\(\{n\cap a,\ m\cap b\}\)；该分组在交换两叉线成员下不变，是两条叉线的规范合点。</li>
+  <li><code>qd_ins_x_c(X,C)</code>：叉线两条成员直线分别与曲线交于两个骈点，按叉线分支自然分组。</li>
+  <li><code>qd_foci_c(C)</code>：实焦点对与虚焦点对组成合点；<code>qd_vertices_c(C)</code>：两条主轴上的交点对组成合点。</li>
+</ul>
+
+<h2 id="methods">相关构造方法</h2>
+<div class="wiki-table-wrap">
+<table class="wiki-table">
+  <thead><tr><th>构造</th><th>方法</th><th>输出</th></tr></thead>
+  <tbody>
+    <tr><td>四点</td><td><a href="../qd_d4_d_d_d_d/"><code>qd_d4_d_d_d_d</code></a></td><td>合点</td></tr>
+    <tr><td>两骈点</td><td><a href="../qd_dd2_dd_dd/"><code>qd_dd2_dd_dd</code></a></td><td>合点</td></tr>
+    <tr><td>两叉线交点</td><td><a href="../qd_ins_x_x/"><code>qd_ins_x_x</code></a></td><td>合点</td></tr>
+    <tr><td>叉线与曲线交点</td><td><a href="../qd_ins_x_c/"><code>qd_ins_x_c</code></a></td><td>合点</td></tr>
+    <tr><td>虚实焦点</td><td><a href="../qd_foci_c/"><code>qd_foci_c</code></a></td><td>合点</td></tr>
+    <tr><td>曲线顶点</td><td><a href="../qd_vertices_c/"><code>qd_vertices_c</code></a></td><td>合点</td></tr>
+    <tr><td>骈叉线与直线交点</td><td><a href="../qd_meet_dx_l/"><code>qd_meet_dx_l</code></a></td><td>合点</td></tr>
+    <tr><td>心点 / 衍点 / 衍线</td><td><a href="../d_center_qd/"><code>d_center_qd</code></a>、<a href="../dd_deriv_qd/"><code>dd_deriv_qd</code></a>、<a href="../l_deriv_qd/"><code>l_deriv_qd</code></a></td><td>点 / 骈点 / 直线</td></tr>
+    <tr><td>骈叉线</td><td><a href="../dx_cross_qd/"><code>dx_cross_qd</code></a></td><td>骈叉线</td></tr>
+    <tr><td>骈叉线的极点合点</td><td><a href="../qd_polar_dx_c/"><code>qd_polar_dx_c</code></a></td><td>合点</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="example">交互示例</h2>
+<p>用两条叉线的规范配对构造合点，并显示心点与衍骈点：</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+L1 : d_xy_f_f 0 -2 # hidden
+L2 : d_xy_f_f 0 2 # hidden
+ym : l_join_d_d L1 L2 # hidden
+L3 : d_xy_f_f -2 0 # hidden
+L4 : d_xy_f_f 2 0 # hidden
+xm : l_join_d_d L3 L4 # hidden
+xa : x_pair_l_l ym xm # hidden
+M1 : d_xy_f_f 0 1 # hidden
+M2 : d_xy_f_f 1 0 # hidden
+la : l_join_d_d M1 M2 # hidden
+M3 : d_xy_f_f 1 -1 # hidden
+M4 : d_xy_f_f 3 1 # hidden
+lb : l_join_d_d M3 M4 # hidden
+xb : x_pair_l_l la lb # hidden
+Q : qd_ins_x_x xa xb # red
+O : d_center_qd Q # sun
+X : dd_deriv_qd Q # ube
+</code></pre>
+<figure class="gmk3-embed" data-display="canvas">
+  <template class="gmk3-source">// gmk3 0.0.5
+[geometry]
+L1 : d_xy_f_f 0 -2 # hidden
+L2 : d_xy_f_f 0 2 # hidden
+ym : l_join_d_d L1 L2 # hidden
+L3 : d_xy_f_f -2 0 # hidden
+L4 : d_xy_f_f 2 0 # hidden
+xm : l_join_d_d L3 L4 # hidden
+xa : x_pair_l_l ym xm # hidden
+M1 : d_xy_f_f 0 1 # hidden
+M2 : d_xy_f_f 1 0 # hidden
+la : l_join_d_d M1 M2 # hidden
+M3 : d_xy_f_f 1 -1 # hidden
+M4 : d_xy_f_f 3 1 # hidden
+lb : l_join_d_d M3 M4 # hidden
+xb : x_pair_l_l la lb # hidden
+Q : qd_ins_x_x xa xb # red
+O : d_center_qd Q # sun
+X : dd_deriv_qd Q # ube</template>
+  <iframe src="https://gmk3.mduo.cloud/" title="合点：心点与衍骈点" loading="lazy" style="height: 480px"></iframe>
+  <p class="gmk3-embed-error" role="alert" hidden></p>
+</figure>
+
+<h2 id="caveats">退化与注意</h2>
+<ul>
+  <li>心点、衍骈点、衍线、骈叉线都依赖合点配对；写维基/写 DSL 时应明确分组。</li>
+  <li>合点任一分点为复点/无穷远/零对象时，整个合点可能不绘制，但可拆出所需部分骈点继续进行代数运算。</li>
+  <li>“第一骈点/第二骈点”只反映存储槽位，换构造器或实现顺序可能交换两者。</li>
+</ul>
+<p class="wiki-note">延伸阅读：<a href="../composite-objects/">复生量总览</a>、<a href="../du-dot/">骈点</a>、<a href="../du-cross-line/">骈叉线</a>、<a href="../construction-methods/">构造方法总览</a>。</p>
+      </div>
+      <footer class="wiki-article-foot">
+        <div class="wiki-tags" aria-label="条目标签"><a class="wiki-tag" href="../search/?q=复生量">复生量</a> <a class="wiki-tag" href="../search/?q=合点">合点</a> <a class="wiki-tag" href="../search/?q=QuDot">QuDot</a> <a class="wiki-tag" href="../search/?q=Qdot">Qdot</a> <a class="wiki-tag" href="../search/?q=完全四点形">完全四点形</a> <a class="wiki-tag" href="../search/?q=配对">配对</a></div>
+      </footer>
+    </article>
+    <section class="wiki-related" aria-labelledby="related">
+      <h2 id="related">相关条目</h2>
+      <div class="wiki-related-grid">
+        <a class="wiki-related-card" href="../composite-objects/"><strong>复生量</strong><span>复生量是 GMK3 把成对、三元或四元几何结构作为无序整体保存的一等对象体系，覆盖骈点、合点、叉线、骈叉线、汆点、汆线与汆圆。</span></a>
+        <a class="wiki-related-card" href="../du-dot/"><strong>骈点</strong><span>骈点是一对无序射影点 {P,Q} 的整体，用来无分支地表示直线与圆锥曲线的交点、两圆交点、焦点对等成对结构。</span></a>
+        <a class="wiki-related-card" href="../cross-line/"><strong>叉线</strong><span>叉线是两条无序射影直线 {l,m} 的整体，与骈点对偶，可表示切线对、渐近线、主轴、极线对等结构。</span></a>
+        <a class="wiki-related-card" href="../du-cross-line/"><strong>骈叉线</strong><span>骈叉线是一对叉线的无序组合（共四条成员直线），与合点对偶，用于全准线、合点交叉线与极点群等构造。</span></a>
+        <a class="wiki-related-card" href="../qd_d4_d_d_d_d/"><strong>合点·四点 · qd_d4_d_d_d_d</strong><span>按输入顺序把四点配成两个骈点，组成合点。</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="页脚导航">
+      <a href="../../">首页</a>
+      <a href="../">维基</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../../gmk3_doc/">GMK3 文档</a>
+      <a href="../../history/">历史与归档</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 在线版</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 源码</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 归档仓库</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 归档仓库</a>
+    </nav>
+    <p>geomky.cloud 是 GeoMKY 系列的官方信息源，由 Duo / Duo-Star 维护。最后更新：2026-12-19。</p>
+    <p>维基内容采用中文编写，遵循 MIT 许可证；具体条款以仓库 <code>LICENSE</code> 为准。</p>
+  </footer>
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <script defer src="../../assets/wiki.js"></script>
+  <script defer src="../../assets/gmk3-embed.js"></script>
+</body>
+</html>

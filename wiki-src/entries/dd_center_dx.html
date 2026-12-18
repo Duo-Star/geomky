@@ -1,0 +1,83 @@
+---
+title: 骈叉线双中心 · dd_center_dx
+slug: dd_center_dx
+category: 构造方法 · 骈点与叉线
+aliases: dd_center_dx, Center of DuCrossLine, 骈叉线骈中心
+tags: 构造方法, 骈点, 骈叉线骈中心, 复生量
+summary: 骈叉线包含两条叉线，各自中心组成一个骈点。
+updated: 2026-12-19
+order: 2300
+related: du-dot, construction-methods, du-cross-line
+---
+<p><strong>骈叉线双中心</strong>（<code>dd_center_dx</code>）：骈叉线包含两条叉线，各自中心组成一个骈点。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>骈叉线 \(DX=\{X_1,X_2\}\)，其中每个 \(X_i=\{l_i,m_i\}\) 是叉线。各自中心为</p>
+\[
+C_i = l_i\cap m_i,
+\]
+<p>输出骈点 \(\{C_1,C_2\}\)。这是“叉线中心”操作在骈叉线上的提升。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>dd_center_dx</code>，输出 <code>骈点</code>；输入 <code>骈叉线</code>。</p>
+<pre><code class="language-gmk3">out : dd_center_dx DX</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">DD : dd_center_dx DX</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A1 : d_xy_f_f -2 -2 # hidden
+A2 : d_xy_f_f 2 2 # hidden
+l1 : l_join_d_d A1 A2 # hidden
+B1 : d_xy_f_f -2 2 # hidden
+B2 : d_xy_f_f 2 -2 # hidden
+l2 : l_join_d_d B1 B2 # hidden
+X1 : x_pair_l_l l1 l2 # hidden
+C1p : d_xy_f_f 1 -2 # hidden
+C2p : d_xy_f_f 1 2 # hidden
+m1 : l_join_d_d C1p C2p # hidden
+D1p : d_xy_f_f -2 1 # hidden
+D2p : d_xy_f_f 2 1 # hidden
+m2 : l_join_d_d D1p D2p # hidden
+X2 : x_pair_l_l m1 m2 # hidden
+DX : dx_pair_x_x X1 X2 # hidden
+DD : dd_center_dx DX # sun
+</code></pre>
+<gmk3-embed title="骈叉线双中心 dd_center_dx 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A1 : d_xy_f_f -2 -2 # hidden
+A2 : d_xy_f_f 2 2 # hidden
+l1 : l_join_d_d A1 A2 # hidden
+B1 : d_xy_f_f -2 2 # hidden
+B2 : d_xy_f_f 2 -2 # hidden
+l2 : l_join_d_d B1 B2 # hidden
+X1 : x_pair_l_l l1 l2 # hidden
+C1p : d_xy_f_f 1 -2 # hidden
+C2p : d_xy_f_f 1 2 # hidden
+m1 : l_join_d_d C1p C2p # hidden
+D1p : d_xy_f_f -2 1 # hidden
+D2p : d_xy_f_f 2 1 # hidden
+m2 : l_join_d_d D1p D2p # hidden
+X2 : x_pair_l_l m1 m2 # hidden
+DX : dx_pair_x_x X1 X2 # hidden
+DD : dd_center_dx DX # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Ddot(dxline(args, 0).center()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/d_x_line.rs#L33" rel="noopener"><code>src/pakoo_forest/geo/d_x_line.rs:33</code></a></p>
+<pre><code class="language-rust">pub fn center(&amp;self) -&gt; Ddot {
+    Ddot::new(self.xlm.center(), self.xln.center())
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>每个叉线的成员直线平行时对应中心为无穷远点；某成员为零直线时零对象传播。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

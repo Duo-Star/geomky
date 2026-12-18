@@ -1,0 +1,190 @@
+---
+title: GMK3 构造方法总览
+slug: construction-methods
+category: 导航
+aliases: 构造方法, 方法参考, 几何构造, construction methods
+tags: 导航, 构造方法, GMK3
+summary: 按输出类型汇总 GMK3 的全部构造方法及其数学原理、DSL 写法、交互示例与 Rust 源码片段。
+updated: 2026-12-19
+order: 10
+related: composite-objects, du-dot, qu-dot, cross-line, du-cross-line, tri-dot, tri-line, tri-circle
+---
+<p>本页按输出类型汇总 GMK3 的全部注册构造方法：每个独立语义对应一个条目，同义名与参数顺序变体写在对应条目中。全部 <code>.gmk3</code> 示例均可直接粘贴进代码页运行，并在条目内通过 iframe 实时显示。</p>
+<h2 id="concepts">复生量与相关概念</h2>
+<ul>
+<li><a href="../composite-objects/"><strong>复生量总览</strong></a>：骈点、合点、叉线、骈叉线、汆点、汆线与汆圆的统一模型。</li>
+<li><a href="../du-dot/"><strong>骈点 DuDot</strong></a>：两个无序点的整体：直线∩圆锥曲线、焦点对等。</li>
+<li><a href="../cross-line/"><strong>叉线 CrossLine</strong></a>：两条无序直线的整体，与骈点对偶。</li>
+<li><a href="../qu-dot/"><strong>合点 QuDot</strong></a>：两个骈点的配对；心点、衍点、衍线与配对约定。</li>
+<li><a href="../du-cross-line/"><strong>骈叉线 DuCrossLine</strong></a>：一对叉线，与合点对偶。</li>
+<li><a href="../tri-dot/"><strong>汆点 TriDot</strong></a>：三个点的无序集合：三角形及四心、内切圆、九点圆等。</li>
+<li><a href="../tri-line/"><strong>汆线 TriLine</strong></a>：三条直线的无序集合，与汆点对偶。</li>
+<li><a href="../tri-circle/"><strong>汆圆 TriCircle</strong></a>：三个（广义）圆的复合对象。</li>
+</ul>
+<h2 id="构造方法 · 点">构造方法 · 点 <span class="muted">（29 个）</span></h2>
+<div class="wiki-table-wrap"><table class="wiki-table">
+<thead><tr><th>方法</th><th>名称</th><th>界面别名</th><th>摘要</th></tr></thead>
+<tbody>
+<tr><td><a href="../d_asdot_c/"><code>d_asdot_c</code></a></td><td>退化曲线奇异点</td><td>曲线退化为点</td><td>从秩 2 退化圆锥曲线提取唯一奇异点（点圆/两直线交点）。</td></tr>
+<tr><td><a href="../d_center_c/"><code>d_center_c</code></a></td><td>曲线中心</td><td>曲线中心</td><td>求圆锥曲线的中心（无穷远直线关于曲线的极点）。</td></tr>
+<tr><td><a href="../d_center_dd/"><code>d_center_dd</code></a></td><td>骈点中点</td><td>骈点中心</td><td>骈点两个分点的仿射中点，也用于直线∩垂线等构造。</td></tr>
+<tr><td><a href="../d_center_qd/"><code>d_center_qd</code></a></td><td>合点心点</td><td>合点中心</td><td>合点两骈点的自连线交点，依赖合点的配对约定。</td></tr>
+<tr><td><a href="../d_center_x/"><code>d_center_x</code></a></td><td>叉线中心</td><td>交叉直线中心</td><td>叉线两条成员直线的交点（自交点）。</td></tr>
+<tr><td><a href="../d_centroid_td/"><code>d_centroid_td</code></a></td><td>汆点重心</td><td>汆点·重心</td><td>三角形三个顶点的仿射重心 (P+Q+R)/3。</td></tr>
+<tr><td><a href="../d_circumcenter_td/"><code>d_circumcenter_td</code></a></td><td>汆点外心</td><td>汆点·外心</td><td>两条边中垂线的交点（欧氏外接圆圆心）。</td></tr>
+<tr><td><a href="../d_conj_d/"><code>d_conj_d</code></a></td><td>点复共轭</td><td>点共轭点</td><td>逐分量取复共轭，把虚圆点 I 与 J 互换。</td></tr>
+<tr><td><a href="../d_d_d_td/"><code>d_d_d_td</code></a></td><td>汆点三顶点解构</td><td>汆点·三顶点</td><td>按存储顺序拆出汆点的三个点。</td></tr>
+<tr><td><a href="../d_d_dissoc_dd/"><code>d_d_dissoc_dd</code></a></td><td>骈点解构</td><td>骈点解构</td><td>把骈点按存储顺序拆成两个单点。</td></tr>
+<tr><td><a href="../d_d_ins_c_l/"><code>d_d_ins_c_l</code></a></td><td>曲线与直线两交点解构</td><td>交点·两点</td><td>把直线∩圆锥曲线的骈点按存储顺序拆成两个点。</td></tr>
+<tr><td><a href="../d_dissocExcl_dd_d/"><code>d_dissocExcl_dd_d</code></a></td><td>消骈·排除已知点</td><td>消骈·排除</td><td>从骈点中排除离已知点较近的分点，输出另一个分点。</td></tr>
+<tr><td><a href="../d_gergonne_td/"><code>d_gergonne_td</code></a></td><td>汆点热尔冈点</td><td>汆点·热尔冈点</td><td>顶点与内切圆对边切点连线的交点（塞瓦共点）。</td></tr>
+<tr><td><a href="../d_incenter_td/"><code>d_incenter_td</code></a></td><td>汆点内心</td><td>汆点·内心</td><td>用带正实边长重心坐标求内心 (aP+bQ+cR)/(a+b+c)。</td></tr>
+<tr><td><a href="../d_inf_l/"><code>d_inf_l</code></a></td><td>直线无穷远点</td><td>直线无穷远点</td><td>取直线方向对应的无穷远点 (b:-a:0)。</td></tr>
+<tr><td><a href="../d_invert_d_c/"><code>d_invert_d_c</code></a></td><td>点关于圆反演</td><td>反演点</td><td>圆反演：P' = O + r²/|P−O|² · (P−O)，广义直线圆退化为镜像。</td></tr>
+<tr><td><a href="../d_meet_l_l/"><code>d_meet_l_l</code></a></td><td>两线交点</td><td>两线交点</td><td>两直线叉积得到射影交点，平行线自然交于无穷远点。</td></tr>
+<tr><td><a href="../d_mid_d_d/"><code>d_mid_d_d</code></a></td><td>中点</td><td>中点</td><td>两点的仿射中点，用齐次坐标多项式消去代表元缩放。</td></tr>
+<tr><td><a href="../d_nagel_td/"><code>d_nagel_td</code></a></td><td>汆点奈格尔点</td><td>汆点·奈格尔点</td><td>顶点与旁切圆对应边切点连线的交点。</td></tr>
+<tr><td><a href="../d_ninecenter_td/"><code>d_ninecenter_td</code></a></td><td>汆点九点圆心</td><td>汆点·九点圆心</td><td>外心与垂心的中点，九点圆圆心。</td></tr>
+<tr><td><a href="../d_onl_l_f/"><code>d_onl_l_f</code></a></td><td>直线上参数点</td><td>直线上点</td><td>按直线方程的垂足基点与方向无穷远点取射影线性参数点。</td></tr>
+<tr><td><a href="../d_orthocenter_td/"><code>d_orthocenter_td</code></a></td><td>汆点垂心</td><td>汆点·垂心</td><td>两条高线的交点。</td></tr>
+<tr><td><a href="../d_param_c_f/"><code>d_param_c_f</code></a></td><td>曲线上参数点</td><td>曲线上点</td><td>按圆锥曲线自身的典范参数化取曲线上的点。</td></tr>
+<tr><td><a href="../d_polar_l_c/"><code>d_polar_l_c</code></a></td><td>直线的极点</td><td>极点</td><td>直线关于圆锥曲线的极点 p ∝ adj(Q) l。</td></tr>
+<tr><td><a href="../d_radcenter_c_c_c/"><code>d_radcenter_c_c_c</code></a></td><td>三圆根心</td><td>三圆根心</td><td>三个圆的等幂点：两两根轴的交点。</td></tr>
+<tr><td><a href="../d_radcenter_tc/"><code>d_radcenter_tc</code></a></td><td>汆圆根心</td><td>汆圆·根心</td><td>汆圆三个圆的根心（两两根轴交点）。</td></tr>
+<tr><td><a href="../d_symm_d_d/"><code>d_symm_d_d</code></a></td><td>点关于点对称</td><td>点对点对称点</td><td>以另一为中心的仿射中心对称 x' = 2C − x。</td></tr>
+<tr><td><a href="../d_symm_d_l/"><code>d_symm_d_l</code></a></td><td>点关于直线对称</td><td>点对线对称点</td><td>关于直线的镜像反射（欧氏垂直平分结构）。</td></tr>
+<tr><td><a href="../d_xy_f_f/"><code>d_xy_f_f</code></a></td><td>自由点</td><td>点</td><td>由两个实数字面量构造仿射点 (x:y:1)。</td></tr>
+</tbody>
+</table></div>
+<h2 id="构造方法 · 直线">构造方法 · 直线 <span class="muted">（15 个）</span></h2>
+<div class="wiki-table-wrap"><table class="wiki-table">
+<thead><tr><th>方法</th><th>名称</th><th>界面别名</th><th>摘要</th></tr></thead>
+<tbody>
+<tr><td><a href="../l_asline_c/"><code>l_asline_c</code></a></td><td>退化曲线提取直线</td><td>曲线退化为直线</td><td>从秩 1 二重直线圆锥曲线 Q = l lᵀ 中提取直线 l。</td></tr>
+<tr><td><a href="../l_conj_l/"><code>l_conj_l</code></a></td><td>直线复共轭</td><td>共轭直线</td><td>逐分量取复共轭，实直线固定、复直线变为共轭直线。</td></tr>
+<tr><td><a href="../l_conjdiam_c_l/"><code>l_conjdiam_c_l</code></a></td><td>共轭直径</td><td>共轭直径</td><td>方向平行于 l 的共轭直径：l 的无穷远点关于曲线的极线。</td></tr>
+<tr><td><a href="../l_deriv_qd/"><code>l_deriv_qd</code></a></td><td>合点衍线</td><td>衍线</td><td>合点的两个衍骈分点连线，依赖合点配对约定。</td></tr>
+<tr><td><a href="../l_euler_td/"><code>l_euler_td</code></a></td><td>汆点欧拉线</td><td>汆点·欧拉线</td><td>三角形外心与垂心的连线，非退化时也过重心与九点圆心。</td></tr>
+<tr><td><a href="../l_join_d_d/"><code>l_join_d_d</code></a></td><td>两点连线</td><td>两点连线</td><td>两齐次点叉积得到过两点的直线。</td></tr>
+<tr><td><a href="../l_l_dissoc_x/"><code>l_l_dissoc_x</code></a></td><td>叉线解构</td><td>叉线解构</td><td>按存储顺序把叉线拆成两条直线。</td></tr>
+<tr><td><a href="../l_l_l_tl/"><code>l_l_l_tl</code></a></td><td>汆线三边解构</td><td>汆线·三边</td><td>按存储顺序拆出汆线的三条直线。</td></tr>
+<tr><td><a href="../l_line_dd/"><code>l_line_dd</code></a></td><td>骈点连线</td><td>骈点自连线</td><td>骈点两个分点的连线，是无序点对的载线。</td></tr>
+<tr><td><a href="../l_par_d_l/"><code>l_par_d_l</code></a></td><td>过点平行线</td><td>过点平行线</td><td>过点 P 且平行于直线 l 的直线：连接 P 与 l 的无穷远点。</td></tr>
+<tr><td><a href="../l_perp_d_l/"><code>l_perp_d_l</code></a></td><td>过点垂线</td><td>过点垂线</td><td>过点 P 且垂直于直线 l 的直线：连接 P 与 l 的法向无穷远点 (a:b:0)。</td></tr>
+<tr><td><a href="../l_polar_d_c/"><code>l_polar_d_c</code></a></td><td>点的极线</td><td>极线</td><td>点关于圆锥曲线的极线 l = Q p。</td></tr>
+<tr><td><a href="../l_radaxis_c_c/"><code>l_radaxis_c_c</code></a></td><td>两圆根轴</td><td>两圆根轴</td><td>两圆等幂点轨迹：从圆方程消去二次项得到的一次直线。</td></tr>
+<tr><td><a href="../l_symm_l_d/"><code>l_symm_l_d</code></a></td><td>直线关于点对称</td><td>线对点对称线</td><td>直线在中心对称下的像：用伴随矩阵变换协变直线坐标。</td></tr>
+<tr><td><a href="../l_symm_l_l/"><code>l_symm_l_l</code></a></td><td>直线关于直线对称</td><td>线对线对称线</td><td>直线关于另一条轴的镜像反射。</td></tr>
+</tbody>
+</table></div>
+<h2 id="构造方法 · 圆锥曲线">构造方法 · 圆锥曲线 <span class="muted">（38 个）</span></h2>
+<div class="wiki-table-wrap"><table class="wiki-table">
+<thead><tr><th>方法</th><th>名称</th><th>界面别名</th><th>摘要</th></tr></thead>
+<tbody>
+<tr><td><a href="../c_asconic_d/"><code>c_asconic_d</code></a></td><td>点圆</td><td>点圆</td><td>以点为圆心的半径 0 退化圆锥曲线（两条迷向直线）。</td></tr>
+<tr><td><a href="../c_asconic_l/"><code>c_asconic_l</code></a></td><td>直线二次型</td><td>直线二次型</td><td>直线的二重线二次型 Q = l lᵀ（方程 l(x)²=0）。</td></tr>
+<tr><td><a href="../c_asconic_x/"><code>c_asconic_x</code></a></td><td>叉线退化二次曲线</td><td>交叉直线二次型</td><td>两条直线的并：Q = ½(l mᵀ + m lᵀ)，方程 l(x)m(x)=0。</td></tr>
+<tr><td><a href="../c_c_c_tc/"><code>c_c_c_tc</code></a></td><td>汆圆解构三圆</td><td>汆圆·三圆</td><td>按存储顺序拆出汆圆的三个成员圆锥曲线。</td></tr>
+<tr><td><a href="../c_circle_3d_d_d_d/"><code>c_circle_3d_d_d_d</code></a></td><td>三点定圆</td><td>三点圆</td><td>过三个非共线点的圆，齐次 4×4 行列式闭式解。</td></tr>
+<tr><td><a href="../c_circle_3l_l_l_l/"><code>c_circle_3l_l_l_l</code></a></td><td>三线内切圆</td><td>三线内切圆</td><td>由三条直线两两交点构成三角形，再按内心 + 垂足构造内切圆。</td></tr>
+<tr><td><a href="../c_circle_cp_d_d/"><code>c_circle_cp_d_d</code></a></td><td>圆·圆心+圆上一点</td><td>圆·圆心+点</td><td>以给定圆心与圆上一点确定圆，等价于过该点的等距轨迹。</td></tr>
+<tr><td><a href="../c_circle_cr_d_f/"><code>c_circle_cr_d_f</code></a></td><td>圆·圆心+半径</td><td>圆·圆心+半径</td><td>以圆心与实半径 r 构造圆（半径平方参与方程）。</td></tr>
+<tr><td><a href="../c_circle_dia_dd/"><code>c_circle_dia_dd</code></a></td><td>圆·骈点直径</td><td>圆·骈点直径</td><td>以骈点两个分点为直径端点的泰勒斯圆。</td></tr>
+<tr><td><a href="../c_circumcircle_td/"><code>c_circumcircle_td</code></a></td><td>汆点外接圆</td><td>汆点·外接圆</td><td>过汆点三个顶点的圆，由五点定曲线过 A,B,C,I,J 构造。</td></tr>
+<tr><td><a href="../c_conic5d_d_d_d_d_d/"><code>c_conic5d_d_d_d_d_d</code></a></td><td>圆锥曲线·五点</td><td>圆锥曲线·五点</td><td>过五个一般位置点的圆锥曲线，用四点退化圆锥铅笔闭式求解。</td></tr>
+<tr><td><a href="../c_conic5l_l_l_l_l_l/"><code>c_conic5l_l_l_l_l_l</code></a></td><td>圆锥曲线·五切线</td><td>圆锥曲线·五切线</td><td>与五条给定直线相切的包络圆锥曲线，用对偶五点公式 + 伴随矩阵。</td></tr>
+<tr><td><a href="../c_conic_3pt_2tangent_d_d_d_d_d/"><code>c_conic_3pt_2tangent_d_d_d_d_d</code></a></td><td>圆锥曲线·三点+两切线点</td><td>圆锥曲线·三点+两切线点</td><td>过三点并在两点处分别具有给定切线的圆锥曲线。</td></tr>
+<tr><td><a href="../c_conic_4l_contact_l_l_l_l_d/"><code>c_conic_4l_contact_l_l_l_l_d</code></a></td><td>圆锥曲线·四切线+切点</td><td>圆锥曲线·四切线+切点</td><td>与四条直线相切且在第一切线上给定切点的圆锥曲线（四切线的对偶构造）。</td></tr>
+<tr><td><a href="../c_conic_4pt_tangent_d_d_d_d_d/"><code>c_conic_4pt_tangent_d_d_d_d_d</code></a></td><td>圆锥曲线·四点+切线点</td><td>圆锥曲线·四点+切线点</td><td>过四点且在一点处沿指定切线方向的圆锥曲线。</td></tr>
+<tr><td><a href="../c_conic_cde_d_d_d/"><code>c_conic_cde_d_d_d</code></a></td><td>椭圆·中心+共轭定点</td><td>椭圆·中心+共轭定点</td><td>以中心 O 和两条共轭半直径端点 P1、P2 确定的中心椭圆。</td></tr>
+<tr><td><a href="../c_conic_cdh_d_d_d/"><code>c_conic_cdh_d_d_d</code></a></td><td>双曲线·中心+共轭定点</td><td>双曲线·中心+共轭定点</td><td>由中心 O、主双曲线上的半直径端点 P1 与共轭半直径端点 P2 确定双曲线。</td></tr>
+<tr><td><a href="../c_conic_center3_d_d_d_d/"><code>c_conic_center3_d_d_d_d</code></a></td><td>圆锥曲线·中心+三点</td><td>圆锥曲线·中心+三点</td><td>以给定中心且过三个点的唯一有心圆锥曲线。</td></tr>
+<tr><td><a href="../c_conic_center_tangent_d_d_d_d/"><code>c_conic_center_tangent_d_d_d_d</code></a></td><td>圆锥曲线·中心+切点+切线点+点</td><td>圆锥曲线·中心+切点+切线点+点</td><td>给定中心 O、曲线上点 A、切线方向点 T（AT 在 A 处切线）与另一点 B 的唯一中心圆锥曲线。</td></tr>
+<tr><td><a href="../c_conic_fde_d_l_f/"><code>c_conic_fde_d_l_f</code></a></td><td>圆锥曲线·焦点+准线+离心率</td><td>圆锥曲线·焦点+准线+离心率</td><td>由焦点 F、准线 l 与离心率 e 确定的圆锥曲线（e&lt;1 椭圆，=1 抛物线，&gt;1 双曲线）。</td></tr>
+<tr><td><a href="../c_conj_c/"><code>c_conj_c</code></a></td><td>共轭圆锥曲线</td><td>共轭曲线</td><td>逐系数取复共轭，实圆锥曲线固定，复曲线与其共轭成对。</td></tr>
+<tr><td><a href="../c_conjhyper_c/"><code>c_conjhyper_c</code></a></td><td>共轭双曲线</td><td>共轭双曲线</td><td>与给定中心二次曲线共渐近线、互换主轴方向的双曲线。</td></tr>
+<tr><td><a href="../c_dual_c/"><code>c_dual_c</code></a></td><td>对偶圆锥曲线</td><td>对偶曲线</td><td>圆锥曲线矩阵的伴随矩阵，描述切线族的对偶二次曲线。</td></tr>
+<tr><td><a href="../c_ellip_f2p_d_d_d/"><code>c_ellip_f2p_d_d_d</code></a></td><td>椭圆·两焦点+点</td><td>椭圆·两焦点+点</td><td>两个独立点作焦点、过一点的椭圆，是骈焦点版本的参数展开口令。</td></tr>
+<tr><td><a href="../c_ellip_fp_dd_d/"><code>c_ellip_fp_dd_d</code></a></td><td>椭圆·骈焦点+点</td><td>椭圆·骈焦点+点</td><td>以骈点两分点为焦点、过给定点的椭圆。</td></tr>
+<tr><td><a href="../c_hyper_ad_x_d/"><code>c_hyper_ad_x_d</code></a></td><td>双曲线·渐近线+点</td><td>双曲线·渐近线+点</td><td>以叉线两条成员直线为渐近线、过给定点的圆锥曲线（实交叉线给双曲线）。</td></tr>
+<tr><td><a href="../c_hyper_f2p_d_d_d/"><code>c_hyper_f2p_d_d_d</code></a></td><td>双曲线·两焦点+点</td><td>双曲线·两焦点+点</td><td>两个独立点作焦点、过给定点的双曲线。</td></tr>
+<tr><td><a href="../c_hyper_fp_dd_d/"><code>c_hyper_fp_dd_d</code></a></td><td>双曲线·骈焦点+点</td><td>双曲线·骈焦点+点</td><td>以骈点两分点为焦点、过给定点的双曲线。</td></tr>
+<tr><td><a href="../c_incircle_td/"><code>c_incircle_td</code></a></td><td>汆点内切圆</td><td>汆点·内切圆</td><td>三角形内心为圆心、到任一边的垂足为圆上点的内切圆。</td></tr>
+<tr><td><a href="../c_invert_c_c/"><code>c_invert_c_c</code></a></td><td>反演曲线</td><td>反演曲线</td><td>广义圆（圆/广义直线）关于圆的反演，闭式多项式变换。</td></tr>
+<tr><td><a href="../c_invert_l_c/"><code>c_invert_l_c</code></a></td><td>直线关于圆反演</td><td>反演直线</td><td>直线关于圆的反演像：一般得到过圆心的圆，过圆心时得到广义直线。</td></tr>
+<tr><td><a href="../c_ninepoint_td/"><code>c_ninepoint_td</code></a></td><td>汆点九点圆</td><td>汆点·九点圆</td><td>三角形三边中点汆点的外接圆（也过三垂足与顶点到垂心中点）。</td></tr>
+<tr><td><a href="../c_parab_fd_d_l/"><code>c_parab_fd_d_l</code></a></td><td>抛物线·焦点+准线</td><td>抛物线·焦点+准线</td><td>焦点 F 与准线 l 确定的抛物线（e=1 的焦点准线构造）。</td></tr>
+<tr><td><a href="../c_parab_tangent_d_d_d/"><code>c_parab_tangent_d_d_d</code></a></td><td>抛物线·两点+切线交点</td><td>抛物线·两点+切线交点</td><td>过 A、B 且两条切线交于 P（即 A 处切于 AP、B 处切于 BP）的唯一抛物线。</td></tr>
+<tr><td><a href="../c_parab_tangents_d_d_d_d/"><code>c_parab_tangents_d_d_d_d</code></a></td><td>抛物线·两点+两切线点</td><td>抛物线·两点+两切线点</td><td>由两点及它们处切线上的点确定两条切线，再构造抛物线。</td></tr>
+<tr><td><a href="../c_quad_f_f_f_f_f_f/"><code>c_quad_f_f_f_f_f_f</code></a></td><td>六系数圆锥曲线</td><td>六系数圆锥曲线</td><td>直接用六个实系数 (A,B,C,D,E,F) 给出对称矩阵二次型。</td></tr>
+<tr><td><a href="../c_symm_c_d/"><code>c_symm_c_d</code></a></td><td>曲线关于点对称</td><td>曲线对点对称曲线</td><td>圆锥曲线在中心对称下的像，用伴随矩阵变换二次型。</td></tr>
+<tr><td><a href="../c_symm_c_l/"><code>c_symm_c_l</code></a></td><td>曲线关于直线对称</td><td>曲线对线对称曲线</td><td>圆锥曲线关于直线的镜像，复用反射矩阵的伴随变换。</td></tr>
+</tbody>
+</table></div>
+<h2 id="构造方法 · 骈点与叉线">构造方法 · 骈点与叉线 <span class="muted">（24 个）</span></h2>
+<div class="wiki-table-wrap"><table class="wiki-table">
+<thead><tr><th>方法</th><th>名称</th><th>界面别名</th><th>摘要</th></tr></thead>
+<tbody>
+<tr><td><a href="../dd_center_dx/"><code>dd_center_dx</code></a></td><td>骈叉线双中心</td><td>骈叉线骈中心</td><td>骈叉线包含两条叉线，各自中心组成一个骈点。</td></tr>
+<tr><td><a href="../dd_deriv_qd/"><code>dd_deriv_qd</code></a></td><td>合点衍骈点</td><td>衍骈点</td><td>由完全四点形对角线交叉配对得到的两个对角点，依赖合点配对约定。</td></tr>
+<tr><td><a href="../dd_inf_c/"><code>dd_inf_c</code></a></td><td>曲线与无穷远线交骈点</td><td>曲线与灭线交骈点</td><td>圆锥曲线与无穷远直线的两个交点，用于射影分类与渐近方向。</td></tr>
+<tr><td><a href="../dd_ins_c_c/"><code>dd_ins_c_c</code></a></td><td>两圆交骈点</td><td>两圆交骈点</td><td>两个圆的交点整体：先求根轴，再与第一个圆求交。</td></tr>
+<tr><td><a href="../dd_ins_c_l/"><code>dd_ins_c_l</code></a></td><td>曲线与直线交骈点</td><td>曲线与直线交骈点</td><td>直线与圆锥曲线的两个交点整体，实数、复共轭、相切重根统一返回骈点。</td></tr>
+<tr><td><a href="../dd_meet_x_l/"><code>dd_meet_x_l</code></a></td><td>叉线与直线交骈点</td><td>叉线与直线交骈点</td><td>叉线两条成员直线分别与一条直线相交，两个交点组成骈点。</td></tr>
+<tr><td><a href="../dd_mid_d_dd/"><code>dd_mid_d_dd</code></a></td><td>点与骈点的中点骈点</td><td>点与骈点的中点骈点</td><td>给定点 P 分别与骈点的两个分点取中点，得到新的骈点。</td></tr>
+<tr><td><a href="../dd_pair1_qd/"><code>dd_pair1_qd</code></a></td><td>合点第一骈点</td><td>消合·合点第一骈点</td><td>按合点存储约定取第一个骈点 {p,q}。</td></tr>
+<tr><td><a href="../dd_pair2_qd/"><code>dd_pair2_qd</code></a></td><td>合点第二骈点</td><td>消合·合点第二骈点</td><td>按合点存储约定取第二个骈点 {m,n}。</td></tr>
+<tr><td><a href="../dd_pair_d_d/"><code>dd_pair_d_d</code></a></td><td>骈点·两点</td><td>骈点·点+点</td><td>把两个点组成一个无序骈点整体。</td></tr>
+<tr><td><a href="../dd_polar_x_c/"><code>dd_polar_x_c</code></a></td><td>叉线极点骈点</td><td>骈点·叉线极点</td><td>叉线两条成员直线分别关于圆锥曲线取极点，组成骈点。</td></tr>
+<tr><td><a href="../dd_rfoci_c/"><code>dd_rfoci_c</code></a></td><td>圆锥曲线实焦点对</td><td>实焦骈点</td><td>由对偶焦点铅笔得到的主（实）焦点对；抛物线返回有限焦点与轴无穷远点。</td></tr>
+<tr><td><a href="../x_asxline_c/"><code>x_asxline_c</code></a></td><td>退化曲线分解为叉线</td><td>叉线·曲线退化</td><td>把秩 2 退化圆锥曲线分解为两条直线的叉线，秩 1 时返回二重线。</td></tr>
+<tr><td><a href="../x_asy_c/"><code>x_asy_c</code></a></td><td>圆锥曲线渐近线</td><td>叉线·渐近线</td><td>曲线与无穷远线交点的两条极线：双曲线给实渐近线，椭圆给共轭复渐近线，抛物线重合为无穷远直线。</td></tr>
+<tr><td><a href="../x_axes_c/"><code>x_axes_c</code></a></td><td>圆锥曲线主轴对</td><td>叉线·主轴</td><td>中心二次曲线的两条对称轴；抛物线给出轴与无穷远直线；圆取过圆心的坐标轴。</td></tr>
+<tr><td><a href="../x_d3_d_d_d/"><code>x_d3_d_d_d</code></a></td><td>叉线·三点</td><td>叉线·三点</td><td>以第一点为中心、分别过第二与第三点的两条直线组成叉线。</td></tr>
+<tr><td><a href="../x_d4_d_d_d_d/"><code>x_d4_d_d_d_d</code></a></td><td>叉线·四点</td><td>叉线·四点</td><td>由两组点各自连线得到叉线：{P0P1, P2P3}。</td></tr>
+<tr><td><a href="../x_join_d_dd/"><code>x_join_d_dd</code></a></td><td>叉线·点与骈点连线</td><td>叉线·点+骈点连线</td><td>点 P 与骈点两个分点分别连线组成叉线。</td></tr>
+<tr><td><a href="../x_pair_l_l/"><code>x_pair_l_l</code></a></td><td>叉线·两线</td><td>叉线·两线</td><td>把两条直线组成无序叉线整体。</td></tr>
+<tr><td><a href="../x_par_dd_l/"><code>x_par_dd_l</code></a></td><td>过骈点两分点的平行线对</td><td>叉线·骈点平行线</td><td>骈点两个分点分别作给定直线的平行线，组成叉线。</td></tr>
+<tr><td><a href="../x_perp_dd_l/"><code>x_perp_dd_l</code></a></td><td>过骈点两分点的垂线对</td><td>叉线·骈点垂线</td><td>骈点两个分点分别作给定直线的垂线，组成叉线。</td></tr>
+<tr><td><a href="../x_polar_c_dd/"><code>x_polar_c_dd</code></a></td><td>骈点的极线叉线</td><td>叉线·骈点极线</td><td>骈点两个分点分别关于圆锥曲线取极线，组成叉线。</td></tr>
+<tr><td><a href="../x_rdirectrix_c/"><code>x_rdirectrix_c</code></a></td><td>圆锥曲线实准线对</td><td>叉线·实准线</td><td>实焦点对的两点极线组成叉线；抛物线返回 {准线, 无穷远直线}。</td></tr>
+<tr><td><a href="../x_tangent_d_c/"><code>x_tangent_d_c</code></a></td><td>过点作曲线切线对</td><td>叉线·切线对</td><td>过点 P 向圆锥曲线作两条切线，组成叉线（实数、复切线、重切线统一）。</td></tr>
+</tbody>
+</table></div>
+<h2 id="构造方法 · 合点与骈叉线">构造方法 · 合点与骈叉线 <span class="muted">（13 个）</span></h2>
+<div class="wiki-table-wrap"><table class="wiki-table">
+<thead><tr><th>方法</th><th>名称</th><th>界面别名</th><th>摘要</th></tr></thead>
+<tbody>
+<tr><td><a href="../dx_cross_qd/"><code>dx_cross_qd</code></a></td><td>合点的骈叉线</td><td>骈叉线·合点的骈交叉直线</td><td>把合点的四点按另两种交叉配对比作两条叉线，得到骈叉线。</td></tr>
+<tr><td><a href="../dx_directrix_c/"><code>dx_directrix_c</code></a></td><td>骈叉线·全部准线</td><td>骈叉线·虚实准线</td><td>实焦点对与虚焦点对分别取极线，得到包含四条准线（含复准线）的骈叉线。</td></tr>
+<tr><td><a href="../dx_join_dd_dd/"><code>dx_join_dd_dd</code></a></td><td>骈叉线·两骈点连线</td><td>骈叉线·两骈点连线</td><td>两个骈点两两连线，按对应/交叉配对各组成一条叉线，得到骈叉线。</td></tr>
+<tr><td><a href="../dx_pair_x_x/"><code>dx_pair_x_x</code></a></td><td>骈叉线·两叉线</td><td>骈叉线·两叉线</td><td>把两条叉线组成无序骈叉线整体（共四条成员直线）。</td></tr>
+<tr><td><a href="../dx_polar_c_qd/"><code>dx_polar_c_qd</code></a></td><td>合点的极线骈叉线</td><td>骈叉线·合点极线</td><td>合点两个骈点分别关于曲线取极线叉线，得到骈叉线。</td></tr>
+<tr><td><a href="../qd_d4_d_d_d_d/"><code>qd_d4_d_d_d_d</code></a></td><td>合点·四点</td><td>合点·四点</td><td>按输入顺序把四点配成两个骈点，组成合点。</td></tr>
+<tr><td><a href="../qd_dd2_dd_dd/"><code>qd_dd2_dd_dd</code></a></td><td>合点·两骈点</td><td>合点·两骈点</td><td>把两个骈点直接组成合点（配对由两个输入骈点给定）。</td></tr>
+<tr><td><a href="../qd_foci_c/"><code>qd_foci_c</code></a></td><td>合点·虚实焦点</td><td>合点·虚实焦点</td><td>把曲线的实焦点对与虚焦点对合在一起，形成四焦点合点。</td></tr>
+<tr><td><a href="../qd_ins_x_c/"><code>qd_ins_x_c</code></a></td><td>合点·叉线与曲线交点</td><td>合点·叉线与曲线交点</td><td>叉线两条成员直线分别与圆锥曲线交于一个骈点，两个骈点组成合点（按分支分组）。</td></tr>
+<tr><td><a href="../qd_ins_x_x/"><code>qd_ins_x_x</code></a></td><td>合点·两叉线交点</td><td>合点·两叉线交点</td><td>两条叉线的四个两两交点，按交错方式配成两个骈点。</td></tr>
+<tr><td><a href="../qd_meet_dx_l/"><code>qd_meet_dx_l</code></a></td><td>合点·骈叉线与直线交点</td><td>合点·骈叉线与直线交点</td><td>骈叉线的四条成员直线与一条直线相交，按每条叉线分组组成两个骈点。</td></tr>
+<tr><td><a href="../qd_polar_dx_c/"><code>qd_polar_dx_c</code></a></td><td>骈叉线的极点合点</td><td>合点·骈叉线极点</td><td>骈叉线两条叉线的各两条直线分别取极点，按叉线分组得到合点。</td></tr>
+<tr><td><a href="../qd_vertices_c/"><code>qd_vertices_c</code></a></td><td>合点·曲线顶点</td><td>合点·曲线顶点</td><td>两条主轴分别与圆锥曲线相交得到的两对交点，共四个顶点组成合点。</td></tr>
+</tbody>
+</table></div>
+<h2 id="构造方法 · 汆点、汆线与汆圆">构造方法 · 汆点、汆线与汆圆 <span class="muted">（12 个）</span></h2>
+<div class="wiki-table-wrap"><table class="wiki-table">
+<thead><tr><th>方法</th><th>名称</th><th>界面别名</th><th>摘要</th></tr></thead>
+<tbody>
+<tr><td><a href="../tc_c_c_c/"><code>tc_c_c_c</code></a></td><td>汆圆·三圆</td><td>汆圆·三圆</td><td>把三个圆锥曲线（按广义圆使用）组成无序汆圆整体。</td></tr>
+<tr><td><a href="../tc_excircles_td/"><code>tc_excircles_td</code></a></td><td>汆点三旁切圆</td><td>汆点·三旁切圆</td><td>三角形三个旁切圆组成的汆圆。</td></tr>
+<tr><td><a href="../td_centers_tc/"><code>td_centers_tc</code></a></td><td>汆圆三圆心汆点</td><td>汆圆·三圆心</td><td>汆圆三个成员圆的圆心组成的汆点。</td></tr>
+<tr><td><a href="../td_d_d_d/"><code>td_d_d_d</code></a></td><td>汆点·三点</td><td>汆点·三点</td><td>把三个点组成无序汆点，即三角形的整体表示。</td></tr>
+<tr><td><a href="../td_excenters_td/"><code>td_excenters_td</code></a></td><td>汆点旁心汆点</td><td>汆点·旁心</td><td>三个旁心组成的汆点，用带符号边长重心坐标构造。</td></tr>
+<tr><td><a href="../td_extouch_td/"><code>td_extouch_td</code></a></td><td>汆点旁切点汆点</td><td>汆点·旁切点</td><td>三个旁切圆与对应边所在直线的切点组成的汆点。</td></tr>
+<tr><td><a href="../td_intouch_td/"><code>td_intouch_td</code></a></td><td>汆点内切点汆点</td><td>汆点·内切点</td><td>内心到三边的垂足，也就是内切圆与三边的三个切点。</td></tr>
+<tr><td><a href="../td_medial_td/"><code>td_medial_td</code></a></td><td>汆点中点汆点</td><td>汆点·中点</td><td>三边中点组成的三角形（中点三角形）。</td></tr>
+<tr><td><a href="../td_orthic_td/"><code>td_orthic_td</code></a></td><td>汆点垂足三角形</td><td>汆点·垂足</td><td>三顶点到对边的垂足组成的三角形（垂足三角形）。</td></tr>
+<tr><td><a href="../td_vertices_tl/"><code>td_vertices_tl</code></a></td><td>汆线三顶点组成的汆点</td><td>汆点·三顶点</td><td>三条直线两两相交得到三个顶点：l∩m、m∩n、n∩l。</td></tr>
+<tr><td><a href="../tl_l_l_l/"><code>tl_l_l_l</code></a></td><td>汆线·三线</td><td>汆线·三线</td><td>把三条直线组成无序汆线，是三线形的整体表示。</td></tr>
+<tr><td><a href="../tl_sides_td/"><code>tl_sides_td</code></a></td><td>汆点三边组成的汆线</td><td>汆线·三边</td><td>三角形的三条边直线：PQ、QR、RP。</td></tr>
+</tbody>
+</table></div>

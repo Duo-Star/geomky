@@ -1,0 +1,65 @@
+---
+title: 汆点三顶点解构 · d_d_d_td
+slug: d_d_d_td
+category: 构造方法 · 点
+aliases: d_d_d_td, Vertices of TriDot, 汆点·三顶点
+tags: 构造方法, 点, 汆点·三顶点
+summary: 按存储顺序拆出汆点的三个点。
+updated: 2026-12-19
+order: 2000
+related: construction-methods, tri-dot
+---
+<p><strong>汆点三顶点解构</strong>（<code>d_d_d_td</code>）：按存储顺序拆出汆点的三个点。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>汆点 \(T=\{P,Q,R\}\) 在几何上无序，但内部按构造时的输入顺序保存三个点。本方法返回三元组</p>
+\[
+(T_0,T_1,T_2)=(P,Q,R),
+\]
+<p>对应输出名依次为三个点。存储顺序与构造输入一致；几何上交换名字不影响三角形本身。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>d_d_d_td</code>，输出 <code>点</code>、<code>点</code>、<code>点</code>；输入 <code>汆点</code>。</p>
+<pre><code class="language-gmk3">out1 out2 out3 : d_d_d_td TD</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">P Q R : d_d_d_td T</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 0 0 # red
+B : d_xy_f_f 2 0 # sky
+C : d_xy_f_f 0.5 1.5 # forest
+T : td_d_d_d A B C # hidden
+P Q R : d_d_d_td T # sun
+</code></pre>
+<gmk3-embed title="汆点三顶点解构 d_d_d_td 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 0 0 # red
+B : d_xy_f_f 2 0 # sky
+C : d_xy_f_f 0.5 1.5 # forest
+T : td_d_d_d A B C # hidden
+P Q R : d_d_d_td T # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    let [p, q, r] = tdot(args, 0).dots();
+    vec![GeoObject::Dot(p), GeoObject::Dot(q), GeoObject::Dot(r)]
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/t_dot/t_dot.rs#L80" rel="noopener"><code>src/pakoo_forest/geo/t_dot/t_dot.rs:80</code></a></p>
+<pre><code class="language-rust">pub const fn dots(&amp;self) -&gt; [Dot; 3] {
+    [self.p, self.q, self.r]
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>输出顺序是存储顺序，而不是按坐标排序；交换构造实参会重排三个名字。</li>
+<li>重复点名不合法；三个输出放在同一行以保持一组多输出。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

@@ -1,0 +1,59 @@
+---
+title: 骈点连线 · l_line_dd
+slug: l_line_dd
+category: 构造方法 · 直线
+aliases: l_line_dd, Line through DuDot, 骈点自连线
+tags: 构造方法, 直线, 骈点自连线
+summary: 骈点两个分点的连线，是无序点对的载线。
+updated: 2026-12-19
+order: 2100
+related: construction-methods, du-dot
+---
+<p><strong>骈点连线</strong>（<code>l_line_dd</code>）：骈点两个分点的连线，是无序点对的载线。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对骈点 \(D=\{P,Q\}\)，其自连线为</p>
+\[
+l_D=P\times Q.
+\]
+<p>骈点无序，交换 \(P,Q\) 只改变叉积符号，不改变射影直线。若两分点重合，连线为零直线。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>l_line_dd</code>，输出 <code>直线</code>；输入 <code>骈点</code>。</p>
+<pre><code class="language-gmk3">out : l_line_dd DD</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">l : l_line_dd DD</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 -0.5 # red
+B : d_xy_f_f 1.5 0.5 # sky
+DD : dd_pair_d_d A B # hidden
+l : l_line_dd DD # sun
+</code></pre>
+<gmk3-embed title="骈点连线 l_line_dd 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 -0.5 # red
+B : d_xy_f_f 1.5 0.5 # sky
+DD : dd_pair_d_d A B # hidden
+l : l_line_dd DD # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Line(ddot(args, 0).line()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/d_dot/d_dot.rs#L54" rel="noopener"><code>src/pakoo_forest/geo/d_dot/d_dot.rs:54</code></a></p>
+<pre><code class="language-rust">pub fn line(&amp;self) -&gt; Line {
+    Line::from_points(&amp;self.p, &amp;self.q)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>两分点重合或为零对象时输出零直线。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

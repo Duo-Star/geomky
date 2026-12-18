@@ -1,0 +1,98 @@
+---
+title: 圆锥曲线·中心+三点 · c_conic_center3_d_d_d_d
+slug: c_conic_center3_d_d_d_d
+category: 构造方法 · 圆锥曲线
+aliases: c_conic_center3_d_d_d_d, Conic by center & 3 points, 圆锥曲线·中心+三点
+tags: 构造方法, 圆锥曲线, 圆锥曲线·中心+三点
+summary: 以给定中心且过三个点的唯一有心圆锥曲线。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods
+---
+<p><strong>圆锥曲线·中心+三点</strong>（<code>c_conic_center3_d_d_d_d</code>）：以给定中心且过三个点的唯一有心圆锥曲线。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>由中心 \(O\) 的中心对称得到 \(A'=2\cdot O-A,\ B'=2\cdot O-B\)。四点 \(A,B,A',B'\) 构成中心对称四边形，两对对边给出退化圆锥曲线：</p>
+\[
+q_1=(AB)\cup(A'B'),\qquad q_2=(AB')\cup(A'B).
+\]
+<p>所有以 O 为中心且过 A、B 的圆锥曲线在铅笔 \(q_1,q_2\) 中；代入 C 得</p>
+\[
+s_1=(l_{AB}\cdot C)(l_{A'B'}\cdot C),\quad
+s_2=(l_{AB'}\cdot C)(l_{A'B}\cdot C),\quad
+Q=s_2q_1-s_1q_2.
+\]
+<p>其中 \(Q\) 的二次项满足中心条件，输出归一化。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_conic_center3_d_d_d_d</code>，输出 <code>圆锥曲线</code>；输入 <code>点</code>、<code>点</code>、<code>点</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : c_conic_center3_d_d_d_d P P2 P3 P4</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_conic_center3_d_d_d_d O A B C1</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # red
+A : d_xy_f_f 2 0 # sky
+B : d_xy_f_f 0 1.5 # sky
+C1 : d_xy_f_f 1.2 1.2 # forest
+C : c_conic_center3_d_d_d_d O A B C1 # navy
+</code></pre>
+<gmk3-embed title="圆锥曲线·中心+三点 c_conic_center3_d_d_d_d 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # red
+A : d_xy_f_f 2 0 # sky
+B : d_xy_f_f 0 1.5 # sky
+C1 : d_xy_f_f 1.2 1.2 # forest
+C : c_conic_center3_d_d_d_d O A B C1 # navy
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Conic(Conic::conic_from_center_3dots(
+        dot(args, 0),
+        dot(args, 1),
+        dot(args, 2),
+        dot(args, 3),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L404" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:404</code></a></p>
+<pre><code class="language-rust">pub fn conic_from_center_3dots(o: Dot, a: Dot, b: Dot, c: Dot) -&gt; Conic {
+    let o = o.normalize().unwrap_or(o);
+    let a = a.normalize().unwrap_or(a);
+    let b = b.normalize().unwrap_or(b);
+    let c = c.normalize().unwrap_or(c);
+
+    let a_prime = reflect_point(o, a);
+    let b_prime = reflect_point(o, b);
+    let l_ab = a.join(b);
+    let l_apbp = a_prime.join(b_prime);
+    let l_abp = a.join(b_prime);
+    let l_apb = a_prime.join(b);
+
+    let outer = |u: Line, v: Line| {
+        Mat3C::from_outer(Vec3C::from_array(u.to_array()), v.to_cov3c())
+    };
+    let q1 = outer(l_ab, l_apbp).add(&amp;outer(l_apbp, l_ab));
+    let q2 = outer(l_abp, l_apb).add(&amp;outer(l_apb, l_abp));
+
+    let s1 = l_ab.evaluate(&amp;c) * l_apbp.evaluate(&amp;c);
+    let s2 = l_abp.evaluate(&amp;c) * l_apb.evaluate(&amp;c);
+
+    let q = q1.mul_complex(s2).sub(&amp;q2.mul_complex(s1));
+    let out = Conic::from_matrix(q);
+    out.normalize().unwrap_or(out)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>如果 A、B、O 共线或 C 落在退化直线上，矩阵可能退化或为零。</li>
+<li>中心为无穷远时自然退化为抛物线型一般圆锥曲线。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

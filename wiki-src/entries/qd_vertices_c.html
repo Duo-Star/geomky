@@ -1,0 +1,66 @@
+---
+title: 合点·曲线顶点 · qd_vertices_c
+slug: qd_vertices_c
+category: 构造方法 · 合点与骈叉线
+aliases: qd_vertices_c, Vertices of QuDot, 合点·曲线顶点
+tags: 构造方法, 合点, 合点·曲线顶点, 复生量
+summary: 两条主轴分别与圆锥曲线相交得到的两对交点，共四个顶点组成合点。
+updated: 2026-12-19
+order: 2400
+related: qu-dot, construction-methods, conic-sections
+---
+<p><strong>合点·曲线顶点</strong>（<code>qd_vertices_c</code>）：两条主轴分别与圆锥曲线相交得到的两对交点，共四个顶点组成合点。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>设主轴对为 \(X_{\text{axes}}=\{a_1,a_2\}\)。顶点合点为每条主轴与曲线的交点骈点之并：</p>
+\[
+Q_{\text{vert}}=\{\,a_1\cap Q,\ a_2\cap Q\,\}.
+\]
+<p>椭圆给出四个实顶点；双曲线给出两个实顶点与两个共轭虚顶点；抛物线给出 \(\{\text{顶点},P_\infty\}\) 与 \(\{I,J\}\)；圆因主轴坐标约定给出两条直径端点。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>qd_vertices_c</code>，输出 <code>合点</code>；输入 <code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : qd_vertices_c C</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">Q : qd_vertices_c C</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # red
+V : d_xy_f_f 0 1.5 # sky
+C : c_conic_cde_d_d_d O U V # navy
+Q : qd_vertices_c C # sun
+</code></pre>
+<gmk3-embed title="合点·曲线顶点 qd_vertices_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # red
+V : d_xy_f_f 0 1.5 # sky
+C : c_conic_cde_d_d_d O U V # navy
+Q : qd_vertices_c C # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Qdot(conic(args, 0).conic_vertices()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L870" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:870</code></a></p>
+<pre><code class="language-rust">pub fn conic_vertices(&amp;self) -&gt; Qdot {
+    let axes = self.conic_axes();
+    Qdot::from_ddot2(
+        self.intersect_line(&amp;axes.lm()),
+        self.intersect_line(&amp;axes.ln()),
+    )
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>椭圆的四个顶点全实，合点会绘制为四个点；双曲线/抛物线含虚点，合点默认不绘制（可用 <code>dd_pair1_qd</code> 提取主轴对）。</li>
+<li>顶点定义依赖主轴对约定；圆的主轴固定为过圆心的坐标轴方向。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

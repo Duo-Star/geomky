@@ -1,0 +1,98 @@
+---
+title: 三线内切圆 · c_circle_3l_l_l_l
+slug: c_circle_3l_l_l_l
+category: 构造方法 · 圆锥曲线
+aliases: c_circle_3l_l_l_l, Incircle of 3 lines, 三线内切圆
+tags: 构造方法, 圆锥曲线, 三线内切圆
+summary: 由三条直线两两交点构成三角形，再按内心 + 垂足构造内切圆。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods, tri-dot
+---
+<p><strong>三线内切圆</strong>（<code>c_circle_3l_l_l_l</code>）：由三条直线两两交点构成三角形，再按内心 + 垂足构造内切圆。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>三线两两相交得到三个顶点 \(V_1=l_2\cap l_3,\ V_2=l_3\cap l_1,\ V_3=l_1\cap l_2\)，组成汆点三角形 \(T\)。内核调用 <code>Tdot::incircle</code>：</p>
+\[
+I=\frac{aV_1+bV_2+cV_3}{a+b+c},\qquad C=\text{circle}(I,\ \operatorname{foot}(I, l_2l_3)).
+\]
+<p>对实数非退化三角形，这给出唯一的内切圆；复三角形沿用同一主值长度分支。三线共点、两线平行等退化情形自然传播为零/退化对象。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_circle_3l_l_l_l</code>，输出 <code>圆锥曲线</code>；输入 <code>直线</code>、<code>直线</code>、<code>直线</code>。</p>
+<pre><code class="language-gmk3">out : c_circle_3l_l_l_l l l2 l3</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_circle_3l_l_l_l l1 l2 l3</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 0 # hidden
+B : d_xy_f_f 2 0 # hidden
+l1 : l_join_d_d A B # navy
+C1 : d_xy_f_f 0 -2 # hidden
+D1 : d_xy_f_f 0 2 # hidden
+l2 : l_join_d_d C1 D1 # forest
+E1 : d_xy_f_f 2 0 # hidden
+F1 : d_xy_f_f 0 2 # hidden
+l3 : l_join_d_d E1 F1 # ube
+C : c_circle_3l_l_l_l l1 l2 l3 # sun
+[views]
+active 0
+view mode=projective center=0.7,0.7 half_height=1.7 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</code></pre>
+<gmk3-embed title="三线内切圆 c_circle_3l_l_l_l 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 0 # hidden
+B : d_xy_f_f 2 0 # hidden
+l1 : l_join_d_d A B # navy
+C1 : d_xy_f_f 0 -2 # hidden
+D1 : d_xy_f_f 0 2 # hidden
+l2 : l_join_d_d C1 D1 # forest
+E1 : d_xy_f_f 2 0 # hidden
+F1 : d_xy_f_f 0 2 # hidden
+l3 : l_join_d_d E1 F1 # ube
+C : c_circle_3l_l_l_l l1 l2 l3 # sun
+[views]
+active 0
+view mode=projective center=0.7,0.7 half_height=1.7 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Conic(
+        TLine::new(line(args, 0), line(args, 1), line(args, 2)).incircle(),
+    ))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/t_line/t_line.rs#L74" rel="noopener"><code>src/pakoo_forest/geo/t_line/t_line.rs:74</code></a></p>
+<pre><code class="language-rust">pub fn incircle(&amp;self) -&gt; Conic {
+    self.vertices().incircle()
+}</code></pre>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/t_line/t_line.rs#L60" rel="noopener"><code>src/pakoo_forest/geo/t_line/t_line.rs:60</code></a></p>
+<pre><code class="language-rust">pub fn vertices(&amp;self) -&gt; Tdot {
+    Tdot::new(
+        self.l.meet(self.m),
+        self.m.meet(self.n),
+        self.n.meet(self.l),
+    )
+}</code></pre>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/t_dot/t_dot.rs#L130" rel="noopener"><code>src/pakoo_forest/geo/t_dot/t_dot.rs:130</code></a></p>
+<pre><code class="language-rust">pub fn incenter(&amp;self) -&gt; Dot {
+    let a = self.q.distance_complex(&amp;self.r);
+    let b = self.r.distance_complex(&amp;self.p);
+    let c = self.p.distance_complex(&amp;self.q);
+    affine_combo([a, b, c], [self.p, self.q, self.r])
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>三条直线一般定义四个相切圆（内心 + 三个旁心）；在实数三角形中本方法固定选内部内心分支。</li>
+<li>直线顺序改变几何内切圆不变（实三角形边长取正）；复三角形依赖平方根主值分支。</li>
+<li>三线共点或两线平行时顶点出现重复/无穷远，圆可能退化或为零对象。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

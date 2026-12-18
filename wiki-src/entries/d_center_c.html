@@ -1,0 +1,67 @@
+---
+title: 曲线中心 · d_center_c
+slug: d_center_c
+category: 构造方法 · 点
+aliases: d_center_c, Center of conic, 曲线中心
+tags: 构造方法, 点, 曲线中心
+summary: 求圆锥曲线的中心（无穷远直线关于曲线的极点）。
+updated: 2026-12-19
+order: 2000
+related: construction-methods, conic-sections
+---
+<p><strong>曲线中心</strong>（<code>d_center_c</code>）：求圆锥曲线的中心（无穷远直线关于曲线的极点）。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>中心是无穷远直线 \(\mathbf l_\infty=(0:0:1)\) 关于圆锥曲线 \(Q\) 的极点：</p>
+\[
+O\propto Q^{-1}\mathbf l_\infty\propto \operatorname{adj}(Q)\mathbf l_\infty .
+\]
+<p>对椭圆、双曲线和圆得到有限仿射中心；对抛物线，中心落在无穷远处，正好是轴方向的无穷远点（也是抛物线与无穷远直线的切点）。用伴随矩阵避免除零，退化曲线自然给出零/退化结果。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>d_center_c</code>，输出 <code>点</code>；输入 <code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : d_center_c C</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">O : d_center_c C</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 -1 # red
+B : d_xy_f_f 0 1.5 # red
+C1 : d_xy_f_f 1.5 -1 # red
+D : d_xy_f_f 2 1 # sky
+E : d_xy_f_f -1 2 # sky
+C : c_conic5d_d_d_d_d_d A B C1 D E # navy
+O : d_center_c C # sun
+</code></pre>
+<gmk3-embed title="曲线中心 d_center_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 -1 # red
+B : d_xy_f_f 0 1.5 # red
+C1 : d_xy_f_f 1.5 -1 # red
+D : d_xy_f_f 2 1 # sky
+E : d_xy_f_f -1 2 # sky
+C : c_conic5d_d_d_d_d_d A B C1 D E # navy
+O : d_center_c C # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Dot(conic(args, 0).conic_center()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L619" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:619</code></a></p>
+<pre><code class="language-rust">pub fn conic_center(&amp;self) -&gt; Dot {
+    let v = self.q.adjugate().mul_vec(Vec3C::E2);
+    Dot::from_vec3c(v.normalize().unwrap_or(v))
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>抛物线没有有限中心，输出轴方向的无穷远点，这是合法点而非零对象。</li>
+<li>退化圆锥曲线的“中心”可能落在奇异点、整条线或零对象上，取决于矩阵秩与伴随矩阵。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

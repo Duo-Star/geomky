@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>叉线｜GeoMKY 维基</title>
+  <meta name="description" content="叉线是两条无序射影直线 l,m 的整体，与骈点对偶，可表示切线对、渐近线、主轴、极线对等结构。">
+  <link rel="canonical" href="https://geomky.cloud/wiki/cross-line/">
+  <meta name="theme-color" content="#f6f2e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171510" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="叉线｜GeoMKY 维基">
+  <meta property="og:description" content="叉线是两条无序射影直线 l,m 的整体，与骈点对偶，可表示切线对、渐近线、主轴、极线对等结构。">
+  <meta property="og:url" content="https://geomky.cloud/wiki/cross-line/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="叉线｜GeoMKY 维基">
+  <meta name="twitter:description" content="叉线是两条无序射影直线 l,m 的整体，与骈点对偶，可表示切线对、渐近线、主轴、极线对等结构。">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/wiki.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://geomky.cloud/wiki/cross-line/#article",
+      "headline": "叉线",
+      "description": "叉线是两条无序射影直线 l,m 的整体，与骈点对偶，可表示切线对、渐近线、主轴、极线对等结构。",
+      "url": "https://geomky.cloud/wiki/cross-line/",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-19",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "name": "GeoMKY 维基",
+        "url": "https://geomky.cloud/wiki/"
+      },
+      "keywords": "复生量, 叉线, CrossLine, 交叉直线, 线对"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/wiki/cross-line/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://geomky.cloud/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "维基",
+          "item": "https://geomky.cloud/wiki/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "叉线",
+          "item": "https://geomky.cloud/wiki/cross-line/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud 首页">GeoMKY</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../gmk3_doc/">文档</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../">维基</a>
+      <a href="../../history/">历史</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+      <span class="lang-switch" aria-label="语言"><span aria-current="true">中文</span> / <a href="../../en/" hreflang="en" lang="en">EN</a></span>
+    </nav>
+  </header>
+
+  <main id="main" class="wiki-main" data-wiki-root="../">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../">首页</a> / <a href="../">维基</a> / <span aria-current="page">叉线</span>
+    </nav>
+
+    <article class="wiki-article">
+      <header class="wiki-article-head">
+        <p class="wiki-kicker">复生量</p>
+        <h1>叉线</h1>
+        <p class="lead">叉线是两条无序射影直线 {l,m} 的整体，与骈点对偶，可表示切线对、渐近线、主轴、极线对等结构。</p>
+        <p class="wiki-meta">最后更新：2026-12-19</p>
+      </header>
+      <div class="wiki-content">
+<p><strong>叉线</strong>（<code>CrossLine</code> / <code>XLine</code>，DSL 类型码 <code>x</code>）是两条射影直线的无序整体：</p>
+\[
+X=\{l,m\},\qquad \{l,m\}=\{m,l\}.
+\]
+<p>它是骈点的射影对偶：骈点 \(\{P,Q\}\) 对偶为两线 \(P^*\cup Q^*\) 组成的叉线；连线、交点、极线、极点等操作在点↔线互换下对应。叉线允许两条直线平行（交点无穷远）、重合甚至为复直线。</p>
+
+<h2 id="properties">中心与结构</h2>
+<ul>
+  <li><strong>中心</strong>：<code>d_center_x(x)</code> 给出两成员直线的交点 \(l\times m\)。平行时为中心在无穷远的点；成员重合时为零点。</li>
+  <li><strong>解构</strong>：<code>l_l_dissoc_x(x)</code> 按存储顺序输出两条成员直线；几何对象本身无序。</li>
+  <li><strong>退化曲线化</strong>：<code>c_asconic_x(x)</code> 把叉线变成秩 2 退化圆锥曲线 \(Q=\tfrac12(lm^{\mathsf T}+ml^{\mathsf T})\)，即两条直线的并；<code>x_asxline_c</code> 反向分解。</li>
+  <li><strong>实性与绘制</strong>：两条成员直线都射影实时叉线才绘制；绘制时展开为两条直线；任一成员为零直线则零/跳过。</li>
+</ul>
+
+<h2 id="methods">相关构造方法</h2>
+<div class="wiki-table-wrap">
+<table class="wiki-table">
+  <thead><tr><th>构造</th><th>方法</th><th>输出</th></tr></thead>
+  <tbody>
+    <tr><td>两直线成叉</td><td><a href="../x_pair_l_l/"><code>x_pair_l_l</code></a></td><td>叉线</td></tr>
+    <tr><td>四点（两组连线）</td><td><a href="../x_d4_d_d_d_d/"><code>x_d4_d_d_d_d</code></a></td><td>叉线</td></tr>
+    <tr><td>中心 + 两分支点</td><td><a href="../x_d3_d_d_d/"><code>x_d3_d_d_d</code></a></td><td>叉线</td></tr>
+    <tr><td>点与骈点两分点连线</td><td><a href="../x_join_d_dd/"><code>x_join_d_dd</code></a></td><td>叉线</td></tr>
+    <tr><td>过点作曲线切线对</td><td><a href="../x_tangent_d_c/"><code>x_tangent_d_c</code></a></td><td>叉线</td></tr>
+    <tr><td>骈点的极线对</td><td><a href="../x_polar_c_dd/"><code>x_polar_c_dd</code></a></td><td>叉线</td></tr>
+    <tr><td>曲线渐近线</td><td><a href="../x_asy_c/"><code>x_asy_c</code></a></td><td>叉线</td></tr>
+    <tr><td>曲线主轴</td><td><a href="../x_axes_c/"><code>x_axes_c</code></a></td><td>叉线</td></tr>
+    <tr><td>曲线实准线</td><td><a href="../x_rdirectrix_c/"><code>x_rdirectrix_c</code></a></td><td>叉线</td></tr>
+    <tr><td>退化曲线分解</td><td><a href="../x_asxline_c/"><code>x_asxline_c</code></a></td><td>叉线</td></tr>
+    <tr><td>过骈点两分点的垂线/平行线对</td><td><a href="../x_perp_dd_l/"><code>x_perp_dd_l</code></a>、<a href="../x_par_dd_l/"><code>x_par_dd_l</code></a></td><td>叉线</td></tr>
+    <tr><td>叉线与直线交骈点</td><td><a href="../dd_meet_x_l/"><code>dd_meet_x_l</code></a></td><td>骈点</td></tr>
+    <tr><td>叉线极点骈点</td><td><a href="../dd_polar_x_c/"><code>dd_polar_x_c</code></a></td><td>骈点</td></tr>
+    <tr><td>叉线与曲线交合点</td><td><a href="../qd_ins_x_c/"><code>qd_ins_x_c</code></a></td><td>合点</td></tr>
+    <tr><td>两条叉线交合点</td><td><a href="../qd_ins_x_x/"><code>qd_ins_x_x</code></a></td><td>合点</td></tr>
+    <tr><td>以叉线为渐近线的双曲线</td><td><a href="../c_hyper_ad_x_d/"><code>c_hyper_ad_x_d</code></a></td><td>圆锥曲线</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="example">交互示例</h2>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # hidden
+B : d_xy_f_f 2 1 # hidden
+l : l_join_d_d A B # navy
+C1 : d_xy_f_f -2 1 # hidden
+D : d_xy_f_f 2 -1 # hidden
+m : l_join_d_d C1 D # forest
+X : x_pair_l_l l m # sun
+</code></pre>
+<figure class="gmk3-embed" data-display="canvas">
+  <template class="gmk3-source">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # hidden
+B : d_xy_f_f 2 1 # hidden
+l : l_join_d_d A B # navy
+C1 : d_xy_f_f -2 1 # hidden
+D : d_xy_f_f 2 -1 # hidden
+m : l_join_d_d C1 D # forest
+X : x_pair_l_l l m # sun</template>
+  <iframe src="https://gmk3.mduo.cloud/" title="叉线：两条直线的无序对" loading="lazy" style="height: 480px"></iframe>
+  <p class="gmk3-embed-error" role="alert" hidden></p>
+</figure>
+
+<h2 id="caveats">退化与注意</h2>
+<ul>
+  <li>成员直线可以相同；重合时中心为零点。两条平行线仍是合法叉线，中心为方向无穷远点。</li>
+  <li>叉线的“切线对”在点在曲线内时为共轭复直线对，整个叉线默认不绘制，但可继续构造。</li>
+  <li>圆的主轴选择是坐标约定的任意破缺；圆的渐近线为共轭复直线。</li>
+</ul>
+<p class="wiki-note">延伸阅读：<a href="../composite-objects/">复生量总览</a>、<a href="../du-dot/">骈点</a>、<a href="../qu-dot/">合点</a>、<a href="../conic-sections/">圆锥曲线</a>。</p>
+      </div>
+      <footer class="wiki-article-foot">
+        <div class="wiki-tags" aria-label="条目标签"><a class="wiki-tag" href="../search/?q=复生量">复生量</a> <a class="wiki-tag" href="../search/?q=叉线">叉线</a> <a class="wiki-tag" href="../search/?q=CrossLine">CrossLine</a> <a class="wiki-tag" href="../search/?q=交叉直线">交叉直线</a> <a class="wiki-tag" href="../search/?q=线对">线对</a></div>
+      </footer>
+    </article>
+    <section class="wiki-related" aria-labelledby="related">
+      <h2 id="related">相关条目</h2>
+      <div class="wiki-related-grid">
+        <a class="wiki-related-card" href="../composite-objects/"><strong>复生量</strong><span>复生量是 GMK3 把成对、三元或四元几何结构作为无序整体保存的一等对象体系，覆盖骈点、合点、叉线、骈叉线、汆点、汆线与汆圆。</span></a>
+        <a class="wiki-related-card" href="../du-dot/"><strong>骈点</strong><span>骈点是一对无序射影点 {P,Q} 的整体，用来无分支地表示直线与圆锥曲线的交点、两圆交点、焦点对等成对结构。</span></a>
+        <a class="wiki-related-card" href="../qu-dot/"><strong>合点</strong><span>合点是两个骈点的配对整体，带有一层分组约定；心点、衍骈点、衍线与骈叉线等导出量依赖该配对。</span></a>
+        <a class="wiki-related-card" href="../du-cross-line/"><strong>骈叉线</strong><span>骈叉线是一对叉线的无序组合（共四条成员直线），与合点对偶，用于全准线、合点交叉线与极点群等构造。</span></a>
+        <a class="wiki-related-card" href="../l_l_dissoc_x/"><strong>叉线解构 · l_l_dissoc_x</strong><span>按存储顺序把叉线拆成两条直线。</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="页脚导航">
+      <a href="../../">首页</a>
+      <a href="../">维基</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../../gmk3_doc/">GMK3 文档</a>
+      <a href="../../history/">历史与归档</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 在线版</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 源码</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 归档仓库</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 归档仓库</a>
+    </nav>
+    <p>geomky.cloud 是 GeoMKY 系列的官方信息源，由 Duo / Duo-Star 维护。最后更新：2026-12-19。</p>
+    <p>维基内容采用中文编写，遵循 MIT 许可证；具体条款以仓库 <code>LICENSE</code> 为准。</p>
+  </footer>
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <script defer src="../../assets/wiki.js"></script>
+  <script defer src="../../assets/gmk3-embed.js"></script>
+</body>
+</html>

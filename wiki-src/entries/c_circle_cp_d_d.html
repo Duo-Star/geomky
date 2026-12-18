@@ -1,0 +1,73 @@
+---
+title: 圆·圆心+圆上一点 · c_circle_cp_d_d
+slug: c_circle_cp_d_d
+category: 构造方法 · 圆锥曲线
+aliases: c_circle_cp_d_d, Circle by center & point, 圆·圆心+点
+tags: 构造方法, 圆锥曲线, 圆·圆心+点
+summary: 以给定圆心与圆上一点确定圆，等价于过该点的等距轨迹。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods
+---
+<p><strong>圆·圆心+圆上一点</strong>（<code>c_circle_cp_d_d</code>）：以给定圆心与圆上一点确定圆，等价于过该点的等距轨迹。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>设圆心 \(O=(x_0:y_0:z_0)\)、圆上一点 \(P=(x_1:y_1:z_1)\)。圆是过虚圆点 \(I,J\) 且过 \(P\) 的广义圆，系数由齐次闭式给出：</p>
+\[
+A=C=z_0z_1^2,\qquad D=-x_0z_1^2,\qquad E=-y_0z_1^2,
+\]
+\[
+F=2(x_0x_1+y_0y_1)z_1-z_0(x_1^2+y_1^2),
+\]
+<p>对应方程 \(A(x^2+y^2)+2Dxz+2Eyz+Fz^2=0\)。取仿射代表元 \(z_0=z_1=1\) 时就是通常的 \((x-x_0)^2+(y-y_0)^2=(x_1-x_0)^2+(y_1-y_0)^2\)。圆心在无穷远（\(z_0=0\)）时平滑退化为广义直线。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_circle_cp_d_d</code>，输出 <code>圆锥曲线</code>；输入 <code>点</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : c_circle_cp_d_d P P2</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_circle_cp_d_d O P</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # red
+P : d_xy_f_f 1.8 0.5 # sky
+C : c_circle_cp_d_d O P # navy
+</code></pre>
+<gmk3-embed title="圆·圆心+圆上一点 c_circle_cp_d_d 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # red
+P : d_xy_f_f 1.8 0.5 # sky
+C : c_circle_cp_d_d O P # navy
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Conic(Conic::circle_from_center_point(
+        dot(args, 0),
+        dot(args, 1),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_as_circle.rs#L132" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_as_circle.rs:132</code></a></p>
+<pre><code class="language-rust">pub fn circle_from_center_point(center: Dot, on_circle: Dot) -&gt; Conic {
+    let (x0, y0, z0) = (center.x(), center.y(), center.z());
+    let (x1, y1, z1) = (on_circle.x(), on_circle.y(), on_circle.z());
+    let z1_2 = z1 * z1;
+    let a = z0 * z1_2;
+    let d = -x0 * z1_2;
+    let e = -y0 * z1_2;
+    let f = (x0 * x1 + y0 * y1) * z1.mul_f64(2.0) - z0 * (x1 * x1 + y1 * y1);
+    Conic::new(a, Complex::ZERO, a, d, e, f)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>圆心在无穷远（\(z_0=0\)）时退化为过 P 且法向为 \((x_0,y_0)\) 的广义直线。</li>
+<li>两点重合时得到点圆（半径 0，退化过圆心的两条迷向直线）。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

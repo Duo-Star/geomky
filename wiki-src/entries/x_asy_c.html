@@ -1,0 +1,63 @@
+---
+title: 圆锥曲线渐近线 · x_asy_c
+slug: x_asy_c
+category: 构造方法 · 骈点与叉线
+aliases: x_asy_c, Asymptotes, 叉线·渐近线
+tags: 构造方法, 叉线, 叉线·渐近线, 复生量
+summary: 曲线与无穷远线交点的两条极线：双曲线给实渐近线，椭圆给共轭复渐近线，抛物线重合为无穷远直线。
+updated: 2026-12-19
+order: 2300
+related: cross-line, construction-methods, conic-sections
+---
+<p><strong>圆锥曲线渐近线</strong>（<code>x_asy_c</code>）：曲线与无穷远线交点的两条极线：双曲线给实渐近线，椭圆给共轭复渐近线，抛物线重合为无穷远直线。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>先求 \(D_\infty=\{Q\cap l_\infty\}=\{P_1,P_2\}\)，再取两点极线组成叉线：</p>
+\[
+X_{\text{asy}}=\{QP_1,\ QP_2\}.
+\]
+<p>对双曲线，两个无穷远实点的极线就是两条渐近线；对椭圆，两个共轭复无穷远点的极线为共轭复渐近线；对抛物线，无穷远相切于二重实点 \(P_\infty\)，其极线为无穷远直线（两条成员线重合并落在无穷远）。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>x_asy_c</code>，输出 <code>叉线</code>；输入 <code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : x_asy_c C</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">X : x_asy_c C</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 1.5 0 # hidden
+V : d_xy_f_f 0 1 # hidden
+C : c_conic_cdh_d_d_d O U V # navy
+X : x_asy_c C # sun
+</code></pre>
+<gmk3-embed title="圆锥曲线渐近线 x_asy_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 1.5 0 # hidden
+V : d_xy_f_f 0 1 # hidden
+C : c_conic_cdh_d_d_d O U V # navy
+X : x_asy_c C # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::XLine(conic(args, 0).conic_asymptotes()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L634" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:634</code></a></p>
+<pre><code class="language-rust">pub fn conic_asymptotes(&amp;self) -&gt; XLine {
+    let d_inf = self.conic_inf_dots();
+    XLine::new(self.polar(&amp;d_inf.p()), self.polar(&amp;d_inf.q()))
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>椭圆与虚曲线的渐近线为复直线，默认不绘制；抛物线的渐近线退化为无穷远直线，仿射视图不可见。</li>
+<li>退化圆锥曲线可能给出退化叉线或零对象。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

@@ -1,0 +1,61 @@
+---
+title: 自由点 · d_xy_f_f
+slug: d_xy_f_f
+category: 构造方法 · 点
+aliases: d_xy_f_f, Point, 点
+tags: 构造方法, 点
+summary: 由两个实数字面量构造仿射点 (x:y:1)。
+updated: 2026-12-19
+order: 2000
+related: construction-methods
+---
+<p><strong>自由点</strong>（<code>d_xy_f_f</code>）：由两个实数字面量构造仿射点 (x:y:1)。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>方法把平面上的实数坐标 \((x,y)\) 嵌入复射影平面：</p>
+\[
+(x,y)\longmapsto \mathbf p=(x:y:1).
+\]
+<p>自由点是仅有的两个“纯数值”基本对象之一（另一个是六系数圆锥曲线），也是所有拖拽交互的起点。输出坐标不再归一化，点到无穷远时 \(z=0\)。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>d_xy_f_f</code>，输出 <code>点</code>；输入 <code>实数</code>、<code>实数</code>。</p>
+<pre><code class="language-gmk3">out : d_xy_f_f 0 0</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">A : d_xy_f_f -1.5 0.8</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 0.8 # red
+B : d_xy_f_f 2 -0.5 # sky
+</code></pre>
+<gmk3-embed title="自由点 d_xy_f_f 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 0.8 # red
+B : d_xy_f_f 2 -0.5 # sky
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Dot(Dot::from_affine_f64(
+        lit(args, 0),
+        lit(args, 1),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/dot/dot.rs#L69" rel="noopener"><code>src/pakoo_forest/geo/dot/dot.rs:69</code></a></p>
+<pre><code class="language-rust">pub fn from_affine_f64(x: f64, y: f64) -&gt; Dot {
+    Dot::new(Complex::from(x), Complex::from(y), Complex::ONE)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>只接受两个实数字面量，不接受对象引用；在界面中自由点默认可拖动。</li>
+<li>坐标是实数；虚点由曲线求交等复代数构造产生，不能直接用此方法输入。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

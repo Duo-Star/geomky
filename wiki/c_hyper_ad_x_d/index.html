@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双曲线·渐近线+点 · c_hyper_ad_x_d｜GeoMKY 维基</title>
+  <meta name="description" content="以叉线两条成员直线为渐近线、过给定点的圆锥曲线（实交叉线给双曲线）。">
+  <link rel="canonical" href="https://geomky.cloud/wiki/c_hyper_ad_x_d/">
+  <meta name="theme-color" content="#f6f2e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171510" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="双曲线·渐近线+点 · c_hyper_ad_x_d｜GeoMKY 维基">
+  <meta property="og:description" content="以叉线两条成员直线为渐近线、过给定点的圆锥曲线（实交叉线给双曲线）。">
+  <meta property="og:url" content="https://geomky.cloud/wiki/c_hyper_ad_x_d/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="双曲线·渐近线+点 · c_hyper_ad_x_d｜GeoMKY 维基">
+  <meta name="twitter:description" content="以叉线两条成员直线为渐近线、过给定点的圆锥曲线（实交叉线给双曲线）。">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/wiki.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://geomky.cloud/wiki/c_hyper_ad_x_d/#article",
+      "headline": "双曲线·渐近线+点 · c_hyper_ad_x_d",
+      "description": "以叉线两条成员直线为渐近线、过给定点的圆锥曲线（实交叉线给双曲线）。",
+      "url": "https://geomky.cloud/wiki/c_hyper_ad_x_d/",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-19",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "name": "GeoMKY 维基",
+        "url": "https://geomky.cloud/wiki/"
+      },
+      "keywords": "构造方法, 圆锥曲线, 双曲线·渐近线+点"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/wiki/c_hyper_ad_x_d/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://geomky.cloud/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "维基",
+          "item": "https://geomky.cloud/wiki/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "双曲线·渐近线+点 · c_hyper_ad_x_d",
+          "item": "https://geomky.cloud/wiki/c_hyper_ad_x_d/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud 首页">GeoMKY</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../gmk3_doc/">文档</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../">维基</a>
+      <a href="../../history/">历史</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+      <span class="lang-switch" aria-label="语言"><span aria-current="true">中文</span> / <a href="../../en/" hreflang="en" lang="en">EN</a></span>
+    </nav>
+  </header>
+
+  <main id="main" class="wiki-main" data-wiki-root="../">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../">首页</a> / <a href="../">维基</a> / <span aria-current="page">双曲线·渐近线+点 · c_hyper_ad_x_d</span>
+    </nav>
+
+    <article class="wiki-article">
+      <header class="wiki-article-head">
+        <p class="wiki-kicker">构造方法 · 圆锥曲线</p>
+        <h1>双曲线·渐近线+点 · c_hyper_ad_x_d</h1>
+        <p class="lead">以叉线两条成员直线为渐近线、过给定点的圆锥曲线（实交叉线给双曲线）。</p>
+        <p class="wiki-meta">最后更新：2026-12-19</p>
+      </header>
+      <div class="wiki-content">
+<p><strong>双曲线·渐近线+点</strong>（<code>c_hyper_ad_x_d</code>）：以叉线两条成员直线为渐近线、过给定点的圆锥曲线（实交叉线给双曲线）。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>设渐近线为叉线 \(X=\{l,m\}\)，其退化二次型 \(Q_{\text{asy}}=\tfrac12(lm^{\mathsf T}+ml^{\mathsf T})\)。所有以 \(l\cup m\) 为渐近线的圆锥曲线在由 \(Q_{\text{asy}}\) 与二重无穷远直线 \(L_\infty^2\) 张成的铅笔中，代入点 \(P\)：</p>
+\[
+Q=P_z^2\,Q_{\text{asy}}-(P^{\mathsf T}Q_{\text{asy}}P)\,L_\infty^2.
+\]
+<p>实数交叉直线给出双曲线；共轭复交叉直线给出椭圆；一般复交叉直线给出复圆锥曲线。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_hyper_ad_x_d</code>，输出 <code>圆锥曲线</code>；输入 <code>叉线</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : c_hyper_ad_x_d X P</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_hyper_ad_x_d X P</code></pre>
+<p>等价写法：</p>
+<ul>
+<li><code>c_hyper_ad_d_x</code>（实参类型：点、叉线）与主方法等价，参数顺序相反。</li>
+</ul>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A1 : d_xy_f_f -2 -2 # hidden
+A2 : d_xy_f_f 2 2 # hidden
+l1 : l_join_d_d A1 A2 # navy
+B1 : d_xy_f_f -2 2 # hidden
+B2 : d_xy_f_f 2 -2 # hidden
+l2 : l_join_d_d B1 B2 # forest
+X : x_pair_l_l l1 l2 # hidden
+P : d_xy_f_f 2 1 # red
+C : c_hyper_ad_x_d X P # sun
+</code></pre>
+<figure class="gmk3-embed" data-display="canvas">
+  <template class="gmk3-source">// gmk3 0.0.5
+[geometry]
+A1 : d_xy_f_f -2 -2 # hidden
+A2 : d_xy_f_f 2 2 # hidden
+l1 : l_join_d_d A1 A2 # navy
+B1 : d_xy_f_f -2 2 # hidden
+B2 : d_xy_f_f 2 -2 # hidden
+l2 : l_join_d_d B1 B2 # forest
+X : x_pair_l_l l1 l2 # hidden
+P : d_xy_f_f 2 1 # red
+C : c_hyper_ad_x_d X P # sun</template>
+  <iframe src="https://gmk3.mduo.cloud/" title="双曲线·渐近线+点 c_hyper_ad_x_d 交互示例" loading="lazy" style="height: 480px"></iframe>
+  <p class="gmk3-embed-error" role="alert" hidden></p>
+</figure>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Conic(Conic::conic_from_asymptotes_dot(
+        xline(args, 0),
+        dot(args, 1),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L597" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:597</code></a></p>
+<pre><code class="language-rust">pub fn conic_from_asymptotes_dot(asy: XLine, p: Dot) -&gt; Conic {
+    let q_asy = asy.as_conic();
+    let q_asy = q_asy.normalize().unwrap_or(q_asy);
+    let pn = p.normalize().unwrap_or(p);
+    let pz2 = pn.z() * pn.z();
+    let eval = q_asy.evaluate(&amp;pn);
+    let out = Conic {
+        q: q_asy.q.mul_complex(pz2).sub(&amp;L_INF_SQR.mul_complex(eval)),
+    };
+    out.normalize().unwrap_or(out)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>点 P 落在渐近线上（\(P^{\mathsf T}Q_{\text{asy}}P=0\)）时退化；两条渐近线重合时也退化。</li>
+<li>等价变体 <code>c_hyper_ad_d_x</code> 实参顺序为“点、叉线”。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>
+      </div>
+      <footer class="wiki-article-foot">
+        <div class="wiki-tags" aria-label="条目标签"><a class="wiki-tag" href="../search/?q=构造方法">构造方法</a> <a class="wiki-tag" href="../search/?q=圆锥曲线">圆锥曲线</a> <a class="wiki-tag" href="../search/?q=双曲线·渐近线+点">双曲线·渐近线+点</a></div>
+      </footer>
+    </article>
+    <section class="wiki-related" aria-labelledby="related">
+      <h2 id="related">相关条目</h2>
+      <div class="wiki-related-grid">
+        <a class="wiki-related-card" href="../conic-sections/"><strong>圆锥曲线</strong><span>圆锥曲线由二次齐次方程定义，在射影平面中统一了椭圆、抛物线、双曲线与退化情形，是 GeoMKY 3 的核心研究对象。</span></a>
+        <a class="wiki-related-card" href="../construction-methods/"><strong>GMK3 构造方法总览</strong><span>按输出类型汇总 GMK3 的全部构造方法及其数学原理、DSL 写法、交互示例与 Rust 源码片段。</span></a>
+        <a class="wiki-related-card" href="../cross-line/"><strong>叉线</strong><span>叉线是两条无序射影直线 {l,m} 的整体，与骈点对偶，可表示切线对、渐近线、主轴、极线对等结构。</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="页脚导航">
+      <a href="../../">首页</a>
+      <a href="../">维基</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../../gmk3_doc/">GMK3 文档</a>
+      <a href="../../history/">历史与归档</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 在线版</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 源码</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 归档仓库</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 归档仓库</a>
+    </nav>
+    <p>geomky.cloud 是 GeoMKY 系列的官方信息源，由 Duo / Duo-Star 维护。最后更新：2026-12-19。</p>
+    <p>维基内容采用中文编写，遵循 MIT 许可证；具体条款以仓库 <code>LICENSE</code> 为准。</p>
+  </footer>
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <script defer src="../../assets/wiki.js"></script>
+  <script defer src="../../assets/gmk3-embed.js"></script>
+</body>
+</html>

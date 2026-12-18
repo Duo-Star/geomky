@@ -1,0 +1,66 @@
+---
+title: 圆·骈点直径 · c_circle_dia_dd
+slug: c_circle_dia_dd
+category: 构造方法 · 圆锥曲线
+aliases: c_circle_dia_dd, Circle by diameter, 圆·骈点直径
+tags: 构造方法, 圆锥曲线, 圆·骈点直径
+summary: 以骈点两个分点为直径端点的泰勒斯圆。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods, du-dot
+---
+<p><strong>圆·骈点直径</strong>（<code>c_circle_dia_dd</code>）：以骈点两个分点为直径端点的泰勒斯圆。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>设直径端点为 \(P_1=(x_1:y_1:z_1)\)、\(P_2=(x_2:y_2:z_2)\)。圆上点 \(X=(x:y:z)\) 满足 \(\angle P_1XP_2=90^\circ\)，即两向量垂直；齐次圆方程为</p>
+\[
+z_1z_2(x^2+y^2)-(x_1z_2+x_2z_1)xz-(y_1z_2+y_2z_1)yz+(x_1x_2+y_1y_2)z^2=0.
+\]
+<p>在仿射代表元下等价于 \((X-P_1)\cdot(X-P_2)=0\)；圆心是两端点中点、半径是 \(\|P_1-P_2\|/2\)。表达式对两端点严格对称，端点重合时得到点圆。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_circle_dia_dd</code>，输出 <code>圆锥曲线</code>；输入 <code>骈点</code>。</p>
+<pre><code class="language-gmk3">out : c_circle_dia_dd DD</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_circle_dia_dd DD</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 0 # red
+B : d_xy_f_f 1.5 1 # sky
+DD : dd_pair_d_d A B # hidden
+C : c_circle_dia_dd DD # navy
+</code></pre>
+<gmk3-embed title="圆·骈点直径 c_circle_dia_dd 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 0 # red
+B : d_xy_f_f 1.5 1 # sky
+DD : dd_pair_d_d A B # hidden
+C : c_circle_dia_dd DD # navy
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Conic(Conic::circle_from_diameter(ddot(args, 0))))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_as_circle.rs#L147" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_as_circle.rs:147</code></a></p>
+<pre><code class="language-rust">pub fn circle_from_diameter(endpoints: Ddot) -&gt; Conic {
+    let (p1, p2) = (endpoints.p(), endpoints.q());
+    let (x1, y1, z1) = (p1.x(), p1.y(), p1.z());
+    let (x2, y2, z2) = (p2.x(), p2.y(), p2.z());
+    let a = z1 * z2;
+    let d = -(x1 * z2 + x2 * z1).mul_f64(0.5);
+    let e = -(y1 * z2 + y2 * z1).mul_f64(0.5);
+    let f = x1 * x2 + y1 * y2;
+    Conic::new(a, Complex::ZERO, a, d, e, f)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>两个端点重合时得到点圆；端点含无穷远/复点时按圆系数公式代数延拓。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

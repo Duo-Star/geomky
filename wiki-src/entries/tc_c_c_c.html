@@ -1,0 +1,79 @@
+---
+title: 汆圆·三圆 · tc_c_c_c
+slug: tc_c_c_c
+category: 构造方法 · 汆点、汆线与汆圆
+aliases: tc_c_c_c, TriCircle from 3 conics, 汆圆·三圆
+tags: 构造方法, 汆圆, 汆圆·三圆, 复生量
+summary: 把三个圆锥曲线（按广义圆使用）组成无序汆圆整体。
+updated: 2026-12-19
+order: 2500
+related: tri-circle, construction-methods
+---
+<p><strong>汆圆·三圆</strong>（<code>tc_c_c_c</code>）：把三个圆锥曲线（按广义圆使用）组成无序汆圆整体。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>汆圆 \(TC=\{C_1,C_2,C_3\}\) 是三个（广义）圆的复合对象。成员仍用 <code>Conic</code> 表示，因此绘制、求交、根轴、反演都复用圆锥曲线接口；圆心与半径在需要时由圆系数现算，不另存副本。</p>
+<p>构造器不强制校验成员真的是圆，允许任意圆锥曲线按广义圆参与后续圆系数公式。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>tc_c_c_c</code>，输出 <code>汆圆</code>；输入 <code>圆锥曲线</code>、<code>圆锥曲线</code>、<code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : tc_c_c_c C C2 C3</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">TC : tc_c_c_c C1 C2 C3</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O1 : d_xy_f_f -1 0 # red
+O2 : d_xy_f_f 1.1 0.4 # red
+O3 : d_xy_f_f 0.1 -1 # red
+C1 : c_circle_cr_d_f O1 0.9 # hidden
+C2 : c_circle_cr_d_f O2 1 # hidden
+C3 : c_circle_cr_d_f O3 1.1 # hidden
+TC : tc_c_c_c C1 C2 C3 # sun
+[views]
+active 0
+view mode=projective center=0,0 half_height=2.2 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</code></pre>
+<gmk3-embed title="汆圆·三圆 tc_c_c_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O1 : d_xy_f_f -1 0 # red
+O2 : d_xy_f_f 1.1 0.4 # red
+O3 : d_xy_f_f 0.1 -1 # red
+C1 : c_circle_cr_d_f O1 0.9 # hidden
+C2 : c_circle_cr_d_f O2 1 # hidden
+C3 : c_circle_cr_d_f O3 1.1 # hidden
+TC : tc_c_c_c C1 C2 C3 # sun
+[views]
+active 0
+view mode=projective center=0,0 half_height=2.2 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Tcir(Tcir::new(
+        conic(args, 0),
+        conic(args, 1),
+        conic(args, 2),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/t_cir/t_cir.rs#L26" rel="noopener"><code>src/pakoo_forest/geo/t_cir/t_cir.rs:26</code></a></p>
+<pre><code class="language-rust">pub const fn new(c1_: Conic, c2_: Conic, c3_: Conic) -&gt; Tcir {
+    Tcir {
+        c1: c1_,
+        c2: c2_,
+        c3: c3_,
+    }
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>三个成员整体无序，交换成员不改变几何汆圆；存储顺序影响解构输出顺序。</li>
+<li>不校验圆性：非圆圆锥曲线只是按圆系数公式做代数延拓。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

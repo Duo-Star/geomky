@@ -1,0 +1,72 @@
+---
+title: 过骈点两分点的垂线对 · x_perp_dd_l
+slug: x_perp_dd_l
+category: 构造方法 · 骈点与叉线
+aliases: x_perp_dd_l, Perpendiculars through DuDot, 叉线·骈点垂线
+tags: 构造方法, 叉线, 叉线·骈点垂线, 复生量
+summary: 骈点两个分点分别作给定直线的垂线，组成叉线。
+updated: 2026-12-19
+order: 2300
+related: cross-line, construction-methods, du-dot
+---
+<p><strong>过骈点两分点的垂线对</strong>（<code>x_perp_dd_l</code>）：骈点两个分点分别作给定直线的垂线，组成叉线。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对骈点 \(D=\{P,Q\}\) 与直线 \(l\)，构造</p>
+\[
+X=\{l_{\perp}(P),\ l_{\perp}(Q)\}.
+\]
+<p>其中 \(l_{\perp}(P)\) 是过 \(P\) 且垂直于 \(l\) 的直线。两条结果直线彼此平行（共享 \(l\) 的法向），因此叉线中心落在 \(l\) 的法向无穷远点。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>x_perp_dd_l</code>，输出 <code>叉线</code>；输入 <code>骈点</code>、<code>直线</code>。</p>
+<pre><code class="language-gmk3">out : x_perp_dd_l DD l</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">X : x_perp_dd_l DD l</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 -0.5 # red
+B : d_xy_f_f 1.5 0.5 # sky
+DD : dd_pair_d_d A B # hidden
+L1 : d_xy_f_f -2 1 # hidden
+L2 : d_xy_f_f 2 1 # hidden
+l : l_join_d_d L1 L2 # forest dashed
+X : x_perp_dd_l DD l # sun
+</code></pre>
+<gmk3-embed title="过骈点两分点的垂线对 x_perp_dd_l 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 -0.5 # red
+B : d_xy_f_f 1.5 0.5 # sky
+DD : dd_pair_d_d A B # hidden
+L1 : d_xy_f_f -2 1 # hidden
+L2 : d_xy_f_f 2 1 # hidden
+l : l_join_d_d L1 L2 # forest dashed
+X : x_perp_dd_l DD l # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::XLine(
+        ddot(args, 0).perpendicular_lines(&amp;line(args, 1)),
+    ))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/d_dot/d_dot.rs#L74" rel="noopener"><code>src/pakoo_forest/geo/d_dot/d_dot.rs:74</code></a></p>
+<pre><code class="language-rust">pub fn perpendicular_lines(&amp;self, l: &amp;Line) -&gt; XLine {
+    XLine::new(
+        l.perpendicular_through(&amp;self.p),
+        l.perpendicular_through(&amp;self.q),
+    )
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>若 l 为无穷远直线或骈点分点在无穷远，按垂线构造自然得到零/退化直线。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

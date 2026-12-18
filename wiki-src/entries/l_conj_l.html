@@ -1,0 +1,59 @@
+---
+title: 直线复共轭 · l_conj_l
+slug: l_conj_l
+category: 构造方法 · 直线
+aliases: l_conj_l, Conjugate line, 共轭直线
+tags: 构造方法, 直线, 共轭直线
+summary: 逐分量取复共轭，实直线固定、复直线变为共轭直线。
+updated: 2026-12-19
+order: 2100
+related: construction-methods
+---
+<p><strong>直线复共轭</strong>（<code>l_conj_l</code>）：逐分量取复共轭，实直线固定、复直线变为共轭直线。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>直线的共轭按系数逐分量进行：</p>
+\[
+\overline{\mathbf l}=(\bar a:\bar b:\bar c).
+\]
+<p>它把点在 \(l\) 上等价地映射到共轭点在共轭直线上；实直线（允许整体复相位）是共轭不动点。双曲线渐近线、虚焦点对应极线等共轭成对出现。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>l_conj_l</code>，输出 <code>直线</code>；输入 <code>直线</code>。</p>
+<pre><code class="language-gmk3">out : l_conj_l l</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">m : l_conj_l l</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1 1 # red
+B : d_xy_f_f 1.5 0.5 # sky
+l : l_join_d_d A B # navy
+m : l_conj_l l # sun
+</code></pre>
+<gmk3-embed title="直线复共轭 l_conj_l 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1 1 # red
+B : d_xy_f_f 1.5 0.5 # sky
+l : l_join_d_d A B # navy
+m : l_conj_l l # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Line(line(args, 0).conj()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/line/line.rs#L309" rel="noopener"><code>src/pakoo_forest/geo/line/line.rs:309</code></a></p>
+<pre><code class="language-rust">pub fn conj(&amp;self) -&gt; Line {
+    Line::from_cov3c(self.p.conj())
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>实直线作为射影直线固定；演示中两直线重合，用于说明实几何在共轭下不变。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

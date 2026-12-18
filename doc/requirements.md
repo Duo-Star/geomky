@@ -125,6 +125,8 @@ GeoMKY 系列已经历三代：
 - 每个条目包含标题、摘要、分类、标签、别名、更新日期、相关条目与正文；正文支持 LaTeX 公式，由本地 KaTeX 在浏览器端渲染，无外部 CDN。
 - 搜索为纯前端静态索引搜索，覆盖标题、别名、标签、小标题、摘要与正文，支持多关键词、结果排序、高亮、URL `?q=` 分享、空结果提示与索引加载失败提示；搜索页设置 `noindex,follow`。
 - 维基条目与首页可被搜索引擎收录：独立 `title` / `description` / `canonical`、`Article` / `CollectionPage` + `ItemList` / `BreadcrumbList` JSON-LD，维基首页含 `WebSite` + `SearchAction`。
+- 维基条目支持 `<gmk3-embed>` 嵌入 GMK3 交互图：构建脚本展开为 `<template>`（`.gmk3` 源码）+ 延迟加载 iframe + 错误占位，`assets/gmk3-embed.js` 用 `postMessage` 与 `https://gmk3.mduo.cloud/` 握手并发送 DSL；默认显示画布，可选 `display="overview"`、`geometry`、`view`、`height`、`title`。构建时可用环境变量 `GMK3_EMBED_URL` 指向本地 GMK3 开发服务器进行联调（生产构建保持默认线上地址）。
+- GMK3 每个独立语义的构造方法（131 个，等价/参数顺序变体合并说明）及复生量概念都有中文维基条目：条目包含数学原理/模型解释、DSL 写法、可交互 iframe 示例、对应 `method.rs` 与 `pakoo_forest` 的 Rust 计算源码片段以及退化/分支/数值注意；由 `scripts/gen_method_wiki.py` 从结构化数据生成方法条目，`scripts/validate_wiki_dsl.py` 校验所有嵌入 DSL 的方法名、参数个数与类型。
 
 ## 6. 搜索引擎与 AI 检索要求
 

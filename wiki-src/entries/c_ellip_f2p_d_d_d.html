@@ -1,0 +1,70 @@
+---
+title: 椭圆·两焦点+点 · c_ellip_f2p_d_d_d
+slug: c_ellip_f2p_d_d_d
+category: 构造方法 · 圆锥曲线
+aliases: c_ellip_f2p_d_d_d, Ellipse by two foci & point, 椭圆·两焦点+点
+tags: 构造方法, 圆锥曲线, 椭圆·两焦点+点
+summary: 两个独立点作焦点、过一点的椭圆，是骈焦点版本的参数展开口令。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods
+---
+<p><strong>椭圆·两焦点+点</strong>（<code>c_ellip_f2p_d_d_d</code>）：两个独立点作焦点、过一点的椭圆，是骈焦点版本的参数展开口令。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>内部先构造骈点 \(\{F_1,F_2\}\)，再走椭圆骈焦点 + 点构造：</p>
+\[
+\lambda=\tfrac14\bigl((\|P-F_1\|+\|P-F_2\|)^2-\|F_1-F_2\|^2\bigr),
+\]
+<p>由共焦对偶铅笔取伴随得到椭圆。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_ellip_f2p_d_d_d</code>，输出 <code>圆锥曲线</code>；输入 <code>点</code>、<code>点</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : c_ellip_f2p_d_d_d P P2 P3</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_ellip_f2p_d_d_d F1 F2 P</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+F1 : d_xy_f_f -1.5 0 # red
+F2 : d_xy_f_f 1.5 0 # red
+P : d_xy_f_f 0 2 # sky
+C : c_ellip_f2p_d_d_d F1 F2 P # navy
+</code></pre>
+<gmk3-embed title="椭圆·两焦点+点 c_ellip_f2p_d_d_d 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+F1 : d_xy_f_f -1.5 0 # red
+F2 : d_xy_f_f 1.5 0 # red
+P : d_xy_f_f 0 2 # sky
+C : c_ellip_f2p_d_d_d F1 F2 P # navy
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Conic(Conic::conic_from_2_foci_point_ellipse(
+        dot(args, 0),
+        dot(args, 1),
+        dot(args, 2),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L573" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:573</code></a></p>
+<pre><code class="language-rust">pub fn conic_from_2_foci_point_ellipse(f1: Dot, f2: Dot, p: Dot) -&gt; Conic {
+    let d1 = f1.distance_complex(&amp;p);
+    let d2 = f2.distance_complex(&amp;p);
+    let d12_sqr = f1.distance_sqr_complex(&amp;f2);
+    let sum = d1 + d2;
+    let lambda = (sum * sum - d12_sqr).mul_f64(0.25);
+    conic_from_confocal_lambda(f1, f2, lambda)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>焦点顺序无关；两焦点重合时退化为圆。P 在两焦点连线上的退化位置可能导致退化曲线。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

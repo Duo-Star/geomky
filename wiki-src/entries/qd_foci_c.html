@@ -1,0 +1,65 @@
+---
+title: 合点·虚实焦点 · qd_foci_c
+slug: qd_foci_c
+category: 构造方法 · 合点与骈叉线
+aliases: qd_foci_c, Foci of QuDot, 合点·虚实焦点
+tags: 构造方法, 合点, 合点·虚实焦点, 复生量
+summary: 把曲线的实焦点对与虚焦点对合在一起，形成四焦点合点。
+updated: 2026-12-19
+order: 2400
+related: qu-dot, construction-methods, conic-sections
+---
+<p><strong>合点·虚实焦点</strong>（<code>qd_foci_c</code>）：把曲线的实焦点对与虚焦点对合在一起，形成四焦点合点。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对圆锥曲线 \(Q\)，求解对偶焦点铅笔得到两对焦点 \(D_1=\{F_1,F_2\}\)（主/实对）与 \(D_2=\{G_1,G_2\}\)（副/虚对），返回合点</p>
+\[
+Q_{\text{foci}}=\{D_1,D_2\}.
+\]
+<p>对椭圆/双曲线，\(D_1\) 是实焦点，\(D_2\) 是虚圆点相关的共轭虚焦点；对抛物线 \(D_1=\{F,P_\infty\}\)、\(D_2=\{I,J\}\)；圆的两对都缩并到圆心。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>qd_foci_c</code>，输出 <code>合点</code>；输入 <code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : qd_foci_c C</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">Q : qd_foci_c C</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+F1 : d_xy_f_f -1.5 0 # hidden
+F2 : d_xy_f_f 1.5 0 # hidden
+P : d_xy_f_f 0 2 # sky
+C : c_ellip_f2p_d_d_d F1 F2 P # navy
+Q : qd_foci_c C # red
+RF : dd_pair1_qd Q # sun
+</code></pre>
+<gmk3-embed title="合点·虚实焦点 qd_foci_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+F1 : d_xy_f_f -1.5 0 # hidden
+F2 : d_xy_f_f 1.5 0 # hidden
+P : d_xy_f_f 0 2 # sky
+C : c_ellip_f2p_d_d_d F1 F2 P # navy
+Q : qd_foci_c C # red
+RF : dd_pair1_qd Q # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Qdot(conic(args, 0).conic_foci()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L795" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:795</code></a></p>
+<pre><code class="language-rust">pub fn conic_foci(&amp;self) -&gt; Qdot {
+    let (d1, d2) = self.conic_foci_pair();
+    Qdot::from_ddot2(d1, d2)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>椭圆/双曲线的合点含两个虚焦点，不是全实对象，因此整个合点默认不绘制；图中用 <code>dd_pair1_qd</code> 提取实焦点对显示。</li>
+<li>实焦点/虚焦点对的排序由代码按实性选择；虚焦点的具体代表元可能随共轭/相位选择变化，但骈点几何意义稳定。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

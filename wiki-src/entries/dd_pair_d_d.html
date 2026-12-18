@@ -1,0 +1,54 @@
+---
+title: 骈点·两点 · dd_pair_d_d
+slug: dd_pair_d_d
+category: 构造方法 · 骈点与叉线
+aliases: dd_pair_d_d, DuDot from two points, 骈点·点+点
+tags: 构造方法, 骈点, 骈点·点+点, 复生量
+summary: 把两个点组成一个无序骈点整体。
+updated: 2026-12-19
+order: 2300
+related: du-dot, construction-methods
+---
+<p><strong>骈点·两点</strong>（<code>dd_pair_d_d</code>）：把两个点组成一个无序骈点整体。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>骈点 \(D=\{P,Q\}\) 是两个射影点的无序对：交换两个分点不改变几何对象。它把“直线与圆锥曲线的两个交点”“两焦点对”“圆与圆的两个交点”等天然成对结构作为一等对象保存，不强行给两个点编号。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>dd_pair_d_d</code>，输出 <code>骈点</code>；输入 <code>点</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : dd_pair_d_d P P2</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">DD : dd_pair_d_d A B</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 -0.5 # red
+B : d_xy_f_f 1.5 1 # sky
+DD : dd_pair_d_d A B # sun
+</code></pre>
+<gmk3-embed title="骈点·两点 dd_pair_d_d 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 -0.5 # red
+B : d_xy_f_f 1.5 1 # sky
+DD : dd_pair_d_d A B # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Ddot(Ddot::new(dot(args, 0), dot(args, 1))))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/d_dot/d_dot.rs#L27" rel="noopener"><code>src/pakoo_forest/geo/d_dot/d_dot.rs:27</code></a></p>
+<pre><code class="language-rust">pub const fn new(p_: Dot, q_: Dot) -&gt; Ddot {
+    Ddot { p: p_, q: q_ }
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>两点重合仍是合法骈点（重根情形）；两分点都为零对象时整个骈点绘制作零/跳过。</li>
+<li>骈点默认绘制为两个相同的点；交换 A、B 不改变几何结果。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

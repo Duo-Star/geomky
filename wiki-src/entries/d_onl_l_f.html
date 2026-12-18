@@ -1,0 +1,64 @@
+---
+title: 直线上参数点 · d_onl_l_f
+slug: d_onl_l_f
+category: 构造方法 · 点
+aliases: d_onl_l_f, Point on line by parameter, 直线上点
+tags: 构造方法, 点, 直线上点
+summary: 按直线方程的垂足基点与方向无穷远点取射影线性参数点。
+updated: 2026-12-19
+order: 2000
+related: construction-methods
+---
+<p><strong>直线上参数点</strong>（<code>d_onl_l_f</code>）：按直线方程的垂足基点与方向无穷远点取射影线性参数点。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对直线 \(l:ax+by+cz=0\)，直线模块选取原点到直线的垂足作为基点、方向无穷远点 \(D=(b:-a:0)\) 作为方向，定义</p>
+\[
+P(t)=\bigl(-ac+tb:\;-bc-ta:\;a^2+b^2\bigr).
+\]
+<p>在仿射坐标中这是垂足加上 \(t\) 倍单位化方向，\(t=\pm\infty\) 时精确返回方向无穷远点。由于直线只存方程，基点不是“由两点构造时传入的第一个点”，而是坐标系中的垂足。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>d_onl_l_f</code>，输出 <code>点</code>；输入 <code>直线</code>、<code>实数</code>。</p>
+<pre><code class="language-gmk3">out : d_onl_l_f l 0</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">P : d_onl_l_f l 1</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # red
+B : d_xy_f_f 2 1 # sky
+l : l_join_d_d A B # navy
+P : d_onl_l_f l 1 # sun
+</code></pre>
+<gmk3-embed title="直线上参数点 d_onl_l_f 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # red
+B : d_xy_f_f 2 1 # sky
+l : l_join_d_d A B # navy
+P : d_onl_l_f l 1 # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Dot(line(args, 0).point_at(lit(args, 1))))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/line/line.rs#L252" rel="noopener"><code>src/pakoo_forest/geo/line/line.rs:252</code></a></p>
+<pre><code class="language-rust">pub fn point_at(&amp;self, t: f64) -&gt; Dot {
+    let [a, b, c] = self.to_3f64();
+    if t.is_infinite() {
+        return self.inf_point();
+    }
+    Dot::from_f64s(-a * c + t * b, -b * c - t * a, a * a + b * b)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>基点固定为原点垂足而非构造起点；拖动定义直线的点时，固定参数 \(t\) 对应的点相对原两点没有稳定对应。</li>
+<li>无穷远直线（\(a=b=0\)）没有方向无穷远点，输出零方向点。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

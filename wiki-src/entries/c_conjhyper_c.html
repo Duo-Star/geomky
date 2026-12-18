@@ -1,0 +1,72 @@
+---
+title: 共轭双曲线 · c_conjhyper_c
+slug: c_conjhyper_c
+category: 构造方法 · 圆锥曲线
+aliases: c_conjhyper_c, Conjugate hyperbola, 共轭双曲线
+tags: 构造方法, 圆锥曲线, 共轭双曲线
+summary: 与给定中心二次曲线共渐近线、互换主轴方向的双曲线。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods
+---
+<p><strong>共轭双曲线</strong>（<code>c_conjhyper_c</code>）：与给定中心二次曲线共渐近线、互换主轴方向的双曲线。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>设中心为 \(O=Q^*\mathbf l_\infty\)。与 \(Q\) 共渐近线且共轭的曲线由翻转载荷得到：</p>
+\[
+Q_{\text{conj}}=O_z^2\,Q-2\,(O^{\mathsf T}QO)\,L_\infty^2.
+\]
+<p>对标准双曲线 \(x^2/a^2-y^2/b^2=1\)，结果变为 \(y^2/b^2-x^2/a^2=1\)，两支沿虚轴方向；若原曲线是椭圆，结果变成虚椭圆（无实轨迹）。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_conjhyper_c</code>，输出 <code>圆锥曲线</code>；输入 <code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : c_conjhyper_c C</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">Cc : c_conjhyper_c C</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 1.5 0 # hidden
+V : d_xy_f_f 0 0.8 # hidden
+C : c_conic_cdh_d_d_d O U V # navy
+Cc : c_conjhyper_c C # sun
+</code></pre>
+<gmk3-embed title="共轭双曲线 c_conjhyper_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 1.5 0 # hidden
+V : d_xy_f_f 0 0.8 # hidden
+C : c_conic_cdh_d_d_d O U V # navy
+Cc : c_conjhyper_c C # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Conic(conic(args, 0).conic_conjugate_hyperbola()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L681" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:681</code></a></p>
+<pre><code class="language-rust">pub fn conic_conjugate_hyperbola(&amp;self) -&gt; Conic {
+    let qn = self.normalize().unwrap_or(*self);
+    let o = qn.conic_center();
+    let oz2 = o.z() * o.z();
+    let oqo = qn.evaluate(&amp;o);
+    let out = Conic {
+        q: qn
+            .q
+            .mul_complex(oz2)
+            .sub(&amp;L_INF_SQR.mul_complex(oqo.mul_f64(2.0))),
+    };
+    out.normalize().unwrap_or(out)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>曲线中心在无穷远（抛物线）或零/退化时，公式仍给出代数结果，但未必是经典共轭双曲线。</li>
+<li>椭圆经此操作得到无实轨迹的虚圆锥曲线，绘制时被跳过。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

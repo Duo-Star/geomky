@@ -1,0 +1,97 @@
+---
+title: 椭圆·中心+共轭定点 · c_conic_cde_d_d_d
+slug: c_conic_cde_d_d_d
+category: 构造方法 · 圆锥曲线
+aliases: c_conic_cde_d_d_d, Ellipse by center & conjugate points, 椭圆·中心+共轭定点
+tags: 构造方法, 圆锥曲线, 椭圆·中心+共轭定点
+summary: 以中心 O 和两条共轭半直径端点 P1、P2 确定的中心椭圆。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods
+---
+<p><strong>椭圆·中心+共轭定点</strong>（<code>c_conic_cde_d_d_d</code>）：以中心 O 和两条共轭半直径端点 P1、P2 确定的中心椭圆。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>取仿射基 \(M=[u\ v\ o]\)，其中 \(u=P_1-O,\ v=P_2-O,\ o=O\)（按齐次归一化构造）。在以 \(O\) 为原点、\(u,v\) 为基的仿射坐标 \((\xi,\eta)\) 下，过两个基向量端点的中心椭圆方程为</p>
+\[
+\xi^2+\eta^2=1.
+\]
+<p>换回齐次坐标：</p>
+\[
+Q=\operatorname{adj}(M)^{\mathsf T}\operatorname{diag}(1,1,-1)\operatorname{adj}(M).
+\]
+<p>\(P_1,P_2\) 都在结果椭圆上，且 \(OP_1,OP_2\) 是一对共轭半直径方向。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_conic_cde_d_d_d</code>，输出 <code>圆锥曲线</code>；输入 <code>点</code>、<code>点</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : c_conic_cde_d_d_d P P2 P3</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_conic_cde_d_d_d O P1 P2</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+P1 : d_xy_f_f 1.8 0 # red
+P2 : d_xy_f_f 0 1.2 # sky
+C : c_conic_cde_d_d_d O P1 P2 # navy
+</code></pre>
+<gmk3-embed title="椭圆·中心+共轭定点 c_conic_cde_d_d_d 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+P1 : d_xy_f_f 1.8 0 # red
+P2 : d_xy_f_f 0 1.2 # sky
+C : c_conic_cde_d_d_d O P1 P2 # navy
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Conic(
+        Conic::conic_from_center_conjugate_ellipse(
+            dot(args, 0),
+            dot(args, 1),
+            dot(args, 2),
+        ),
+    ))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L546" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:546</code></a></p>
+<pre><code class="language-rust">pub fn conic_from_center_conjugate_ellipse(center: Dot, p1: Dot, p2: Dot) -&gt; Conic {
+    Conic::conic_from_center_conjugate(center, p1, p2, Complex::ONE)
+}</code></pre>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L518" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:518</code></a></p>
+<pre><code class="language-rust">pub fn conic_from_center_conjugate(center: Dot, p1: Dot, p2: Dot, s: Complex) -&gt; Conic {
+    let c = center.normalize().unwrap_or(center);
+    let q1 = p1.normalize().unwrap_or(p1);
+    let q2 = p2.normalize().unwrap_or(p2);
+    let (zc, z1, z2) = (c.z(), q1.z(), q2.z());
+
+    let u =
+        q1.p.mul_complex(zc)
+            .sub(c.p.mul_complex(z1))
+            .mul_complex(z2);
+    let v =
+        q2.p.mul_complex(zc)
+            .sub(c.p.mul_complex(z2))
+            .mul_complex(z1);
+    let o = c.p.mul_complex(z1 * z2);
+
+    let m = Mat3C::from_3vec(u, v, o);
+    let adj = m.adjugate();
+    let d = Mat3C::from_diag([Complex::ONE, s, Complex::NEG_ONE]);
+    let out = Conic {
+        q: adj.transpose().mul(&amp;d).mul(&amp;adj),
+    };
+    out.normalize().unwrap_or(out)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>若 O、P1、P2 共线或重合，变换矩阵奇异，结果退化为两条直线/二重线或零曲线。</li>
+<li>P1、P2 是共轭半直径端点而非任意两点：它们不要求正交或等长。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

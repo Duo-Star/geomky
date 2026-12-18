@@ -1,0 +1,66 @@
+---
+title: 曲线上参数点 · d_param_c_f
+slug: d_param_c_f
+category: 构造方法 · 点
+aliases: d_param_c_f, Point on conic by parameter, 曲线上点
+tags: 构造方法, 点, 曲线上点
+summary: 按圆锥曲线自身的典范参数化取曲线上的点。
+updated: 2026-12-19
+order: 2000
+related: construction-methods, conic-sections
+---
+<p><strong>曲线上参数点</strong>（<code>d_param_c_f</code>）：按圆锥曲线自身的典范参数化取曲线上的点。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对非退化圆锥曲线 \(Q\)，内核先求一组满足 \(Q=\text{对称化}(v_0s^2+v_1st+v_2t^2)\) 的 Veronese 标架，再用齐次参数 \((s:t)\in\mathbb{CP}^1\) 取点：</p>
+\[
+P(t)=v_0+v_1t+v_2t^2\quad(t=(1:t)),\qquad P(\infty)=v_2.
+\]
+<p>退化情形分别处理：两条相异直线用分段有理参数覆盖两支；二重直线使用线性参数化。实参数 \(t\) 先按是否 \(|t|\le 1\) 选择 \((1:t)\) 或 \((1/t:1)\)，避免数值上溢。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>d_param_c_f</code>，输出 <code>点</code>；输入 <code>圆锥曲线</code>、<code>实数</code>。</p>
+<pre><code class="language-gmk3">out : d_param_c_f C 0</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">P : d_param_c_f C 0.7</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+P : d_param_c_f C 0.7 # sun
+</code></pre>
+<gmk3-embed title="曲线上参数点 d_param_c_f 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+P : d_param_c_f C 0.7 # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Dot(
+        conic(args, 0).point_at_f64(lit(args, 1), 1e-12),
+    ))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_index.rs#L705" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_index.rs:705</code></a></p>
+<pre><code class="language-rust">pub fn point_at_f64(&amp;self, t: f64, eps: f64) -&gt; Dot {
+    self.parametrization(eps).point_at_f64(t)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>参数 \(t\) 绑定的是内核从当前二次型导出的典范标架，不是某个构造基点；同一几何点在不同位置/旋转下对应的 \(t\) 会变化，拖动时输出点可能跳变。</li>
+<li>无效/零曲线或 NaN 参数返回零点；\(t=\pm\infty\) 表示无穷远参数点。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

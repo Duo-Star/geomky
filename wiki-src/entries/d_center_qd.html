@@ -1,0 +1,72 @@
+---
+title: 合点心点 · d_center_qd
+slug: d_center_qd
+category: 构造方法 · 点
+aliases: d_center_qd, Center of QuDot, 合点中心
+tags: 构造方法, 点, 合点中心
+summary: 合点两骈点的自连线交点，依赖合点的配对约定。
+updated: 2026-12-19
+order: 2000
+related: construction-methods, qu-dot
+---
+<p><strong>合点心点</strong>（<code>d_center_qd</code>）：合点两骈点的自连线交点，依赖合点的配对约定。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>合点 \(Q=\{\{p,q\},\{m,n\}\}\) 按存储约定分成两个骈点；两骈点各自连线为</p>
+\[
+l_1=p\times q,\qquad l_2=m\times n,
+\]
+<p>心点是这两条对顶点连线的交点</p>
+\[
+C(Q)=l_1\times l_2.
+\]
+<p>对四点完全四点形，四种点配对会产生三个对角点之一；因此心点取决于合点的初始配对约定，而不是四点集合的无序函数。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>d_center_qd</code>，输出 <code>点</code>；输入 <code>合点</code>。</p>
+<pre><code class="language-gmk3">out : d_center_qd QD</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">O : d_center_qd Q</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # red
+B : d_xy_f_f 2 1 # red
+C : d_xy_f_f -2 1 # sky
+D : d_xy_f_f 2 -1 # sky
+l1 : l_join_d_d A B # navy
+l2 : l_join_d_d C D # forest
+Q : qd_d4_d_d_d_d A B C D # hidden
+O : d_center_qd Q # sun
+</code></pre>
+<gmk3-embed title="合点心点 d_center_qd 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # red
+B : d_xy_f_f 2 1 # red
+C : d_xy_f_f -2 1 # sky
+D : d_xy_f_f 2 -1 # sky
+l1 : l_join_d_d A B # navy
+l2 : l_join_d_d C D # forest
+Q : qd_d4_d_d_d_d A B C D # hidden
+O : d_center_qd Q # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Dot(qdot(args, 0).center()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/q_dot.rs#L75" rel="noopener"><code>src/pakoo_forest/geo/q_dot.rs:75</code></a></p>
+<pre><code class="language-rust">pub fn center(&amp;self) -&gt; Dot {
+    self.l1().meet(self.l2())
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>心点依赖配对：<code>qd_d4_d_d_d_d(A,B,C,D)</code> 取 \(\{A,B\}\) 与 \(\{C,D\}\)；换成 \(\{A,C\},\{B,D\}\) 通常得到另一个对角点。</li>
+<li>两对顶点连线平行时输出无穷远点，退化/重合时为零点。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

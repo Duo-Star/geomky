@@ -1,0 +1,112 @@
+---
+title: 骈叉线的极点合点 · qd_polar_dx_c
+slug: qd_polar_dx_c
+category: 构造方法 · 合点与骈叉线
+aliases: qd_polar_dx_c, Poles of DuCrossLine, 合点·骈叉线极点
+tags: 构造方法, 合点, 合点·骈叉线极点, 复生量
+summary: 骈叉线两条叉线的各两条直线分别取极点，按叉线分组得到合点。
+updated: 2026-12-19
+order: 2400
+related: qu-dot, construction-methods, du-cross-line, conic-sections
+---
+<p><strong>骈叉线的极点合点</strong>（<code>qd_polar_dx_c</code>）：骈叉线两条叉线的各两条直线分别取极点，按叉线分组得到合点。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对骈叉线 \(DX=\{X_1,X_2\}\)，每个 \(X_i=\{l_{i,1},l_{i,2}\}\) 的两条直线关于曲线 \(Q\) 的极点组成骈点</p>
+\[
+D_i=\{Q^{-1}l_{i,1},\ Q^{-1}l_{i,2}\},
+\]
+<p>返回合点 \(\{D_1,D_2\}\)。这是 <code>dd_polar_x_c</code> 在两条叉线组成骈叉线上的提升，与 <code>dx_polar_c_qd</code> 互补。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>qd_polar_dx_c</code>，输出 <code>合点</code>；输入 <code>骈叉线</code>、<code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : qd_polar_dx_c DX C</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">Q : qd_polar_dx_c DX C</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+C : c_circle_cr_d_f O 1.5 # navy
+A1 : d_xy_f_f 1.5 -2 # hidden
+A2 : d_xy_f_f 1.5 2 # hidden
+lx1 : l_join_d_d A1 A2 # hidden
+B1 : d_xy_f_f -1.5 -2 # hidden
+B2 : d_xy_f_f -1.5 2 # hidden
+lx2 : l_join_d_d B1 B2 # hidden
+X1 : x_pair_l_l lx1 lx2 # hidden
+C1 : d_xy_f_f -2 1.5 # hidden
+C2 : d_xy_f_f 2 1.5 # hidden
+ly1 : l_join_d_d C1 C2 # hidden
+D1 : d_xy_f_f -2 -1.5 # hidden
+D2 : d_xy_f_f 2 -1.5 # hidden
+ly2 : l_join_d_d D1 D2 # hidden
+X2 : x_pair_l_l ly1 ly2 # hidden
+DX : dx_pair_x_x X1 X2 # sky dashed
+Q : qd_polar_dx_c DX C # sun
+</code></pre>
+<gmk3-embed title="骈叉线的极点合点 qd_polar_dx_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+C : c_circle_cr_d_f O 1.5 # navy
+A1 : d_xy_f_f 1.5 -2 # hidden
+A2 : d_xy_f_f 1.5 2 # hidden
+lx1 : l_join_d_d A1 A2 # hidden
+B1 : d_xy_f_f -1.5 -2 # hidden
+B2 : d_xy_f_f -1.5 2 # hidden
+lx2 : l_join_d_d B1 B2 # hidden
+X1 : x_pair_l_l lx1 lx2 # hidden
+C1 : d_xy_f_f -2 1.5 # hidden
+C2 : d_xy_f_f 2 1.5 # hidden
+ly1 : l_join_d_d C1 C2 # hidden
+D1 : d_xy_f_f -2 -1.5 # hidden
+D2 : d_xy_f_f 2 -1.5 # hidden
+ly2 : l_join_d_d D1 D2 # hidden
+X2 : x_pair_l_l ly1 ly2 # hidden
+DX : dx_pair_x_x X1 X2 # sky dashed
+Q : qd_polar_dx_c DX C # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    let dx = dxline(args, 0);
+    let c = conic(args, 1);
+    one(GeoObject::Qdot(Qdot::from_ddot2(
+        dx.xlm().polar_points(c),
+        dx.xln().polar_points(c),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/d_x_line.rs#L23" rel="noopener"><code>src/pakoo_forest/geo/d_x_line.rs:23</code></a></p>
+<pre><code class="language-rust">pub const fn xlm(&amp;self) -&gt; XLine {
+    self.xlm
+}</code></pre>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/d_x_line.rs#L28" rel="noopener"><code>src/pakoo_forest/geo/d_x_line.rs:28</code></a></p>
+<pre><code class="language-rust">pub const fn xln(&amp;self) -&gt; XLine {
+    self.xln
+}</code></pre>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/x_line.rs#L73" rel="noopener"><code>src/pakoo_forest/geo/x_line.rs:73</code></a></p>
+<pre><code class="language-rust">pub fn polar_points(&amp;self, c: Conic) -&gt; Ddot {
+    Ddot::new(c.pole(&amp;self.lm), c.pole(&amp;self.ln))
+}</code></pre>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/q_dot.rs#L42" rel="noopener"><code>src/pakoo_forest/geo/q_dot.rs:42</code></a></p>
+<pre><code class="language-rust">pub const fn from_ddot2(ddot_1: Ddot, ddot_2: Ddot) -&gt; Qdot {
+    Qdot {
+        p: ddot_1.p(),
+        q: ddot_1.q(),
+        m: ddot_2.p(),
+        n: ddot_2.q(),
+    }
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>若骈叉线含无穷远直线或复直线，极点相应为无穷远点/复点；合点若含非实点默认不绘制。</li>
+<li>每个骈点按叉线成员分组；交换叉线成员或两叉线不改变几何合点。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

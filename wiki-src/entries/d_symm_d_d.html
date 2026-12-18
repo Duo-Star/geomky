@@ -1,0 +1,63 @@
+---
+title: 点关于点对称 · d_symm_d_d
+slug: d_symm_d_d
+category: 构造方法 · 点
+aliases: d_symm_d_d, Reflect point in point, 点对点对称点
+tags: 构造方法, 点, 点对点对称点
+summary: 以另一为中心的仿射中心对称 x' = 2C − x。
+updated: 2026-12-19
+order: 2000
+related: construction-methods
+---
+<p><strong>点关于点对称</strong>（<code>d_symm_d_d</code>）：以另一为中心的仿射中心对称 x' = 2C − x。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>关于中心 \(C=(c_x:c_y:c_z)\) 的中心对称为齐次线性变换</p>
+\[
+H_C=\begin{pmatrix}-c_z&0&2c_x\\0&-c_z&2c_y\\0&0&c_z\end{pmatrix},
+\qquad \mathbf p' = H_C\mathbf p .
+\]
+<p>在仿射坐标 \(c_z=1\) 下即 \(\mathbf p'=2C-\mathbf p\)。矩阵形式与各点代表性缩放无关，可直接作用于点、线和圆锥曲线。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>d_symm_d_d</code>，输出 <code>点</code>；输入 <code>点</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : d_symm_d_d P P2</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">B : d_symm_d_d A O</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 1.5 1.2 # red
+O : d_xy_f_f -0.5 0 # sky
+B : d_symm_d_d A O # sun
+</code></pre>
+<gmk3-embed title="点关于点对称 d_symm_d_d 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 1.5 1.2 # red
+O : d_xy_f_f -0.5 0 # sky
+B : d_symm_d_d A O # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Dot(symmetry::point_about_point(
+        dot(args, 0),
+        dot(args, 1),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/symmetry.rs#L68" rel="noopener"><code>src/pakoo_forest/geo/symmetry.rs:68</code></a></p>
+<pre><code class="language-rust">pub fn point_about_point(p: Dot, center: Dot) -&gt; Dot {
+    transform_point(&amp;about_point_matrix(center), p)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>中心在无穷远（\(c_z=0\)）时矩阵奇异，点被自然压到无穷远/零对象，不做回退。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

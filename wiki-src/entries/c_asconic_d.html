@@ -1,0 +1,58 @@
+---
+title: 点圆 · c_asconic_d
+slug: c_asconic_d
+category: 构造方法 · 圆锥曲线
+aliases: c_asconic_d, Point circle, 点圆
+tags: 构造方法, 圆锥曲线, 点圆
+summary: 以点为圆心的半径 0 退化圆锥曲线（两条迷向直线）。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods
+---
+<p><strong>点圆</strong>（<code>c_asconic_d</code>）：以点为圆心的半径 0 退化圆锥曲线（两条迷向直线）。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>点圆方程要求只有在 \(X=O\) 时为零且为圆，齐次形式为</p>
+\[
+(x z_0-x_0 z)^2+(y z_0-y_0 z)^2=0,
+\]
+<p>矩阵秩为 2，其唯一实轨迹是点 \(O\)；它对应两条过 \(O\) 的迷向复直线 \(x-x_0=\pm i(y-y_0)\)，全部经过 \(I,J\)。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_asconic_d</code>，输出 <code>圆锥曲线</code>；输入 <code>点</code>。</p>
+<pre><code class="language-gmk3">out : c_asconic_d P</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_asconic_d P</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+P : d_xy_f_f 1 0.5 # red
+C : c_asconic_d P # sun
+</code></pre>
+<gmk3-embed title="点圆 c_asconic_d 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+P : d_xy_f_f 1 0.5 # red
+C : c_asconic_d P # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Conic(dot(args, 0).as_conic()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/dot/dot.rs#L146" rel="noopener"><code>src/pakoo_forest/geo/dot/dot.rs:146</code></a></p>
+<pre><code class="language-rust">pub fn as_conic(&amp;self) -&gt; Conic {
+    let (x, y, z) = (self.x(), self.y(), self.z());
+    let z2 = z * z;
+    Conic::new(z2, Complex::ZERO, z2, -x * z, -y * z, x * x + y * y)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>点圆是秩 2 退化曲线，不是零对象；<code>d_asdot_c</code> 可提取其奇异点 P。</li>
+<li>在实平面绘制中可能只表现为一个孤立点/不绘制，取决于退化曲线绘制处理。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

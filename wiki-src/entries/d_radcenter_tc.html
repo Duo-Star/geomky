@@ -1,0 +1,69 @@
+---
+title: 汆圆根心 · d_radcenter_tc
+slug: d_radcenter_tc
+category: 构造方法 · 点
+aliases: d_radcenter_tc, Radical center of TriCircle, 汆圆·根心
+tags: 构造方法, 点, 汆圆·根心
+summary: 汆圆三个圆的根心（两两根轴交点）。
+updated: 2026-12-19
+order: 2000
+related: construction-methods, tri-circle
+---
+<p><strong>汆圆根心</strong>（<code>d_radcenter_tc</code>）：汆圆三个圆的根心（两两根轴交点）。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对汆圆 \(TC=\{C_1,C_2,C_3\}\)，根心是</p>
+\[
+R = \operatorname{axis}(C_1,C_2)\cap\operatorname{axis}(C_1,C_3),
+\]
+<p>实现直接复用 <code>Conic::circle_radical_center</code>；若成员为广义圆或退化，根轴公式仍代数成立。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>d_radcenter_tc</code>，输出 <code>点</code>；输入 <code>汆圆</code>。</p>
+<pre><code class="language-gmk3">out : d_radcenter_tc TC</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">R : d_radcenter_tc TC</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O1 : d_xy_f_f -1 0 # hidden
+O2 : d_xy_f_f 1.1 0.4 # hidden
+O3 : d_xy_f_f 0.1 -1 # hidden
+C1 : c_circle_cr_d_f O1 1.2 # navy
+C2 : c_circle_cr_d_f O2 1.3 # forest
+C3 : c_circle_cr_d_f O3 1.4 # ube
+TC : tc_c_c_c C1 C2 C3 # hidden
+R : d_radcenter_tc TC # sun
+</code></pre>
+<gmk3-embed title="汆圆根心 d_radcenter_tc 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O1 : d_xy_f_f -1 0 # hidden
+O2 : d_xy_f_f 1.1 0.4 # hidden
+O3 : d_xy_f_f 0.1 -1 # hidden
+C1 : c_circle_cr_d_f O1 1.2 # navy
+C2 : c_circle_cr_d_f O2 1.3 # forest
+C3 : c_circle_cr_d_f O3 1.4 # ube
+TC : tc_c_c_c C1 C2 C3 # hidden
+R : d_radcenter_tc TC # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Dot(tcir(args, 0).radical_center()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/t_cir/t_cir.rs#L83" rel="noopener"><code>src/pakoo_forest/geo/t_cir/t_cir.rs:83</code></a></p>
+<pre><code class="language-rust">pub fn radical_center(&amp;self) -&gt; Dot {
+    self.c1
+        .circle_radical_center(&amp;self.c2, &amp;self.c3)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li><code>tc_c_c_c</code> 不校验成员必须是圆；非圆成员只按圆的系数公式产生代数结果。</li>
+<li>三圆同心且相异时根轴退化为无穷远直线，交点随之为无穷远/零对象。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

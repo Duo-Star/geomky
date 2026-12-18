@@ -1,0 +1,68 @@
+---
+title: 曲线关于点对称 · c_symm_c_d
+slug: c_symm_c_d
+category: 构造方法 · 圆锥曲线
+aliases: c_symm_c_d, Reflect conic in point, 曲线对点对称曲线
+tags: 构造方法, 圆锥曲线, 曲线对点对称曲线
+summary: 圆锥曲线在中心对称下的像，用伴随矩阵变换二次型。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods
+---
+<p><strong>曲线关于点对称</strong>（<code>c_symm_c_d</code>）：圆锥曲线在中心对称下的像，用伴随矩阵变换二次型。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>中心对称矩阵 \(H_C\) 满足点 \(\mathbf p'=H_C\mathbf p\)。二次型曲线按逆置相似变换：</p>
+\[
+Q' = H_C^{-\mathsf T}QH_C^{-1}\propto \operatorname{adj}(H_C)^{\mathsf T}Q\operatorname{adj}(H_C).
+\]
+<p>用伴随矩阵避免真逆；中心在无穷远或矩阵奇异时自然得到零/退化曲线，不做回退。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_symm_c_d</code>，输出 <code>圆锥曲线</code>；输入 <code>圆锥曲线</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : c_symm_c_d C P</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C2 : c_symm_c_d C S</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 1.6 0 # hidden
+V : d_xy_f_f 0 1.2 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+S : d_xy_f_f 1 0.5 # red
+C2 : c_symm_c_d C S # sun
+</code></pre>
+<gmk3-embed title="曲线关于点对称 c_symm_c_d 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 1.6 0 # hidden
+V : d_xy_f_f 0 1.2 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+S : d_xy_f_f 1 0.5 # red
+C2 : c_symm_c_d C S # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Conic(symmetry::conic_about_point(
+        conic(args, 0),
+        dot(args, 1),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/symmetry.rs#L88" rel="noopener"><code>src/pakoo_forest/geo/symmetry.rs:88</code></a></p>
+<pre><code class="language-rust">pub fn conic_about_point(q: Conic, center: Dot) -&gt; Conic {
+    transform_conic(&amp;about_point_matrix(center), q)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>对称中心在无穷远时结果为像为零/退化对象。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

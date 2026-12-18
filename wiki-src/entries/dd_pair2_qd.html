@@ -1,0 +1,79 @@
+---
+title: 合点第二骈点 · dd_pair2_qd
+slug: dd_pair2_qd
+category: 构造方法 · 骈点与叉线
+aliases: dd_pair2_qd, QuDot second DuDot, 消合·合点第二骈点
+tags: 构造方法, 骈点, 消合·合点第二骈点, 复生量
+summary: 按合点存储约定取第二个骈点 {m,n}。
+updated: 2026-12-19
+order: 2300
+related: du-dot, construction-methods, qu-dot
+---
+<p><strong>合点第二骈点</strong>（<code>dd_pair2_qd</code>）：按合点存储约定取第二个骈点 {m,n}。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>返回合点 \(Q=\{\{p,q\},\{m,n\}\}\) 的第二个存储骈点 \(D_2=\{m,n\}\)。它与第一骈点一起构成完整合点；槽位依赖构造时的配对与存储顺序，而不是四点集合的几何不变量。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>dd_pair2_qd</code>，输出 <code>骈点</code>；输入 <code>合点</code>。</p>
+<pre><code class="language-gmk3">out : dd_pair2_qd QD</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">D2 : dd_pair2_qd Q</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+L1 : d_xy_f_f 0 -2 # hidden
+L2 : d_xy_f_f 0 2 # hidden
+ym : l_join_d_d L1 L2 # hidden
+L3 : d_xy_f_f -2 0 # hidden
+L4 : d_xy_f_f 2 0 # hidden
+xm : l_join_d_d L3 L4 # hidden
+xa : x_pair_l_l ym xm # hidden
+M1 : d_xy_f_f 0 1 # hidden
+M2 : d_xy_f_f 1 0 # hidden
+la : l_join_d_d M1 M2 # hidden
+M3 : d_xy_f_f 1 -1 # hidden
+M4 : d_xy_f_f 3 1 # hidden
+lb : l_join_d_d M3 M4 # hidden
+xb : x_pair_l_l la lb # hidden
+Q : qd_ins_x_x xa xb # hidden
+D2 : dd_pair2_qd Q # sun
+</code></pre>
+<gmk3-embed title="合点第二骈点 dd_pair2_qd 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+L1 : d_xy_f_f 0 -2 # hidden
+L2 : d_xy_f_f 0 2 # hidden
+ym : l_join_d_d L1 L2 # hidden
+L3 : d_xy_f_f -2 0 # hidden
+L4 : d_xy_f_f 2 0 # hidden
+xm : l_join_d_d L3 L4 # hidden
+xa : x_pair_l_l ym xm # hidden
+M1 : d_xy_f_f 0 1 # hidden
+M2 : d_xy_f_f 1 0 # hidden
+la : l_join_d_d M1 M2 # hidden
+M3 : d_xy_f_f 1 -1 # hidden
+M4 : d_xy_f_f 3 1 # hidden
+lb : l_join_d_d M3 M4 # hidden
+xb : x_pair_l_l la lb # hidden
+Q : qd_ins_x_x xa xb # hidden
+D2 : dd_pair2_qd Q # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Ddot(qdot(args, 0).ddot_2()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/q_dot.rs#L58" rel="noopener"><code>src/pakoo_forest/geo/q_dot.rs:58</code></a></p>
+<pre><code class="language-rust">pub fn ddot_2(&amp;self) -&gt; Ddot {
+    Ddot::new(self.m, self.n)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>与第一骈点一样，输出槽位无几何排序意义；在配对契约明确时使用。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

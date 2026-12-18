@@ -1,0 +1,70 @@
+---
+title: 汆点内切圆 · c_incircle_td
+slug: c_incircle_td
+category: 构造方法 · 圆锥曲线
+aliases: c_incircle_td, Incircle of TriDot, 汆点·内切圆
+tags: 构造方法, 圆锥曲线, 汆点·内切圆
+summary: 三角形内心为圆心、到任一边的垂足为圆上点的内切圆。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods, tri-dot
+---
+<p><strong>汆点内切圆</strong>（<code>c_incircle_td</code>）：三角形内心为圆心、到任一边的垂足为圆上点的内切圆。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>先由带长重心坐标求内心</p>
+\[
+I=\frac{aP+bQ+cR}{a+b+c},
+\]
+<p>再取 \(I\) 到边 \(QR\) 的垂足 \(F\)，构造圆 <code>circle_from_center_point(I,F)</code>。由于 \(I\) 是内心，\(F\) 到三边距离相等，因此该圆与三边都相切；不显式取半径避免了额外的开方。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_incircle_td</code>，输出 <code>圆锥曲线</code>；输入 <code>汆点</code>。</p>
+<pre><code class="language-gmk3">out : c_incircle_td TD</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">CI : c_incircle_td T</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 0 0 # red
+B : d_xy_f_f 2 0 # sky
+C1 : d_xy_f_f 0.5 1.5 # forest
+T : td_d_d_d A B C1 # hidden
+CI : c_incircle_td T # sun
+[views]
+active 0
+view mode=projective center=0.8,0.6 half_height=2.0 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</code></pre>
+<gmk3-embed title="汆点内切圆 c_incircle_td 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 0 0 # red
+B : d_xy_f_f 2 0 # sky
+C1 : d_xy_f_f 0.5 1.5 # forest
+T : td_d_d_d A B C1 # hidden
+CI : c_incircle_td T # sun
+[views]
+active 0
+view mode=projective center=0.8,0.6 half_height=2.0 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Conic(tdot(args, 0).incircle()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/t_dot/t_dot.rs#L198" rel="noopener"><code>src/pakoo_forest/geo/t_dot/t_dot.rs:198</code></a></p>
+<pre><code class="language-rust">pub fn incircle(&amp;self) -&gt; Conic {
+    let i = self.incenter();
+    let [bc, _, _] = self.side_lines();
+    Conic::circle_from_center_point(i, Self::foot(bc, &amp;i))
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>实三角形给出标准内切圆；复三角形沿用主值边长分支，可能对应内/旁切圆之一。</li>
+<li>退化三角形（共线/重合点）时内心或垂足退化，圆可能退化为广义直线/零对象。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

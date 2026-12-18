@@ -1,0 +1,74 @@
+---
+title: 骈点的极线叉线 · x_polar_c_dd
+slug: x_polar_c_dd
+category: 构造方法 · 骈点与叉线
+aliases: x_polar_c_dd, Polars of DuDot, 叉线·骈点极线, x_polar_dd_c
+tags: 构造方法, 叉线, 叉线·骈点极线, 复生量
+summary: 骈点两个分点分别关于圆锥曲线取极线，组成叉线。
+updated: 2026-12-19
+order: 2300
+related: cross-line, construction-methods, du-dot, conic-sections
+---
+<p><strong>骈点的极线叉线</strong>（<code>x_polar_c_dd</code>）：骈点两个分点分别关于圆锥曲线取极线，组成叉线。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对圆锥曲线 \(Q\) 与骈点 \(D=\{P_1,P_2\}\)，</p>
+\[
+X=\{Q P_1,\ Q P_2\}.
+\]
+<p>若骈点是直线∩曲线的交点对，则得到两条对应极线组成的叉线；它和极点/极线对偶及合点极线构造相连。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>x_polar_c_dd</code>，输出 <code>叉线</code>；输入 <code>圆锥曲线</code>、<code>骈点</code>。</p>
+<pre><code class="language-gmk3">out : x_polar_c_dd C DD</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">X : x_polar_c_dd C DD</code></pre>
+<p>等价写法：</p>
+<ul>
+<li><code>x_polar_dd_c</code>（实参类型：骈点、圆锥曲线）与主方法等价，参数顺序相反。</li>
+</ul>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+A : d_xy_f_f -2 0.5 # hidden
+B : d_xy_f_f 2 0.5 # hidden
+l : l_join_d_d A B # forest
+DD : dd_ins_c_l C l # red
+X : x_polar_c_dd C DD # sun
+</code></pre>
+<gmk3-embed title="骈点的极线叉线 x_polar_c_dd 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+A : d_xy_f_f -2 0.5 # hidden
+B : d_xy_f_f 2 0.5 # hidden
+l : l_join_d_d A B # forest
+DD : dd_ins_c_l C l # red
+X : x_polar_c_dd C DD # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::XLine(ddot(args, 1).polar(conic(args, 0))))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/d_dot/d_dot.rs#L93" rel="noopener"><code>src/pakoo_forest/geo/d_dot/d_dot.rs:93</code></a></p>
+<pre><code class="language-rust">pub fn polar(&amp;self, c: Conic) -&gt; XLine {
+    XLine::new(c.polar(&amp;self.p), c.polar(&amp;self.q))
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>骈点含复点或无穷远点时，两条极线仍按复/射影直线计算；实性由成员直线共同决定。</li>
+<li>等价变体 <code>x_polar_dd_c</code> 实参顺序为“骈点、圆锥曲线”。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

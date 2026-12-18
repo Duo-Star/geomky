@@ -1,0 +1,88 @@
+---
+title: 圆锥曲线·焦点+准线+离心率 · c_conic_fde_d_l_f
+slug: c_conic_fde_d_l_f
+category: 构造方法 · 圆锥曲线
+aliases: c_conic_fde_d_l_f, Conic by focus  directrix & eccentricity, 圆锥曲线·焦点+准线+离心率
+tags: 构造方法, 圆锥曲线, 圆锥曲线·焦点+准线+离心率
+summary: 由焦点 F、准线 l 与离心率 e 确定的圆锥曲线（e<1 椭圆，=1 抛物线，>1 双曲线）。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods
+---
+<p><strong>圆锥曲线·焦点+准线+离心率</strong>（<code>c_conic_fde_d_l_f</code>）：由焦点 F、准线 l 与离心率 e 确定的圆锥曲线（e&lt;1 椭圆，=1 抛物线，&gt;1 双曲线）。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>焦点—准线定义是“到焦点距离等于离心率乘以到准线距离”：</p>
+\[
+\|X-F\|=|e|\cdot d(X,l).
+\]
+<p>平方并把焦点嵌入点圆、准线嵌入二重直线二次型（<code>focus.as_conic()</code> 与 <code>directrix.as_conic()</code>）得到齐次闭式：</p>
+\[
+Q=(a^2+b^2)\,Q_{\text{focus-point}}-e^2 z_F^2\,(l\,l^{\mathsf T}),
+\]
+<p>其中 \(l=(a:b:c)\)。整个构造无须开方或除零，\(e\) 仅通过 \(e^2\) 进入。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_conic_fde_d_l_f</code>，输出 <code>圆锥曲线</code>；输入 <code>点</code>、<code>直线</code>、<code>实数</code>。</p>
+<pre><code class="language-gmk3">out : c_conic_fde_d_l_f P l 0</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_conic_fde_d_l_f F l 0.5</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+F : d_xy_f_f 0 0.5 # red
+L1 : d_xy_f_f -2 -1 # hidden
+L2 : d_xy_f_f 2 -1 # hidden
+l : l_join_d_d L1 L2 # sky dashed
+C : c_conic_fde_d_l_f F l 0.5 # navy
+</code></pre>
+<gmk3-embed title="圆锥曲线·焦点+准线+离心率 c_conic_fde_d_l_f 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+F : d_xy_f_f 0 0.5 # red
+L1 : d_xy_f_f -2 -1 # hidden
+L2 : d_xy_f_f 2 -1 # hidden
+l : l_join_d_d L1 L2 # sky dashed
+C : c_conic_fde_d_l_f F l 0.5 # navy
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Conic(Conic::conic_from_focus_directrix_ecc_f64(
+        dot(args, 0),
+        line(args, 1),
+        lit(args, 2),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L500" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:500</code></a></p>
+<pre><code class="language-rust">pub fn conic_from_focus_directrix_ecc_f64(focus: Dot, directrix: Line, ecc: f64) -&gt; Conic {
+    Conic::conic_from_focus_directrix_ecc(focus, directrix, Complex::from_f64(ecc))
+}</code></pre>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L481" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:481</code></a></p>
+<pre><code class="language-rust">pub fn conic_from_focus_directrix_ecc(focus: Dot, directrix: Line, ecc: Complex) -&gt; Conic {
+    let fn_ = focus.normalize().unwrap_or(focus);
+    let ln = directrix.normalize().unwrap_or(directrix);
+    let ab2 = ln.x() * ln.x() + ln.y() * ln.y();
+    let zf2 = fn_.z() * fn_.z();
+    let q_pt = fn_.as_conic();
+    let q_ln = ln.as_conic();
+    let out = Conic {
+        q: q_pt
+            .q
+            .mul_complex(ab2)
+            .sub(&amp;q_ln.q.mul_complex(ecc * ecc * zf2)),
+    };
+    out.normalize().unwrap_or(out)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>e 以实数字面量传入，只依赖 e²；负 e 与正 e 给出同一曲线。</li>
+<li>e=0 时退化为焦点处的点圆；e=1 为抛物线；e>1 为双曲线；焦点落在准线上时二次型退化。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

@@ -304,3 +304,54 @@
     padding: 14px;
   }
 }
+
+
+/* GMK3 interactive DSL embeds */
+.gmk3-embed {
+  margin: 1.75rem 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.gmk3-embed iframe {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: var(--bg);
+}
+
+.gmk3-embed-error {
+  margin: 0;
+  padding: 12px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--accent-soft);
+  color: var(--on-accent-soft);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.gmk3-embed[data-gmk3-state="error"] iframe {
+  border-bottom: 1px solid var(--border);
+}
+
+/* GMK3 construction-method tables */
+.wiki-table-wrap {
+  margin: 18px 0 26px;
+  overflow-x: auto;
+}
+
+.wiki-table {
+  margin: 0;
+}
+
+.wiki-content > pre {
+  margin: 16px 0;
+}
+
+.wiki-content > pre code {
+  font-size: 0.82em;
+}

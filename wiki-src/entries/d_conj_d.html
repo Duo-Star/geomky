@@ -1,0 +1,56 @@
+---
+title: 点复共轭 · d_conj_d
+slug: d_conj_d
+category: 构造方法 · 点
+aliases: d_conj_d, Conjugate point, 点共轭点
+tags: 构造方法, 点, 点共轭点
+summary: 逐分量取复共轭，把虚圆点 I 与 J 互换。
+updated: 2026-12-19
+order: 2000
+related: construction-methods
+---
+<p><strong>点复共轭</strong>（<code>d_conj_d</code>）：逐分量取复共轭，把虚圆点 I 与 J 互换。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>复共轭对点 \(\mathbf p=(x:y:z)\) 的作用是</p>
+\[
+\overline{\mathbf p}=(\bar x:\bar y:\bar z).
+\]
+<p>它是射影平面上的反全纯对合：\(\overline{\overline{\mathbf p}}=\mathbf p\)，并把 \(I=(1:i:0)\) 与 \(J=(1:-i:0)\) 互换。实点（允许整体带非零复相位）在射影意义下是共轭不动点。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>d_conj_d</code>，输出 <code>点</code>；输入 <code>点</code>。</p>
+<pre><code class="language-gmk3">out : d_conj_d P</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">Ac : d_conj_d A</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 1 1 # sky
+Ac : d_conj_d A # sun
+</code></pre>
+<gmk3-embed title="点复共轭 d_conj_d 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 1 1 # sky
+Ac : d_conj_d A # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Dot(dot(args, 0).conj()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/dot/dot.rs#L223" rel="noopener"><code>src/pakoo_forest/geo/dot/dot.rs:223</code></a></p>
+<pre><code class="language-rust">pub fn conj(&amp;self) -&gt; Dot {
+    Dot::from_vec3c(self.p.conj())
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>实点作为射影点固定；演示中两者位置重合，说明共轭不改变实几何。</li>
+<li>共轭不是射影变换，而是反全纯映射；它与复曲线上的虚点、焦点对密切相关。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

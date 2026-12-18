@@ -1,0 +1,3300 @@
+{
+ "d_xy_f_f": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PLit",
+   "PLit"
+  ],
+  "az": "点",
+  "ae": "Point",
+  "ez": "[out 0] 是点",
+  "ee": "[out 0] is a point",
+  "eval": "|args| {\n            one(GeoObject::Dot(Dot::from_affine_f64(\n                lit(args, 0),\n                lit(args, 1),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/dot/dot.rs",
+    "line": 69,
+    "sig": "pub fn from_affine_f64(x: f64, y: f64) -> Dot",
+    "body": "pub fn from_affine_f64(x: f64, y: f64) -> Dot {\n        Dot::new(Complex::from(x), Complex::from(y), Complex::ONE)\n    }"
+   }
+  ]
+ },
+ "d_meet_l_l": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KL)",
+   "PRef(KL)"
+  ],
+  "az": "两线交点",
+  "ae": "Intersection of two lines",
+  "ez": "[out 0] 是 [in 0] 与 [in 1] 的交点",
+  "ee": "[out 0] is the intersection of [in 0] and [in 1]",
+  "eval": "|args| one(GeoObject::Dot(line(args, 0).meet(line(args, 1))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/line/line.rs",
+    "line": 165,
+    "sig": "pub fn meet(&self, other: Line) -> Dot",
+    "body": "pub fn meet(&self, other: Line) -> Dot {\n        let a = Vec3C::from_array(self.p.v);\n        let b = Vec3C::from_array(other.p.v);\n        Dot::from_vec3c(a.cross(b))\n    }"
+   }
+  ]
+ },
+ "d_mid_d_d": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "中点",
+  "ae": "Midpoint",
+  "ez": "[out 0] 是 [in 0] 与 [in 1] 的中点",
+  "ee": "[out 0] is the midpoint of [in 0] and [in 1]",
+  "eval": "|args| one(GeoObject::Dot(dot(args, 0).mid(&dot(args, 1))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/dot/dot.rs",
+    "line": 285,
+    "sig": "pub fn mid(&self, other: &Dot) -> Dot",
+    "body": "pub fn mid(&self, other: &Dot) -> Dot {\n        // 中点不是射影概念，属于仿射概念\n        // 在扩大欧氏平面里当然可以算，但它只用到了“无穷远直线”，不需要两个虚圆点，也不需要角度/长度\n        // 这里使用任意齐次坐标下的代表元无关公式\n        // P = (X_1:Y_1:Z_1), Q = (X_2:Y_2:Z_2), 且 Z_1  Z_2 ！=0 则\n        // M = (X_1 Z_2 + X_2 Z_1 : Y_1 Z_2 + Y_2 Z_1 : 2 Z_1 Z_2),\n        let (p, q) = (&self.p.v, &other.p.v);\n        let (z1, z2) = (p[2], q[2]);\n        Dot {\n            p: Vec3C::new(\n                z2 * p[0] + z1 * q[0],\n                z2 * p[1] + z1 * q[1],\n                z1 * z2 * Complex::from_f64(2.0),\n            ),\n        }\n    }"
+   }
+  ]
+ },
+ "d_param_c_f": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KC)",
+   "PLit"
+  ],
+  "az": "曲线上点",
+  "ae": "Point on conic by parameter",
+  "ez": "[out 0] 是曲线 [in 0] 上的参数点",
+  "ee": "[out 0] is a parametric point on conic [in 0]",
+  "eval": "|args| {\n            one(GeoObject::Dot(\n                conic(args, 0).point_at_f64(lit(args, 1), 1e-12),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_index.rs",
+    "line": 705,
+    "sig": "pub fn point_at_f64(&self, t: f64, eps: f64) -> Dot",
+    "body": "pub fn point_at_f64(&self, t: f64, eps: f64) -> Dot {\n        self.parametrization(eps).point_at_f64(t)\n    }"
+   }
+  ]
+ },
+ "d_onl_l_f": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KL)",
+   "PLit"
+  ],
+  "az": "直线上点",
+  "ae": "Point on line by parameter",
+  "ez": "[out 0] 是直线 [in 0] 上的参数点",
+  "ee": "[out 0] is a parametric point on line [in 0]",
+  "eval": "|args| one(GeoObject::Dot(line(args, 0).point_at(lit(args, 1))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/line/line.rs",
+    "line": 252,
+    "sig": "pub fn point_at(&self, t: f64) -> Dot",
+    "body": "pub fn point_at(&self, t: f64) -> Dot {\n        let [a, b, c] = self.to_3f64();\n        if t.is_infinite() {\n            return self.inf_point();\n        }\n        Dot::from_f64s(-a * c + t * b, -b * c - t * a, a * a + b * b)\n    }"
+   }
+  ]
+ },
+ "d_inf_l": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KL)"
+  ],
+  "az": "直线无穷远点",
+  "ae": "Point at infinity of line",
+  "ez": "[out 0] 是直线 [in 0] 的方向无穷远点",
+  "ee": "[out 0] is the point at infinity in the direction of line [in 0]",
+  "eval": "|args| one(GeoObject::Dot(line(args, 0).inf_point()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/line/line.rs",
+    "line": 217,
+    "sig": "pub fn inf_point(&self) -> Dot",
+    "body": "pub fn inf_point(&self) -> Dot {\n        Dot::new(self.y(), -self.x(), Complex::ZERO)\n    }"
+   }
+  ]
+ },
+ "d_center_c": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KC)"
+  ],
+  "az": "曲线中心",
+  "ae": "Center of conic",
+  "ez": "[out 0] 是曲线 [in 0] 的中心",
+  "ee": "[out 0] is the center of conic [in 0]",
+  "eval": "|args| one(GeoObject::Dot(conic(args, 0).conic_center()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 619,
+    "sig": "pub fn conic_center(&self) -> Dot",
+    "body": "pub fn conic_center(&self) -> Dot {\n        let v = self.q.adjugate().mul_vec(Vec3C::E2);\n        Dot::from_vec3c(v.normalize().unwrap_or(v))\n    }"
+   }
+  ]
+ },
+ "d_center_dd": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KDD)"
+  ],
+  "az": "骈点中心",
+  "ae": "Center of DuDot",
+  "ez": "[out 0] 是骈点 [in 0] 的中心",
+  "ee": "[out 0] is the center of DuDot [in 0]",
+  "eval": "|args| one(GeoObject::Dot(ddot(args, 0).center()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/d_dot/d_dot.rs",
+    "line": 60,
+    "sig": "pub fn center(&self) -> Dot",
+    "body": "pub fn center(&self) -> Dot {\n        self.p.mid(&self.q)\n    }"
+   }
+  ]
+ },
+ "d_center_x": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KXL)"
+  ],
+  "az": "交叉直线中心",
+  "ae": "Center of CrossLine",
+  "ez": "[out 0] 是交叉直线 [in 0] 的自交点",
+  "ee": "[out 0] is the intersection of CrossLine [in 0]",
+  "eval": "|args| one(GeoObject::Dot(xline(args, 0).center()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/x_line.rs",
+    "line": 60,
+    "sig": "pub fn center(&self) -> Dot",
+    "body": "pub fn center(&self) -> Dot {\n        self.lm.meet(self.ln)\n    }"
+   }
+  ]
+ },
+ "d_center_qd": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KQ)"
+  ],
+  "az": "合点中心",
+  "ae": "Center of QuDot",
+  "ez": "[out 0] 是合点 [in 0] 的中心",
+  "ee": "[out 0] is the center of QuDot [in 0]",
+  "eval": "|args| one(GeoObject::Dot(qdot(args, 0).center()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/q_dot.rs",
+    "line": 75,
+    "sig": "pub fn center(&self) -> Dot",
+    "body": "pub fn center(&self) -> Dot {\n        self.l1().meet(self.l2())\n    }"
+   }
+  ]
+ },
+ "dd_center_dx": {
+  "outs": [
+   "KDD"
+  ],
+  "ins": [
+   "PRef(KDXL)"
+  ],
+  "az": "骈叉线骈中心",
+  "ae": "Center of DuCrossLine",
+  "ez": "[out 0] 是骈叉线 [in 0] 的两个中心组成的骈点",
+  "ee": "[out 0] is the pair of centers of DuCrossLine [in 0]",
+  "eval": "|args| one(GeoObject::Ddot(dxline(args, 0).center()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/d_x_line.rs",
+    "line": 33,
+    "sig": "pub fn center(&self) -> Ddot",
+    "body": "pub fn center(&self) -> Ddot {\n        Ddot::new(self.xlm.center(), self.xln.center())\n    }"
+   }
+  ]
+ },
+ "d_radcenter_c_c_c": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KC)",
+   "PRef(KC)",
+   "PRef(KC)"
+  ],
+  "az": "三圆根心",
+  "ae": "Radical center",
+  "ez": "[out 0] 是三圆 [in 0]、[in 1]、[in 2] 的根心",
+  "ee": "[out 0] is the radical center of the three circles [in 0], [in 1], [in 2]",
+  "eval": "|args| {\n            one(GeoObject::Dot(\n                conic(args, 0).circle_radical_center(&conic(args, 1), &conic(args, 2)),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_as_circle.rs",
+    "line": 270,
+    "sig": "pub fn circle_radical_center(&self, c2: &Conic, c3: &Conic) -> Dot",
+    "body": "pub fn circle_radical_center(&self, c2: &Conic, c3: &Conic) -> Dot {\n        self.circle_radical_axis(c2)\n            .meet(self.circle_radical_axis(c3))\n    }"
+   },
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_as_circle.rs",
+    "line": 255,
+    "sig": "pub fn circle_radical_axis(&self, other: &Conic) -> Line",
+    "body": "pub fn circle_radical_axis(&self, other: &Conic) -> Line {\n        let q1 = self.normalize().unwrap_or(*self);\n        let q2 = other.normalize().unwrap_or(*other);\n        let (a1, a2) = (q1.a(), q2.a());\n        Line::new(\n            (a2 * q1.d() - a1 * q2.d()).mul_f64(2.0),\n            (a2 * q1.e() - a1 * q2.e()).mul_f64(2.0),\n            a2 * q1.f() - a1 * q2.f(),\n        )\n    }"
+   }
+  ]
+ },
+ "d_asdot_c": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KC)"
+  ],
+  "az": "曲线退化为点",
+  "ae": "Degenerate point",
+  "ez": "[out 0] 是被视为退化曲线 [in 0] 的点",
+  "ee": "[out 0] is the degenerate point of conic [in 0]",
+  "eval": "|args| one(GeoObject::Dot(conic(args, 0).as_dot()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic.rs",
+    "line": 503,
+    "sig": "pub fn as_dot(&self) -> Dot",
+    "body": "pub fn as_dot(&self) -> Dot {\n        let adj = self.q.adjugate();\n        let mut c_max = 0usize;\n        let mut max_n = 0.0f64;\n        for c in 0..3 {\n            let n = adj.col_vec(c).norm();\n            if n > max_n {\n                max_n = n;\n                c_max = c;\n            }\n        }\n        let v = adj.col_vec(c_max);\n        Dot::from_vec3c(v.normalize().unwrap_or(v))\n    }"
+   }
+  ]
+ },
+ "d_conj_d": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KD)"
+  ],
+  "az": "点共轭点",
+  "ae": "Conjugate point",
+  "ez": "[out 0] 是点 [in 0] 的共轭点",
+  "ee": "[out 0] is the conjugate of point [in 0]",
+  "eval": "|args| one(GeoObject::Dot(dot(args, 0).conj()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/dot/dot.rs",
+    "line": 223,
+    "sig": "pub fn conj(&self) -> Dot",
+    "body": "pub fn conj(&self) -> Dot {\n        Dot::from_vec3c(self.p.conj())\n    }"
+   }
+  ]
+ },
+ "d_symm_d_d": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "点对点对称点",
+  "ae": "Reflect point in point",
+  "ez": "[out 0] 是点 [in 0] 关于点 [in 1] 的对称点",
+  "ee": "[out 0] is the reflection of point [in 0] in point [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Dot(symmetry::point_about_point(\n                dot(args, 0),\n                dot(args, 1),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/symmetry.rs",
+    "line": 68,
+    "sig": "pub fn point_about_point(p: Dot, center: Dot) -> Dot",
+    "body": "pub fn point_about_point(p: Dot, center: Dot) -> Dot {\n    transform_point(&about_point_matrix(center), p)\n}"
+   }
+  ]
+ },
+ "d_symm_d_l": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KL)"
+  ],
+  "az": "点对线对称点",
+  "ae": "Reflect point in line",
+  "ez": "[out 0] 是点 [in 0] 关于直线 [in 1] 的对称点",
+  "ee": "[out 0] is the reflection of point [in 0] in line [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Dot(symmetry::point_about_line(\n                dot(args, 0),\n                line(args, 1),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/symmetry.rs",
+    "line": 73,
+    "sig": "pub fn point_about_line(p: Dot, axis: Line) -> Dot",
+    "body": "pub fn point_about_line(p: Dot, axis: Line) -> Dot {\n    transform_point(&about_line_matrix(axis), p)\n}"
+   }
+  ]
+ },
+ "l_join_d_d": {
+  "outs": [
+   "KL"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "两点连线",
+  "ae": "Line through two points",
+  "ez": "[out 0] 是过 [in 0] 与 [in 1] 的直线",
+  "ee": "[out 0] is the line through [in 0] and [in 1]",
+  "eval": "|args| one(GeoObject::Line(dot(args, 0).join(dot(args, 1))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/dot/dot.rs",
+    "line": 195,
+    "sig": "pub fn join(&self, other: Dot) -> Line",
+    "body": "pub fn join(&self, other: Dot) -> Line {\n        let v = self.p.cross(other.p);\n        Line::new(v.v[0], v.v[1], v.v[2])\n    }"
+   }
+  ]
+ },
+ "l_par_d_l": {
+  "outs": [
+   "KL"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KL)"
+  ],
+  "az": "过点平行线",
+  "ae": "Parallel line through point",
+  "ez": "[out 0] 是过点 [in 0] 且平行于直线 [in 1] 的直线",
+  "ee": "[out 0] is the line through point [in 0] parallel to line [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Line(\n                line(args, 1).parallel_through(&dot(args, 0)),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/line/line.rs",
+    "line": 228,
+    "sig": "pub fn parallel_through(&self, p: &Dot) -> Line",
+    "body": "pub fn parallel_through(&self, p: &Dot) -> Line {\n        p.join(self.inf_point())\n    }"
+   }
+  ]
+ },
+ "l_perp_d_l": {
+  "outs": [
+   "KL"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KL)"
+  ],
+  "az": "过点垂线",
+  "ae": "Perpendicular line through point",
+  "ez": "[out 0] 是过点 [in 0] 且垂直于直线 [in 1] 的直线",
+  "ee": "[out 0] is the line through point [in 0] perpendicular to line [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Line(\n                line(args, 1).perpendicular_through(&dot(args, 0)),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/line/line.rs",
+    "line": 239,
+    "sig": "pub fn perpendicular_through(&self, p: &Dot) -> Line",
+    "body": "pub fn perpendicular_through(&self, p: &Dot) -> Line {\n        p.join(Dot::new(self.x(), self.y(), Complex::ZERO))\n    }"
+   }
+  ]
+ },
+ "l_polar_d_c": {
+  "outs": [
+   "KL"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KC)"
+  ],
+  "az": "极线",
+  "ae": "Polar",
+  "ez": "[out 0] 是点 [in 0] 关于曲线 [in 1] 的极线",
+  "ee": "[out 0] is the polar of point [in 0] with respect to conic [in 1]",
+  "eval": "|args| one(GeoObject::Line(conic(args, 1).polar(&dot(args, 0))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic.rs",
+    "line": 206,
+    "sig": "pub fn polar(&self, p: &Dot) -> Line",
+    "body": "pub fn polar(&self, p: &Dot) -> Line {\n        Line::from_cov3c(self.q.mul_vec(p.p).transpose())\n    }"
+   }
+  ]
+ },
+ "d_polar_l_c": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KL)",
+   "PRef(KC)"
+  ],
+  "az": "极点",
+  "ae": "Pole of line",
+  "ez": "[out 0] 是直线 [in 0] 关于曲线 [in 1] 的极点",
+  "ee": "[out 0] is the pole of line [in 0] with respect to conic [in 1]",
+  "eval": "|args| one(GeoObject::Dot(conic(args, 1).pole(&line(args, 0))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic.rs",
+    "line": 216,
+    "sig": "pub fn pole(&self, l: &Line) -> Dot",
+    "body": "pub fn pole(&self, l: &Line) -> Dot {\n        Dot::from_vec3c(self.q.adjugate().mul_vec(l.to_cov3c().transpose()))\n    }"
+   }
+  ]
+ },
+ "l_line_dd": {
+  "outs": [
+   "KL"
+  ],
+  "ins": [
+   "PRef(KDD)"
+  ],
+  "az": "骈点自连线",
+  "ae": "Line through DuDot",
+  "ez": "[out 0] 是骈点 [in 0] 的连线",
+  "ee": "[out 0] is the line through DuDot [in 0]",
+  "eval": "|args| one(GeoObject::Line(ddot(args, 0).line()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/d_dot/d_dot.rs",
+    "line": 54,
+    "sig": "pub fn line(&self) -> Line",
+    "body": "pub fn line(&self) -> Line {\n        Line::from_points(&self.p, &self.q)\n    }"
+   }
+  ]
+ },
+ "l_radaxis_c_c": {
+  "outs": [
+   "KL"
+  ],
+  "ins": [
+   "PRef(KC)",
+   "PRef(KC)"
+  ],
+  "az": "两圆根轴",
+  "ae": "Radical axis",
+  "ez": "[out 0] 是两圆 [in 0] 与 [in 1] 的根轴",
+  "ee": "[out 0] is the radical axis of circles [in 0] and [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Line(\n                conic(args, 0).circle_radical_axis(&conic(args, 1)),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_as_circle.rs",
+    "line": 255,
+    "sig": "pub fn circle_radical_axis(&self, other: &Conic) -> Line",
+    "body": "pub fn circle_radical_axis(&self, other: &Conic) -> Line {\n        let q1 = self.normalize().unwrap_or(*self);\n        let q2 = other.normalize().unwrap_or(*other);\n        let (a1, a2) = (q1.a(), q2.a());\n        Line::new(\n            (a2 * q1.d() - a1 * q2.d()).mul_f64(2.0),\n            (a2 * q1.e() - a1 * q2.e()).mul_f64(2.0),\n            a2 * q1.f() - a1 * q2.f(),\n        )\n    }"
+   }
+  ]
+ },
+ "l_asline_c": {
+  "outs": [
+   "KL"
+  ],
+  "ins": [
+   "PRef(KC)"
+  ],
+  "az": "曲线退化为直线",
+  "ae": "Degenerate line",
+  "ez": "[out 0] 是被视为退化曲线 [in 0] 的直线",
+  "ee": "[out 0] is the line of degenerate conic [in 0]",
+  "eval": "|args| one(GeoObject::Line(conic(args, 0).as_line()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic.rs",
+    "line": 436,
+    "sig": "pub fn as_line(&self) -> Line",
+    "body": "pub fn as_line(&self) -> Line {\n        let mut r_max = 0usize;\n        let mut max_n = 0.0f64;\n        for r in 0..3 {\n            let n = self.q.row_cov(r).norm();\n            if n > max_n {\n                max_n = n;\n                r_max = r;\n            }\n        }\n        self.q\n            .row_cov(r_max)\n            .normalize()\n            .map(Line::from_cov3c)\n            .unwrap_or(Line::from_cov3c(self.q.row_cov(0)))\n    }"
+   }
+  ]
+ },
+ "l_conj_l": {
+  "outs": [
+   "KL"
+  ],
+  "ins": [
+   "PRef(KL)"
+  ],
+  "az": "共轭直线",
+  "ae": "Conjugate line",
+  "ez": "[out 0] 是直线 [in 0] 的共轭直线",
+  "ee": "[out 0] is the conjugate line of line [in 0]",
+  "eval": "|args| one(GeoObject::Line(line(args, 0).conj()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/line/line.rs",
+    "line": 309,
+    "sig": "pub fn conj(&self) -> Line",
+    "body": "pub fn conj(&self) -> Line {\n        Line::from_cov3c(self.p.conj())\n    }"
+   }
+  ]
+ },
+ "l_symm_l_d": {
+  "outs": [
+   "KL"
+  ],
+  "ins": [
+   "PRef(KL)",
+   "PRef(KD)"
+  ],
+  "az": "线对点对称线",
+  "ae": "Reflect line in point",
+  "ez": "[out 0] 是直线 [in 0] 关于点 [in 1] 的对称直线",
+  "ee": "[out 0] is the reflection of line [in 0] in point [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Line(symmetry::line_about_point(\n                line(args, 0),\n                dot(args, 1),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/symmetry.rs",
+    "line": 78,
+    "sig": "pub fn line_about_point(l: Line, center: Dot) -> Line",
+    "body": "pub fn line_about_point(l: Line, center: Dot) -> Line {\n    transform_line(&about_point_matrix(center), l)\n}"
+   }
+  ]
+ },
+ "l_symm_l_l": {
+  "outs": [
+   "KL"
+  ],
+  "ins": [
+   "PRef(KL)",
+   "PRef(KL)"
+  ],
+  "az": "线对线对称线",
+  "ae": "Reflect line in line",
+  "ez": "[out 0] 是直线 [in 0] 关于直线 [in 1] 的对称直线",
+  "ee": "[out 0] is the reflection of line [in 0] in line [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Line(symmetry::line_about_line(\n                line(args, 0),\n                line(args, 1),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/symmetry.rs",
+    "line": 83,
+    "sig": "pub fn line_about_line(l: Line, axis: Line) -> Line",
+    "body": "pub fn line_about_line(l: Line, axis: Line) -> Line {\n    transform_line(&about_line_matrix(axis), l)\n}"
+   }
+  ]
+ },
+ "l_conjdiam_c_l": {
+  "outs": [
+   "KL"
+  ],
+  "ins": [
+   "PRef(KC)",
+   "PRef(KL)"
+  ],
+  "az": "共轭直径",
+  "ae": "Conjugate diameter",
+  "ez": "[out 0] 是直线 [in 1] 关于曲线 [in 0] 的共轭直径",
+  "ee": "[out 0] is the conjugate diameter of line [in 1] with respect to conic [in 0]",
+  "eval": "|args| {\n            one(GeoObject::Line(\n                conic(args, 0).conic_conjugate_diameter(&line(args, 1)),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 663,
+    "sig": "pub fn conic_conjugate_diameter(&self, l: &Line) -> Line",
+    "body": "pub fn conic_conjugate_diameter(&self, l: &Line) -> Line {\n        self.polar(&l.inf_point())\n    }"
+   }
+  ]
+ },
+ "l_deriv_qd": {
+  "outs": [
+   "KL"
+  ],
+  "ins": [
+   "PRef(KQ)"
+  ],
+  "az": "衍线",
+  "ae": "Derived line",
+  "ez": "[out 0] 是合点 [in 0] 的衍线",
+  "ee": "[out 0] is the derived line of QuDot [in 0]",
+  "eval": "|args| one(GeoObject::Line(qdot(args, 0).line()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/q_dot.rs",
+    "line": 90,
+    "sig": "pub fn line(&self) -> Line",
+    "body": "pub fn line(&self) -> Line {\n        self.d_dot().line()\n    }"
+   }
+  ]
+ },
+ "c_circle_cp_d_d": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "圆·圆心+点",
+  "ae": "Circle by center & point",
+  "ez": "[out 0] 是以 [in 0] 为圆心、过 [in 1] 的圆",
+  "ee": "[out 0] is the circle centered at [in 0] through [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::circle_from_center_point(\n                dot(args, 0),\n                dot(args, 1),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_as_circle.rs",
+    "line": 132,
+    "sig": "pub fn circle_from_center_point(center: Dot, on_circle: Dot) -> Conic",
+    "body": "pub fn circle_from_center_point(center: Dot, on_circle: Dot) -> Conic {\n        let (x0, y0, z0) = (center.x(), center.y(), center.z());\n        let (x1, y1, z1) = (on_circle.x(), on_circle.y(), on_circle.z());\n        let z1_2 = z1 * z1;\n        let a = z0 * z1_2;\n        let d = -x0 * z1_2;\n        let e = -y0 * z1_2;\n        let f = (x0 * x1 + y0 * y1) * z1.mul_f64(2.0) - z0 * (x1 * x1 + y1 * y1);\n        Conic::new(a, Complex::ZERO, a, d, e, f)\n    }"
+   }
+  ]
+ },
+ "c_circle_3d_d_d_d": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "三点圆",
+  "ae": "Circle through 3 points",
+  "ez": "[out 0] 是过 [in 0]、[in 1]、[in 2] 的圆",
+  "ee": "[out 0] is the circle through [in 0], [in 1], [in 2]",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::circle_from_3_dots(\n                dot(args, 0),\n                dot(args, 1),\n                dot(args, 2),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_as_circle.rs",
+    "line": 164,
+    "sig": "pub fn circle_from_3_dots(p1: Dot, p2: Dot, p3: Dot) -> Conic",
+    "body": "pub fn circle_from_3_dots(p1: Dot, p2: Dot, p3: Dot) -> Conic {\n        let n1 = p1.normalize().unwrap_or(p1);\n        let n2 = p2.normalize().unwrap_or(p2);\n        let n3 = p3.normalize().unwrap_or(p3);\n\n        let w = [\n            n1.x() * n1.x() + n1.y() * n1.y(),\n            n2.x() * n2.x() + n2.y() * n2.y(),\n            n3.x() * n3.x() + n3.y() * n3.y(),\n        ];\n        let u = [n1.x() * n1.z(), n2.x() * n2.z(), n3.x() * n3.z()];\n        let v = [n1.y() * n1.z(), n2.y() * n2.z(), n3.y() * n3.z()];\n        let t = [n1.z() * n1.z(), n2.z() * n2.z(), n3.z() * n3.z()];\n\n        let a = det3(u, v, t);\n        let d = -det3(w, v, t).mul_f64(0.5);\n        let e = det3(w, u, t).mul_f64(0.5);\n        let f = -det3(w, u, v);\n        Conic::new(a, Complex::ZERO, a, d, e, f)\n    }"
+   }
+  ]
+ },
+ "c_circle_3l_l_l_l": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KL)",
+   "PRef(KL)",
+   "PRef(KL)"
+  ],
+  "az": "三线内切圆",
+  "ae": "Incircle of 3 lines",
+  "ez": "[out 0] 是与直线 [in 0]、[in 1]、[in 2] 都相切的内切圆",
+  "ee": "[out 0] is the incircle tangent to lines [in 0], [in 1] and [in 2]",
+  "eval": "|args| {\n            one(GeoObject::Conic(\n                TLine::new(line(args, 0), line(args, 1), line(args, 2)).incircle(),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_line/t_line.rs",
+    "line": 74,
+    "sig": "pub fn incircle(&self) -> Conic",
+    "body": "pub fn incircle(&self) -> Conic {\n        self.vertices().incircle()\n    }"
+   },
+   {
+    "path": "src/pakoo_forest/geo/t_line/t_line.rs",
+    "line": 60,
+    "sig": "pub fn vertices(&self) -> Tdot",
+    "body": "pub fn vertices(&self) -> Tdot {\n        Tdot::new(\n            self.l.meet(self.m),\n            self.m.meet(self.n),\n            self.n.meet(self.l),\n        )\n    }"
+   },
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 130,
+    "sig": "pub fn incenter(&self) -> Dot",
+    "body": "pub fn incenter(&self) -> Dot {\n        let a = self.q.distance_complex(&self.r);\n        let b = self.r.distance_complex(&self.p);\n        let c = self.p.distance_complex(&self.q);\n        affine_combo([a, b, c], [self.p, self.q, self.r])\n    }"
+   }
+  ]
+ },
+ "c_circle_dia_dd": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KDD)"
+  ],
+  "az": "圆·骈点直径",
+  "ae": "Circle by diameter",
+  "ez": "[out 0] 是以骈点 [in 0] 为直径的圆",
+  "ee": "[out 0] is the circle with diameter DuDot [in 0]",
+  "eval": "|args| one(GeoObject::Conic(Conic::circle_from_diameter(ddot(args, 0))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_as_circle.rs",
+    "line": 147,
+    "sig": "pub fn circle_from_diameter(endpoints: Ddot) -> Conic",
+    "body": "pub fn circle_from_diameter(endpoints: Ddot) -> Conic {\n        let (p1, p2) = (endpoints.p(), endpoints.q());\n        let (x1, y1, z1) = (p1.x(), p1.y(), p1.z());\n        let (x2, y2, z2) = (p2.x(), p2.y(), p2.z());\n        let a = z1 * z2;\n        let d = -(x1 * z2 + x2 * z1).mul_f64(0.5);\n        let e = -(y1 * z2 + y2 * z1).mul_f64(0.5);\n        let f = x1 * x2 + y1 * y2;\n        Conic::new(a, Complex::ZERO, a, d, e, f)\n    }"
+   }
+  ]
+ },
+ "c_circle_cr_d_f": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PLit"
+  ],
+  "az": "圆·圆心+半径",
+  "ae": "Circle by center & radius",
+  "ez": "[out 0] 是以 [in 0] 为圆心、半径为 [in 1] 的圆",
+  "ee": "[out 0] is the circle centered at [in 0] with radius [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::circle_from_center_r_f64(\n                dot(args, 0),\n                lit(args, 1),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_as_circle.rs",
+    "line": 121,
+    "sig": "pub fn circle_from_center_r_f64(center: Dot, r: f64) -> Conic",
+    "body": "pub fn circle_from_center_r_f64(center: Dot, r: f64) -> Conic {\n        Conic::circle_from_center_r_complex(center, Complex::from_f64(r))\n    }"
+   }
+  ]
+ },
+ "c_conic5d_d_d_d_d_d": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "圆锥曲线·五点",
+  "ae": "Conic through 5 points",
+  "ez": "[out 0] 是过五个给定点的圆锥曲线",
+  "ee": "[out 0] is the conic through the five given points",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::conic_from_5_dots(\n                dot(args, 0),\n                dot(args, 1),\n                dot(args, 2),\n                dot(args, 3),\n                dot(args, 4),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 155,
+    "sig": "pub fn conic_from_5_dots(p0: Dot, p1: Dot, p2: Dot, p3: Dot, p4: Dot) -> Conic",
+    "body": "pub fn conic_from_5_dots(p0: Dot, p1: Dot, p2: Dot, p3: Dot, p4: Dot) -> Conic {\n        let n0 = p0.normalize().unwrap_or(p0);\n        let n1 = p1.normalize().unwrap_or(p1);\n        let n2 = p2.normalize().unwrap_or(p2);\n        let n3 = p3.normalize().unwrap_or(p3);\n        let n4 = p4.normalize().unwrap_or(p4);\n\n        let q1 = XLine::new(n0.join(n1), n2.join(n3)).as_conic();\n        let q2 = XLine::new(n0.join(n2), n1.join(n3)).as_conic();\n\n        let e1 = q1.evaluate(&n4);\n        let e2 = q2.evaluate(&n4);\n        let out = Conic {\n            q: q1.q.mul_complex(e2).sub(&q2.q.mul_complex(e1)),\n        };\n        out.normalize().unwrap_or(out)\n    }"
+   }
+  ]
+ },
+ "c_conic5l_l_l_l_l_l": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KL)",
+   "PRef(KL)",
+   "PRef(KL)",
+   "PRef(KL)",
+   "PRef(KL)"
+  ],
+  "az": "圆锥曲线·五切线",
+  "ae": "Conic tangent to 5 lines",
+  "ez": "[out 0] 是五条给定切线的包络圆锥曲线",
+  "ee": "[out 0] is the conic enveloped by the five given tangent lines",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::conic_from_5_lines(\n                line(args, 0),\n                line(args, 1),\n                line(args, 2),\n                line(args, 3),\n                line(args, 4),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 457,
+    "sig": "pub fn conic_from_5_lines(l0: Line, l1: Line, l2: Line, l3: Line, l4: Line) -> Conic",
+    "body": "pub fn conic_from_5_lines(l0: Line, l1: Line, l2: Line, l3: Line, l4: Line) -> Conic {\n        let dual = Conic::conic_from_5_dots(\n            line_to_dot_coords(&l0),\n            line_to_dot_coords(&l1),\n            line_to_dot_coords(&l2),\n            line_to_dot_coords(&l3),\n            line_to_dot_coords(&l4),\n        );\n        let out = Conic {\n            q: dual.q.adjugate(),\n        };\n        out.normalize().unwrap_or(out)\n    }"
+   }
+  ]
+ },
+ "c_conic_center_tangent_d_d_d_d": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "圆锥曲线·中心+切点+切线点+点",
+  "ae": "Conic by center & tangent",
+  "ez": "[out 0] 是以 [in 0] 为中心、过 [in 1] 与 [in 3]，且在 [in 1] 处切于 [in 1]、[in 2] 连线的圆锥曲线",
+  "ee": "[out 0] is the central conic with center [in 0], through [in 1] and [in 3], tangent at [in 1] to the line through [in 1] and [in 2]",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::conic_from_center_tangent(\n                dot(args, 0),\n                dot(args, 1),\n                dot(args, 2),\n                dot(args, 3),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 197,
+    "sig": "pub fn conic_from_center_tangent(\n        center: Dot,\n        a: Dot,\n        tangent_point: Dot,\n        b: Dot,\n    ) -> Conic",
+    "body": "pub fn conic_from_center_tangent(\n        center: Dot,\n        a: Dot,\n        tangent_point: Dot,\n        b: Dot,\n    ) -> Conic {\n        // 输入归一化只改变整体尺度，不改变几何；可避免高阶外积的数量级爆炸。\n        let o = center.normalize().unwrap_or(center);\n        let a = a.normalize().unwrap_or(a);\n        let t = tangent_point.normalize().unwrap_or(tangent_point);\n        let b = b.normalize().unwrap_or(b);\n\n        let a_prime = reflect_point(o, a);\n        let diameter = a.join(o);\n        let tangent = a.join(t);\n        let dir_inf = tangent.meet(Line::INF);\n        let tangent_prime = a_prime.join(dir_inf);\n\n        let outer = |u: Line, v: Line| {\n            Mat3C::from_outer(Vec3C::from_array(u.to_array()), v.to_cov3c())\n        };\n        let q_tangents = outer(tangent, tangent_prime).add(&outer(tangent_prime, tangent));\n        let q_diameter = outer(diameter, diameter);\n\n        let s_a = tangent.evaluate(&b);\n        let s_ap = tangent_prime.evaluate(&b);\n        let s_l = diameter.evaluate(&b);\n\n        let q = q_tangents\n            .mul_complex(s_l * s_l)\n            .sub(&q_diameter.mul_complex((s_a * s_ap).mul_f64(2.0)));\n        let out = Conic::from_matrix(q);\n        out.normalize().unwrap_or(out)\n    }"
+   }
+  ]
+ },
+ "c_conic_4pt_tangent_d_d_d_d_d": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "圆锥曲线·四点+切线点",
+  "ae": "Conic by 4 points & tangent point",
+  "ez": "[out 0] 是过 [in 0]–[in 3]，且在 [in 0] 处切于 [in 0]、[in 4] 连线的圆锥曲线",
+  "ee": "[out 0] is the conic through [in 0]–[in 3], tangent at [in 0] to the line through [in 0] and [in 4]",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::conic_from_4dots_tangent_point(\n                dot(args, 0),\n                dot(args, 1),\n                dot(args, 2),\n                dot(args, 3),\n                dot(args, 4),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 329,
+    "sig": "pub fn conic_from_4dots_tangent_point(\n        a: Dot,\n        b: Dot,\n        c: Dot,\n        d: Dot,\n        tangent_point: Dot,\n    ) -> Conic",
+    "body": "pub fn conic_from_4dots_tangent_point(\n        a: Dot,\n        b: Dot,\n        c: Dot,\n        d: Dot,\n        tangent_point: Dot,\n    ) -> Conic {\n        Conic::conic_from_4dots_tangent(a, b, c, d, a.join(tangent_point))\n    }"
+   },
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 303,
+    "sig": "pub fn conic_from_4dots_tangent(a: Dot, b: Dot, c: Dot, d: Dot, tangent: Line) -> Conic",
+    "body": "pub fn conic_from_4dots_tangent(a: Dot, b: Dot, c: Dot, d: Dot, tangent: Line) -> Conic {\n        let a = a.normalize().unwrap_or(a);\n        let b = b.normalize().unwrap_or(b);\n        let c = c.normalize().unwrap_or(c);\n        let d = d.normalize().unwrap_or(d);\n        let t = tangent.normalize().unwrap_or(tangent);\n\n        let l_ab = a.join(b);\n        let l_ac = a.join(c);\n        let l_bc = b.join(c);\n        let outer = |u: Line, v: Line| {\n            Mat3C::from_outer(Vec3C::from_array(u.to_array()), v.to_cov3c())\n        };\n        let q1 = outer(t, l_bc).add(&outer(l_bc, t));\n        let q2 = outer(l_ab, l_ac).add(&outer(l_ac, l_ab));\n\n        let s1 = l_ab.evaluate(&d) * l_ac.evaluate(&d);\n        let s2 = t.evaluate(&d) * l_bc.evaluate(&d);\n\n        let q = q1.mul_complex(s1).sub(&q2.mul_complex(s2));\n        let out = Conic::from_matrix(q);\n        out.normalize().unwrap_or(out)\n    }"
+   }
+  ]
+ },
+ "c_conic_3pt_2tangent_d_d_d_d_d": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "圆锥曲线·三点+两切线点",
+  "ae": "Conic by 3 points & 2 tangent points",
+  "ez": "[out 0] 是过 [in 0]–[in 2]，且在 [in 0] 处切于 [in 0]、[in 3] 连线、在 [in 1] 处切于 [in 1]、[in 4] 连线的圆锥曲线",
+  "ee": "[out 0] is the conic through [in 0]–[in 2], tangent at [in 0] to [in 0][in 3] and at [in 1] to [in 1][in 4]",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::conic_from_3dots_2tangent_points(\n                dot(args, 0),\n                dot(args, 1),\n                dot(args, 2),\n                dot(args, 3),\n                dot(args, 4),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 383,
+    "sig": "pub fn conic_from_3dots_2tangent_points(\n        a: Dot,\n        b: Dot,\n        c: Dot,\n        t_a_point: Dot,\n        t_b_point: Dot,\n    ) -> Conic",
+    "body": "pub fn conic_from_3dots_2tangent_points(\n        a: Dot,\n        b: Dot,\n        c: Dot,\n        t_a_point: Dot,\n        t_b_point: Dot,\n    ) -> Conic {\n        Conic::conic_from_3dots_2tangents(a, b, c, a.join(t_a_point), b.join(t_b_point))\n    }"
+   },
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 351,
+    "sig": "pub fn conic_from_3dots_2tangents(\n        a: Dot,\n        b: Dot,\n        c: Dot,\n        t_a: Line,\n        t_b: Line,\n    ) -> Conic",
+    "body": "pub fn conic_from_3dots_2tangents(\n        a: Dot,\n        b: Dot,\n        c: Dot,\n        t_a: Line,\n        t_b: Line,\n    ) -> Conic {\n        let a = a.normalize().unwrap_or(a);\n        let b = b.normalize().unwrap_or(b);\n        let c = c.normalize().unwrap_or(c);\n        let t_a = t_a.normalize().unwrap_or(t_a);\n        let t_b = t_b.normalize().unwrap_or(t_b);\n\n        let l_ab = a.join(b);\n        let outer = |u: Line, v: Line| {\n            Mat3C::from_outer(Vec3C::from_array(u.to_array()), v.to_cov3c())\n        };\n        let q1 = outer(t_a, t_b).add(&outer(t_b, t_a));\n        let q2 = outer(l_ab, l_ab);\n\n        let s1 = l_ab.evaluate(&c);\n        let s2 = t_a.evaluate(&c) * t_b.evaluate(&c);\n\n        let q = q1\n            .mul_complex(s1 * s1)\n            .sub(&q2.mul_complex(s2.mul_f64(2.0)));\n        let out = Conic::from_matrix(q);\n        out.normalize().unwrap_or(out)\n    }"
+   }
+  ]
+ },
+ "c_conic_center3_d_d_d_d": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "圆锥曲线·中心+三点",
+  "ae": "Conic by center & 3 points",
+  "ez": "[out 0] 是以 [in 0] 为中心、过 [in 1]、[in 2]、[in 3] 的圆锥曲线",
+  "ee": "[out 0] is the central conic with center [in 0] through [in 1], [in 2] and [in 3]",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::conic_from_center_3dots(\n                dot(args, 0),\n                dot(args, 1),\n                dot(args, 2),\n                dot(args, 3),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 404,
+    "sig": "pub fn conic_from_center_3dots(o: Dot, a: Dot, b: Dot, c: Dot) -> Conic",
+    "body": "pub fn conic_from_center_3dots(o: Dot, a: Dot, b: Dot, c: Dot) -> Conic {\n        let o = o.normalize().unwrap_or(o);\n        let a = a.normalize().unwrap_or(a);\n        let b = b.normalize().unwrap_or(b);\n        let c = c.normalize().unwrap_or(c);\n\n        let a_prime = reflect_point(o, a);\n        let b_prime = reflect_point(o, b);\n        let l_ab = a.join(b);\n        let l_apbp = a_prime.join(b_prime);\n        let l_abp = a.join(b_prime);\n        let l_apb = a_prime.join(b);\n\n        let outer = |u: Line, v: Line| {\n            Mat3C::from_outer(Vec3C::from_array(u.to_array()), v.to_cov3c())\n        };\n        let q1 = outer(l_ab, l_apbp).add(&outer(l_apbp, l_ab));\n        let q2 = outer(l_abp, l_apb).add(&outer(l_apb, l_abp));\n\n        let s1 = l_ab.evaluate(&c) * l_apbp.evaluate(&c);\n        let s2 = l_abp.evaluate(&c) * l_apb.evaluate(&c);\n\n        let q = q1.mul_complex(s2).sub(&q2.mul_complex(s1));\n        let out = Conic::from_matrix(q);\n        out.normalize().unwrap_or(out)\n    }"
+   }
+  ]
+ },
+ "c_conic_4l_contact_l_l_l_l_d": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KL)",
+   "PRef(KL)",
+   "PRef(KL)",
+   "PRef(KL)",
+   "PRef(KD)"
+  ],
+  "az": "圆锥曲线·四切线+切点",
+  "ae": "Conic by 4 tangents & contact point",
+  "ez": "[out 0] 是与 [in 0]–[in 3] 相切、且在 [in 4] 处与 [in 0] 相切的圆锥曲线",
+  "ee": "[out 0] is the conic tangent to [in 0]–[in 3], with contact point [in 4] on [in 0]",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::conic_from_4lines_contact(\n                line(args, 0),\n                line(args, 1),\n                line(args, 2),\n                line(args, 3),\n                dot(args, 4),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 437,
+    "sig": "pub fn conic_from_4lines_contact(\n        l1: Line,\n        l2: Line,\n        l3: Line,\n        l4: Line,\n        contact: Dot,\n    ) -> Conic",
+    "body": "pub fn conic_from_4lines_contact(\n        l1: Line,\n        l2: Line,\n        l3: Line,\n        l4: Line,\n        contact: Dot,\n    ) -> Conic {\n        let dual = Conic::conic_from_4dots_tangent(\n            line_to_dot_coords(&l1),\n            line_to_dot_coords(&l2),\n            line_to_dot_coords(&l3),\n            line_to_dot_coords(&l4),\n            dot_to_line_coords(&contact),\n        );\n        let out = Conic { q: dual.q.adjugate() };\n        out.normalize().unwrap_or(out)\n    }"
+   }
+  ]
+ },
+ "c_conic_cde_d_d_d": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "椭圆·中心+共轭定点",
+  "ae": "Ellipse by center & conjugate points",
+  "ez": "[out 0] 是以 [in 0] 为中心、以 [in 1] 与 [in 2] 为共轭直径端点的椭圆",
+  "ee": "[out 0] is the ellipse determined by center [in 0] and conjugate diameter endpoints [in 1] and [in 2]",
+  "eval": "|args| {\n            one(GeoObject::Conic(\n                Conic::conic_from_center_conjugate_ellipse(\n                    dot(args, 0),\n                    dot(args, 1),\n                    dot(args, 2),\n                ),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 546,
+    "sig": "pub fn conic_from_center_conjugate_ellipse(center: Dot, p1: Dot, p2: Dot) -> Conic",
+    "body": "pub fn conic_from_center_conjugate_ellipse(center: Dot, p1: Dot, p2: Dot) -> Conic {\n        Conic::conic_from_center_conjugate(center, p1, p2, Complex::ONE)\n    }"
+   },
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 518,
+    "sig": "pub fn conic_from_center_conjugate(center: Dot, p1: Dot, p2: Dot, s: Complex) -> Conic",
+    "body": "pub fn conic_from_center_conjugate(center: Dot, p1: Dot, p2: Dot, s: Complex) -> Conic {\n        let c = center.normalize().unwrap_or(center);\n        let q1 = p1.normalize().unwrap_or(p1);\n        let q2 = p2.normalize().unwrap_or(p2);\n        let (zc, z1, z2) = (c.z(), q1.z(), q2.z());\n\n        let u =\n            q1.p.mul_complex(zc)\n                .sub(c.p.mul_complex(z1))\n                .mul_complex(z2);\n        let v =\n            q2.p.mul_complex(zc)\n                .sub(c.p.mul_complex(z2))\n                .mul_complex(z1);\n        let o = c.p.mul_complex(z1 * z2);\n\n        let m = Mat3C::from_3vec(u, v, o);\n        let adj = m.adjugate();\n        let d = Mat3C::from_diag([Complex::ONE, s, Complex::NEG_ONE]);\n        let out = Conic {\n            q: adj.transpose().mul(&d).mul(&adj),\n        };\n        out.normalize().unwrap_or(out)\n    }"
+   }
+  ]
+ },
+ "c_conic_cdh_d_d_d": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "双曲线·中心+共轭定点",
+  "ae": "Hyperbola by center & conjugate points",
+  "ez": "[out 0] 是以 [in 0] 为中心、过 [in 1]、以 [in 2] 为共轭半直径端点的双曲线（[in 2] 落在共轭双曲线上）",
+  "ee": "[out 0] is the hyperbola centered at [in 0], through [in 1], with [in 2] the endpoint of a conjugate semi-diameter (so [in 2] lies on the conjugate hyperbola)",
+  "eval": "|args| {\n            one(GeoObject::Conic(\n                Conic::conic_from_center_conjugate_hyperbola(\n                    dot(args, 0),\n                    dot(args, 1),\n                    dot(args, 2),\n                ),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 553,
+    "sig": "pub fn conic_from_center_conjugate_hyperbola(center: Dot, p1: Dot, p2: Dot) -> Conic",
+    "body": "pub fn conic_from_center_conjugate_hyperbola(center: Dot, p1: Dot, p2: Dot) -> Conic {\n        Conic::conic_from_center_conjugate(center, p1, p2, Complex::NEG_ONE)\n    }"
+   },
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 518,
+    "sig": "pub fn conic_from_center_conjugate(center: Dot, p1: Dot, p2: Dot, s: Complex) -> Conic",
+    "body": "pub fn conic_from_center_conjugate(center: Dot, p1: Dot, p2: Dot, s: Complex) -> Conic {\n        let c = center.normalize().unwrap_or(center);\n        let q1 = p1.normalize().unwrap_or(p1);\n        let q2 = p2.normalize().unwrap_or(p2);\n        let (zc, z1, z2) = (c.z(), q1.z(), q2.z());\n\n        let u =\n            q1.p.mul_complex(zc)\n                .sub(c.p.mul_complex(z1))\n                .mul_complex(z2);\n        let v =\n            q2.p.mul_complex(zc)\n                .sub(c.p.mul_complex(z2))\n                .mul_complex(z1);\n        let o = c.p.mul_complex(z1 * z2);\n\n        let m = Mat3C::from_3vec(u, v, o);\n        let adj = m.adjugate();\n        let d = Mat3C::from_diag([Complex::ONE, s, Complex::NEG_ONE]);\n        let out = Conic {\n            q: adj.transpose().mul(&d).mul(&adj),\n        };\n        out.normalize().unwrap_or(out)\n    }"
+   }
+  ]
+ },
+ "c_conic_fde_d_l_f": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KL)",
+   "PLit"
+  ],
+  "az": "圆锥曲线·焦点+准线+离心率",
+  "ae": "Conic by focus, directrix & eccentricity",
+  "ez": "[out 0] 是以 [in 0] 为焦点、[in 1] 为准线、[in 2] 为离心率的圆锥曲线",
+  "ee": "[out 0] is the conic with focus [in 0], directrix [in 1] and eccentricity [in 2]",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::conic_from_focus_directrix_ecc_f64(\n                dot(args, 0),\n                line(args, 1),\n                lit(args, 2),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 500,
+    "sig": "pub fn conic_from_focus_directrix_ecc_f64(focus: Dot, directrix: Line, ecc: f64) -> Conic",
+    "body": "pub fn conic_from_focus_directrix_ecc_f64(focus: Dot, directrix: Line, ecc: f64) -> Conic {\n        Conic::conic_from_focus_directrix_ecc(focus, directrix, Complex::from_f64(ecc))\n    }"
+   },
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 481,
+    "sig": "pub fn conic_from_focus_directrix_ecc(focus: Dot, directrix: Line, ecc: Complex) -> Conic",
+    "body": "pub fn conic_from_focus_directrix_ecc(focus: Dot, directrix: Line, ecc: Complex) -> Conic {\n        let fn_ = focus.normalize().unwrap_or(focus);\n        let ln = directrix.normalize().unwrap_or(directrix);\n        let ab2 = ln.x() * ln.x() + ln.y() * ln.y();\n        let zf2 = fn_.z() * fn_.z();\n        let q_pt = fn_.as_conic();\n        let q_ln = ln.as_conic();\n        let out = Conic {\n            q: q_pt\n                .q\n                .mul_complex(ab2)\n                .sub(&q_ln.q.mul_complex(ecc * ecc * zf2)),\n        };\n        out.normalize().unwrap_or(out)\n    }"
+   }
+  ]
+ },
+ "c_parab_tangent_d_d_d": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "抛物线·两点+切线交点",
+  "ae": "Parabola by 2 points & tangent intersection",
+  "ez": "[out 0] 是过 [in 0]、[in 1]，且在 [in 0] 处切于 [in 0]、[in 2] 连线、在 [in 1] 处切于 [in 1]、[in 2] 连线的抛物线",
+  "ee": "[out 0] is the parabola through [in 0] and [in 1], tangent at [in 0] to [in 0][in 2] and at [in 1] to [in 1][in 2]",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::conic_from_parabola_tangent(\n                dot(args, 0),\n                dot(args, 1),\n                dot(args, 2),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 250,
+    "sig": "pub fn conic_from_parabola_tangent(a: Dot, b: Dot, p: Dot) -> Conic",
+    "body": "pub fn conic_from_parabola_tangent(a: Dot, b: Dot, p: Dot) -> Conic {\n        let a = a.normalize().unwrap_or(a);\n        let b = b.normalize().unwrap_or(b);\n        let p = p.normalize().unwrap_or(p);\n\n        let t_a = a.join(p);\n        let t_b = b.join(p);\n        let c = a.join(b);\n        let outer = |u: Line, v: Line| {\n            Mat3C::from_outer(Vec3C::from_array(u.to_array()), v.to_cov3c())\n        };\n        let t = outer(t_a, t_b).add(&outer(t_b, t_a));\n        let u = outer(c, c);\n\n        let n = t.get(0, 0) * t.get(1, 1) - t.get(0, 1) * t.get(0, 1);\n        let d = t.get(0, 0) * u.get(1, 1) + t.get(1, 1) * u.get(0, 0)\n            - (t.get(0, 1) * u.get(0, 1)).mul_f64(2.0);\n\n        let q = t.mul_complex(d).sub(&u.mul_complex(n));\n        let out = Conic::from_matrix(q);\n        out.normalize().unwrap_or(out)\n    }"
+   }
+  ]
+ },
+ "c_parab_tangents_d_d_d_d": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "抛物线·两点+两切线点",
+  "ae": "Parabola by 2 points & 2 tangents",
+  "ez": "[out 0] 是过 [in 0]、[in 2]，且在 [in 0] 处切于 [in 0]、[in 1] 连线、在 [in 2] 处切于 [in 2]、[in 3] 连线的抛物线",
+  "ee": "[out 0] is the parabola through [in 0] and [in 2], tangent at [in 0] to [in 0][in 1] and at [in 2] to [in 2][in 3]",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::conic_from_parabola_tangents(\n                dot(args, 0),\n                dot(args, 1),\n                dot(args, 2),\n                dot(args, 3),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 278,
+    "sig": "pub fn conic_from_parabola_tangents(\n        a: Dot,\n        a_tangent: Dot,\n        b: Dot,\n        b_tangent: Dot,\n    ) -> Conic",
+    "body": "pub fn conic_from_parabola_tangents(\n        a: Dot,\n        a_tangent: Dot,\n        b: Dot,\n        b_tangent: Dot,\n    ) -> Conic {\n        let t_a = a.join(a_tangent);\n        let t_b = b.join(b_tangent);\n        Conic::conic_from_parabola_tangent(a, b, t_a.meet(t_b))\n    }"
+   },
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 250,
+    "sig": "pub fn conic_from_parabola_tangent(a: Dot, b: Dot, p: Dot) -> Conic",
+    "body": "pub fn conic_from_parabola_tangent(a: Dot, b: Dot, p: Dot) -> Conic {\n        let a = a.normalize().unwrap_or(a);\n        let b = b.normalize().unwrap_or(b);\n        let p = p.normalize().unwrap_or(p);\n\n        let t_a = a.join(p);\n        let t_b = b.join(p);\n        let c = a.join(b);\n        let outer = |u: Line, v: Line| {\n            Mat3C::from_outer(Vec3C::from_array(u.to_array()), v.to_cov3c())\n        };\n        let t = outer(t_a, t_b).add(&outer(t_b, t_a));\n        let u = outer(c, c);\n\n        let n = t.get(0, 0) * t.get(1, 1) - t.get(0, 1) * t.get(0, 1);\n        let d = t.get(0, 0) * u.get(1, 1) + t.get(1, 1) * u.get(0, 0)\n            - (t.get(0, 1) * u.get(0, 1)).mul_f64(2.0);\n\n        let q = t.mul_complex(d).sub(&u.mul_complex(n));\n        let out = Conic::from_matrix(q);\n        out.normalize().unwrap_or(out)\n    }"
+   }
+  ]
+ },
+ "c_parab_fd_d_l": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KL)"
+  ],
+  "az": "抛物线·焦点+准线",
+  "ae": "Parabola by focus & directrix",
+  "ez": "[out 0] 是以 [in 0] 为焦点、[in 1] 为准线的抛物线",
+  "ee": "[out 0] is the parabola with focus [in 0] and directrix [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Conic(\n                Conic::conic_from_parabola_focus_directrix(dot(args, 0), line(args, 1)),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 507,
+    "sig": "pub fn conic_from_parabola_focus_directrix(focus: Dot, directrix: Line) -> Conic",
+    "body": "pub fn conic_from_parabola_focus_directrix(focus: Dot, directrix: Line) -> Conic {\n        Conic::conic_from_focus_directrix_ecc(focus, directrix, Complex::ONE)\n    }"
+   }
+  ]
+ },
+ "c_ellip_fp_dd_d": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KDD)",
+   "PRef(KD)"
+  ],
+  "az": "椭圆·骈焦点+点",
+  "ae": "Ellipse by foci pair & point",
+  "ez": "[out 0] 是以骈点 [in 0] 为焦点、过 [in 1] 的椭圆",
+  "ee": "[out 0] is the ellipse with DuDot [in 0] as foci through [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::conic_from_foci_point_ellipse(\n                ddot(args, 0),\n                dot(args, 1),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 560,
+    "sig": "pub fn conic_from_foci_point_ellipse(foci: Ddot, p: Dot) -> Conic",
+    "body": "pub fn conic_from_foci_point_ellipse(foci: Ddot, p: Dot) -> Conic {\n        Conic::conic_from_2_foci_point_ellipse(foci.p(), foci.q(), p)\n    }"
+   }
+  ]
+ },
+ "c_hyper_fp_dd_d": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KDD)",
+   "PRef(KD)"
+  ],
+  "az": "双曲线·骈焦点+点",
+  "ae": "Hyperbola by foci pair & point",
+  "ez": "[out 0] 是以骈点 [in 0] 为焦点、过 [in 1] 的双曲线",
+  "ee": "[out 0] is the hyperbola with DuDot [in 0] as foci through [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::conic_from_foci_point_hyperbola(\n                ddot(args, 0),\n                dot(args, 1),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 567,
+    "sig": "pub fn conic_from_foci_point_hyperbola(foci: Ddot, p: Dot) -> Conic",
+    "body": "pub fn conic_from_foci_point_hyperbola(foci: Ddot, p: Dot) -> Conic {\n        Conic::conic_from_2_foci_point_hyperbola(foci.p(), foci.q(), p)\n    }"
+   }
+  ]
+ },
+ "c_ellip_f2p_d_d_d": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "椭圆·两焦点+点",
+  "ae": "Ellipse by two foci & point",
+  "ez": "[out 0] 是以 [in 0]、[in 1] 为焦点、过 [in 2] 的椭圆",
+  "ee": "[out 0] is the ellipse with foci [in 0], [in 1] through [in 2]",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::conic_from_2_foci_point_ellipse(\n                dot(args, 0),\n                dot(args, 1),\n                dot(args, 2),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 573,
+    "sig": "pub fn conic_from_2_foci_point_ellipse(f1: Dot, f2: Dot, p: Dot) -> Conic",
+    "body": "pub fn conic_from_2_foci_point_ellipse(f1: Dot, f2: Dot, p: Dot) -> Conic {\n        let d1 = f1.distance_complex(&p);\n        let d2 = f2.distance_complex(&p);\n        let d12_sqr = f1.distance_sqr_complex(&f2);\n        let sum = d1 + d2;\n        let lambda = (sum * sum - d12_sqr).mul_f64(0.25);\n        conic_from_confocal_lambda(f1, f2, lambda)\n    }"
+   }
+  ]
+ },
+ "c_hyper_f2p_d_d_d": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "双曲线·两焦点+点",
+  "ae": "Hyperbola by two foci & point",
+  "ez": "[out 0] 是以 [in 0]、[in 1] 为焦点、过 [in 2] 的双曲线",
+  "ee": "[out 0] is the hyperbola with foci [in 0], [in 1] through [in 2]",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::conic_from_2_foci_point_hyperbola(\n                dot(args, 0),\n                dot(args, 1),\n                dot(args, 2),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 584,
+    "sig": "pub fn conic_from_2_foci_point_hyperbola(f1: Dot, f2: Dot, p: Dot) -> Conic",
+    "body": "pub fn conic_from_2_foci_point_hyperbola(f1: Dot, f2: Dot, p: Dot) -> Conic {\n        let d1 = f1.distance_complex(&p);\n        let d2 = f2.distance_complex(&p);\n        let d12_sqr = f1.distance_sqr_complex(&f2);\n        let diff = d1 - d2;\n        let lambda = (diff * diff - d12_sqr).mul_f64(0.25);\n        conic_from_confocal_lambda(f1, f2, lambda)\n    }"
+   }
+  ]
+ },
+ "c_hyper_ad_x_d": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KXL)",
+   "PRef(KD)"
+  ],
+  "az": "双曲线·渐近线+点",
+  "ae": "Hyperbola by asymptotes & point",
+  "ez": "[out 0] 是以 [in 0] 为渐近线、过 [in 1] 的双曲线",
+  "ee": "[out 0] is the hyperbola with asymptotes [in 0] through [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::conic_from_asymptotes_dot(\n                xline(args, 0),\n                dot(args, 1),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 597,
+    "sig": "pub fn conic_from_asymptotes_dot(asy: XLine, p: Dot) -> Conic",
+    "body": "pub fn conic_from_asymptotes_dot(asy: XLine, p: Dot) -> Conic {\n        let q_asy = asy.as_conic();\n        let q_asy = q_asy.normalize().unwrap_or(q_asy);\n        let pn = p.normalize().unwrap_or(p);\n        let pz2 = pn.z() * pn.z();\n        let eval = q_asy.evaluate(&pn);\n        let out = Conic {\n            q: q_asy.q.mul_complex(pz2).sub(&L_INF_SQR.mul_complex(eval)),\n        };\n        out.normalize().unwrap_or(out)\n    }"
+   }
+  ]
+ },
+ "c_dual_c": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KC)"
+  ],
+  "az": "对偶曲线",
+  "ae": "Dual conic",
+  "ez": "[out 0] 是曲线 [in 0] 的对偶曲线",
+  "ee": "[out 0] is the dual conic of conic [in 0]",
+  "eval": "|args| one(GeoObject::Conic(conic(args, 0).dual()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic.rs",
+    "line": 346,
+    "sig": "pub fn dual(&self) -> Conic",
+    "body": "pub fn dual(&self) -> Conic {\n        Conic {\n            q: self.q.adjugate(),\n        }\n    }"
+   }
+  ]
+ },
+ "c_conj_c": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KC)"
+  ],
+  "az": "共轭曲线",
+  "ae": "Conjugate conic",
+  "ez": "[out 0] 是曲线 [in 0] 的共轭曲线",
+  "ee": "[out 0] is the conjugate conic of conic [in 0]",
+  "eval": "|args| one(GeoObject::Conic(conic(args, 0).conj()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic.rs",
+    "line": 525,
+    "sig": "pub fn conj(&self) -> Conic",
+    "body": "pub fn conj(&self) -> Conic {\n        Conic { q: self.q.conj() }\n    }"
+   }
+  ]
+ },
+ "c_symm_c_d": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KC)",
+   "PRef(KD)"
+  ],
+  "az": "曲线对点对称曲线",
+  "ae": "Reflect conic in point",
+  "ez": "[out 0] 是曲线 [in 0] 关于点 [in 1] 的对称曲线",
+  "ee": "[out 0] is the reflection of conic [in 0] in point [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Conic(symmetry::conic_about_point(\n                conic(args, 0),\n                dot(args, 1),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/symmetry.rs",
+    "line": 88,
+    "sig": "pub fn conic_about_point(q: Conic, center: Dot) -> Conic",
+    "body": "pub fn conic_about_point(q: Conic, center: Dot) -> Conic {\n    transform_conic(&about_point_matrix(center), q)\n}"
+   }
+  ]
+ },
+ "c_symm_c_l": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KC)",
+   "PRef(KL)"
+  ],
+  "az": "曲线对线对称曲线",
+  "ae": "Reflect conic in line",
+  "ez": "[out 0] 是曲线 [in 0] 关于直线 [in 1] 的对称曲线",
+  "ee": "[out 0] is the reflection of conic [in 0] in line [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Conic(symmetry::conic_about_line(\n                conic(args, 0),\n                line(args, 1),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/symmetry.rs",
+    "line": 93,
+    "sig": "pub fn conic_about_line(q: Conic, axis: Line) -> Conic",
+    "body": "pub fn conic_about_line(q: Conic, axis: Line) -> Conic {\n    transform_conic(&about_line_matrix(axis), q)\n}"
+   }
+  ]
+ },
+ "c_conjhyper_c": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KC)"
+  ],
+  "az": "共轭双曲线",
+  "ae": "Conjugate hyperbola",
+  "ez": "[out 0] 是曲线 [in 0] 的共轭双曲线",
+  "ee": "[out 0] is the conjugate hyperbola of conic [in 0]",
+  "eval": "|args| one(GeoObject::Conic(conic(args, 0).conic_conjugate_hyperbola()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 681,
+    "sig": "pub fn conic_conjugate_hyperbola(&self) -> Conic",
+    "body": "pub fn conic_conjugate_hyperbola(&self) -> Conic {\n        let qn = self.normalize().unwrap_or(*self);\n        let o = qn.conic_center();\n        let oz2 = o.z() * o.z();\n        let oqo = qn.evaluate(&o);\n        let out = Conic {\n            q: qn\n                .q\n                .mul_complex(oz2)\n                .sub(&L_INF_SQR.mul_complex(oqo.mul_f64(2.0))),\n        };\n        out.normalize().unwrap_or(out)\n    }"
+   }
+  ]
+ },
+ "c_quad_f_f_f_f_f_f": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PLit",
+   "PLit",
+   "PLit",
+   "PLit",
+   "PLit",
+   "PLit"
+  ],
+  "az": "六系数圆锥曲线",
+  "ae": "Conic by coefficients",
+  "ez": "[out 0] 是由六个系数定义的圆锥曲线",
+  "ee": "[out 0] is the conic defined by six coefficients",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::from_f64s(\n                lit(args, 0),\n                lit(args, 1),\n                lit(args, 2),\n                lit(args, 3),\n                lit(args, 4),\n                lit(args, 5),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic.rs",
+    "line": 76,
+    "sig": "pub const fn from_f64s(a: f64, b: f64, c: f64, d: f64, e: f64, f: f64) -> Conic",
+    "body": "pub const fn from_f64s(a: f64, b: f64, c: f64, d: f64, e: f64, f: f64) -> Conic {\n        Conic::new(\n            Complex::from_f64(a),\n            Complex::from_f64(b),\n            Complex::from_f64(c),\n            Complex::from_f64(d),\n            Complex::from_f64(e),\n            Complex::from_f64(f),\n        )\n    }"
+   }
+  ]
+ },
+ "c_asconic_d": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)"
+  ],
+  "az": "点圆",
+  "ae": "Point circle",
+  "ez": "[out 0] 是点 [in 0] 位置的点圆",
+  "ee": "[out 0] is the point circle of point [in 0]",
+  "eval": "|args| one(GeoObject::Conic(dot(args, 0).as_conic()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/dot/dot.rs",
+    "line": 146,
+    "sig": "pub fn as_conic(&self) -> Conic",
+    "body": "pub fn as_conic(&self) -> Conic {\n        let (x, y, z) = (self.x(), self.y(), self.z());\n        let z2 = z * z;\n        Conic::new(z2, Complex::ZERO, z2, -x * z, -y * z, x * x + y * y)\n    }"
+   }
+  ]
+ },
+ "c_asconic_l": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KL)"
+  ],
+  "az": "直线二次型",
+  "ae": "Line quadratic",
+  "ez": "[out 0] 是直线 [in 0] 位置的二次型",
+  "ee": "[out 0] is the quadratic form of line [in 0]",
+  "eval": "|args| one(GeoObject::Conic(line(args, 0).as_conic()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/line/line.rs",
+    "line": 150,
+    "sig": "pub fn as_conic(&self) -> Conic",
+    "body": "pub fn as_conic(&self) -> Conic {\n        let (a, b, c) = (self.x(), self.y(), self.z());\n        Conic::new(a * a, a * b, b * b, a * c, b * c, c * c)\n    }"
+   }
+  ]
+ },
+ "c_asconic_x": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KXL)"
+  ],
+  "az": "交叉直线二次型",
+  "ae": "CrossLine quadratic",
+  "ez": "[out 0] 是交叉直线 [in 0] 的二次型",
+  "ee": "[out 0] is the quadratic form of CrossLine [in 0]",
+  "eval": "|args| one(GeoObject::Conic(xline(args, 0).as_conic()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/x_line.rs",
+    "line": 97,
+    "sig": "pub fn as_conic(&self) -> Conic",
+    "body": "pub fn as_conic(&self) -> Conic {\n        let m = Mat3C::from_outer(Vec3C::from_array(self.lm.to_array()), self.ln.to_cov3c());\n        Conic::from_matrix(m)\n    }"
+   }
+  ]
+ },
+ "c_invert_c_c": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KC)",
+   "PRef(KC)"
+  ],
+  "az": "反演曲线",
+  "ae": "Invert conic",
+  "ez": "[out 0] 是曲线 [in 0] 关于圆 [in 1] 的反演",
+  "ee": "[out 0] is the inversion of conic [in 0] with respect to circle [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Conic(\n                conic(args, 1).circle_invert_conic_as_circle(&conic(args, 0)),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_as_circle.rs",
+    "line": 328,
+    "sig": "pub fn circle_invert_conic_as_circle(&self, target: &Conic) -> Conic",
+    "body": "pub fn circle_invert_conic_as_circle(&self, target: &Conic) -> Conic {\n        let q0 = self.normalize().unwrap_or(*self);\n        let qt = target.normalize().unwrap_or(*target);\n        let (a0, d0, e0, f0) = (q0.a(), q0.d(), q0.e(), q0.f());\n        let (a, d, e, f) = (qt.a(), qt.d(), qt.e(), qt.f());\n\n        let s0 = d0 * d0 + e0 * e0;\n        let k0 = s0 - a0 * f0;\n        let t = d0 * d + e0 * e;\n\n        let a_out = s0 * a - a0 * t.mul_f64(2.0) + a0 * a0 * f;\n        let d_out =\n            f0 * d0 * a + (k0 - d0 * d0.mul_f64(2.0)) * d - d0 * e0 * e.mul_f64(2.0) + a0 * d0 * f;\n        let e_out =\n            f0 * e0 * a - d0 * e0 * d.mul_f64(2.0) + (k0 - e0 * e0.mul_f64(2.0)) * e + a0 * e0 * f;\n        let f_out = f0 * f0 * a - f0 * t.mul_f64(2.0) + s0 * f;\n\n        let out = Conic::new(a_out, Complex::ZERO, a_out, d_out, e_out, f_out);\n        out.normalize().unwrap_or(out)\n    }"
+   }
+  ]
+ },
+ "dd_pair_d_d": {
+  "outs": [
+   "KDD"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "骈点·点+点",
+  "ae": "DuDot from two points",
+  "ez": "[out 0] 是由点 [in 0] 与 [in 1] 构成的骈点",
+  "ee": "[out 0] is the DuDot formed by points [in 0] and [in 1]",
+  "eval": "|args| one(GeoObject::Ddot(Ddot::new(dot(args, 0), dot(args, 1))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/d_dot/d_dot.rs",
+    "line": 27,
+    "sig": "pub const fn new(p_: Dot, q_: Dot) -> Ddot",
+    "body": "pub const fn new(p_: Dot, q_: Dot) -> Ddot {\n        Ddot { p: p_, q: q_ }\n    }"
+   }
+  ]
+ },
+ "d_dissocExcl_dd_d": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KDD)",
+   "PRef(KD)"
+  ],
+  "az": "消骈·排除",
+  "ae": "Dissociate",
+  "ez": "[out 0] 是骈点 [in 0] 除了 [in 1] 的另外那个点",
+  "ee": "[out 0] is the other point of DuDot [in 0] besides [in 1]",
+  "eval": "|args| one(GeoObject::Dot(ddot(args, 0).dissoc_excl(&dot(args, 1))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/d_dot/dissoc.rs",
+    "line": 17,
+    "sig": "pub fn dissoc_excl(&self, known: &Dot) -> Dot",
+    "body": "pub fn dissoc_excl(&self, known: &Dot) -> Dot {\n        let dp = self.p().distance_f64(known);\n        let dq = self.q().distance_f64(known);\n        if dp <= dq {\n            self.q()\n        } else {\n            self.p()\n        }\n    }"
+   }
+  ]
+ },
+ "dd_mid_d_dd": {
+  "outs": [
+   "KDD"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KDD)"
+  ],
+  "az": "点与骈点的中点骈点",
+  "ae": "Midpoints with DuDot",
+  "ez": "[out 0] 是点 [in 0] 与骈点 [in 1] 两个分点各自的中点组成的骈点",
+  "ee": "[out 0] is the DuDot of the midpoints of point [in 0] with each point of DuDot [in 1]",
+  "eval": "|args| one(GeoObject::Ddot(ddot(args, 1).mid_with(&dot(args, 0))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/d_dot/d_dot.rs",
+    "line": 67,
+    "sig": "pub fn mid_with(&self, p: &Dot) -> Ddot",
+    "body": "pub fn mid_with(&self, p: &Dot) -> Ddot {\n        Ddot::new(p.mid(&self.p), p.mid(&self.q))\n    }"
+   }
+  ]
+ },
+ "dd_ins_c_l": {
+  "outs": [
+   "KDD"
+  ],
+  "ins": [
+   "PRef(KC)",
+   "PRef(KL)"
+  ],
+  "az": "曲线与直线交骈点",
+  "ae": "Conic-line intersections",
+  "ez": "[out 0] 是曲线 [in 0] 与直线 [in 1] 的交点",
+  "ee": "[out 0] is an intersection of conic [in 0] and line [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Ddot(\n                conic(args, 0).intersect_line(&line(args, 1)),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic.rs",
+    "line": 361,
+    "sig": "pub fn intersect_line(&self, l: &Line) -> Ddot",
+    "body": "pub fn intersect_line(&self, l: &Line) -> Ddot {\n        let zero = Ddot::from_vec3cs(Vec3C::ZERO, Vec3C::ZERO);\n        let qn = match self.normalize() {\n            Some(n) => n,\n            None => return zero,\n        };\n        let ln = match l.normalize() {\n            Some(n) => n,\n            None => return zero,\n        };\n\n        let lv = Vec3C::from_array(ln.to_array());\n        let lx = Mat3C::from_cross(lv);\n        // [l]×ᵀ = -[l]×，故 B = [l]×ᵀ · Q · [l]× 对称且满足 B·l = 0\n        let b = lx.transpose().mul(&qn.q).mul(&lx);\n\n        // 选取模长最大的分量 k，避免除零（包括迷向直线 a²+b²+c²=0 情形）\n        let mut k = 0usize;\n        let mut max_l = lv.v[0].abs();\n        for i in 1..3 {\n            let a = lv.v[i].abs();\n            if a > max_l {\n                max_l = a;\n                k = i;\n            }\n        }\n        if max_l == 0.0 || !max_l.is_finite() {\n            return zero;\n        }\n\n        let alpha = (-b.cofactor(k, k)).sqrt() / lv.v[k];\n        let m = b.add(&lx.mul_complex(alpha));\n\n        // 从秩-1 矩阵 M = x1·x2ᵀ 中选取最大模长元，其对应列/行必非零\n        let mut r_max = 0usize;\n        let mut c_max = 0usize;\n        let mut max_m = 0.0f64;\n        for r in 0..3 {\n            for c in 0..3 {\n                let a = m.m[r][c].abs();\n                if a > max_m {\n                    max_m = a;\n                    r_max = r;\n                    c_max = c;\n                }\n            }\n        }\n        if max_m == 0.0 || !max_m.is_finite() {\n            return zero;\n        }\n\n        let x1 = m.col_vec(c_max).normalize().unwrap_or(Vec3C::ZERO);\n        let x2 = m\n            .row_cov(r_max)\n            .transpose()\n            .normalize()\n            .unwrap_or(Vec3C::ZERO);\n        Ddot::from_vec3cs(x1, x2)\n    }"
+   }
+  ]
+ },
+ "dd_ins_c_c": {
+  "outs": [
+   "KDD"
+  ],
+  "ins": [
+   "PRef(KC)",
+   "PRef(KC)"
+  ],
+  "az": "两圆交骈点",
+  "ae": "Circle-circle intersections",
+  "ez": "[out 0] 是两圆 [in 0] 与 [in 1] 的交点",
+  "ee": "[out 0] is an intersection of circles [in 0] and [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Ddot(\n                conic(args, 0).circle_intersect_circle(&conic(args, 1)),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_as_circle.rs",
+    "line": 282,
+    "sig": "pub fn circle_intersect_circle(&self, other: &Conic) -> Ddot",
+    "body": "pub fn circle_intersect_circle(&self, other: &Conic) -> Ddot {\n        let axis = self.circle_radical_axis(other);\n        self.intersect_line(&axis)\n    }"
+   }
+  ]
+ },
+ "dd_inf_c": {
+  "outs": [
+   "KDD"
+  ],
+  "ins": [
+   "PRef(KC)"
+  ],
+  "az": "曲线与灭线交骈点",
+  "ae": "Conic intersections with infinity",
+  "ez": "[out 0] 是曲线 [in 0] 的无穷远交点",
+  "ee": "[out 0] is an intersection of conic [in 0] with infinity",
+  "eval": "|args| one(GeoObject::Ddot(conic(args, 0).conic_inf_dots()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 627,
+    "sig": "pub fn conic_inf_dots(&self) -> Ddot",
+    "body": "pub fn conic_inf_dots(&self) -> Ddot {\n        self.intersect_line(&Line::INF)\n    }"
+   }
+  ]
+ },
+ "dd_rfoci_c": {
+  "outs": [
+   "KDD"
+  ],
+  "ins": [
+   "PRef(KC)"
+  ],
+  "az": "实焦骈点",
+  "ae": "Real foci",
+  "ez": "[out 0] 是曲线 [in 0] 的实焦点",
+  "ee": "[out 0] is a real focus of conic [in 0]",
+  "eval": "|args| one(GeoObject::Ddot(conic(args, 0).conic_real_foci()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 803,
+    "sig": "pub fn conic_real_foci(&self) -> Ddot",
+    "body": "pub fn conic_real_foci(&self) -> Ddot {\n        self.conic_foci_pair().0\n    }"
+   }
+  ]
+ },
+ "dd_pair1_qd": {
+  "outs": [
+   "KDD"
+  ],
+  "ins": [
+   "PRef(KQ)"
+  ],
+  "az": "消合·合点第一骈点",
+  "ae": "QuDot first DuDot",
+  "ez": "[out 0] 是合点 [in 0] 的第一骈点",
+  "ee": "[out 0] is the first DuDot of QuDot [in 0]",
+  "eval": "|args| one(GeoObject::Ddot(qdot(args, 0).ddot_1()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/q_dot.rs",
+    "line": 53,
+    "sig": "pub fn ddot_1(&self) -> Ddot",
+    "body": "pub fn ddot_1(&self) -> Ddot {\n        Ddot::new(self.p, self.q)\n    }"
+   }
+  ]
+ },
+ "dd_pair2_qd": {
+  "outs": [
+   "KDD"
+  ],
+  "ins": [
+   "PRef(KQ)"
+  ],
+  "az": "消合·合点第二骈点",
+  "ae": "QuDot second DuDot",
+  "ez": "[out 0] 是合点 [in 0] 的第二骈点",
+  "ee": "[out 0] is the second DuDot of QuDot [in 0]",
+  "eval": "|args| one(GeoObject::Ddot(qdot(args, 0).ddot_2()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/q_dot.rs",
+    "line": 58,
+    "sig": "pub fn ddot_2(&self) -> Ddot",
+    "body": "pub fn ddot_2(&self) -> Ddot {\n        Ddot::new(self.m, self.n)\n    }"
+   }
+  ]
+ },
+ "dd_deriv_qd": {
+  "outs": [
+   "KDD"
+  ],
+  "ins": [
+   "PRef(KQ)"
+  ],
+  "az": "衍骈点",
+  "ae": "Derived DuDot",
+  "ez": "[out 0] 是合点 [in 0] 的衍骈点",
+  "ee": "[out 0] is the derived DuDot of QuDot [in 0]",
+  "eval": "|args| one(GeoObject::Ddot(qdot(args, 0).d_dot()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/q_dot.rs",
+    "line": 81,
+    "sig": "pub fn d_dot(&self) -> Ddot",
+    "body": "pub fn d_dot(&self) -> Ddot {\n        Ddot::new(\n            self.p.join(self.n).meet(self.m.join(self.q)),\n            self.p.join(self.m).meet(self.n.join(self.q)),\n        )\n    }"
+   }
+  ]
+ },
+ "dd_meet_x_l": {
+  "outs": [
+   "KDD"
+  ],
+  "ins": [
+   "PRef(KXL)",
+   "PRef(KL)"
+  ],
+  "az": "叉线与直线交骈点",
+  "ae": "CrossLine-line intersections",
+  "ez": "[out 0] 是叉线 [in 0] 与直线 [in 1] 的交骈点",
+  "ee": "[out 0] is the pair of intersections of CrossLine [in 0] with line [in 1]",
+  "eval": "|args| one(GeoObject::Ddot(xline(args, 0).meet_line(line(args, 1))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/x_line.rs",
+    "line": 66,
+    "sig": "pub fn meet_line(&self, other: Line) -> Ddot",
+    "body": "pub fn meet_line(&self, other: Line) -> Ddot {\n        Ddot::new(self.lm.meet(other), self.ln.meet(other))\n    }"
+   }
+  ]
+ },
+ "dd_meet_l_x": {
+  "outs": [
+   "KDD"
+  ],
+  "ins": [
+   "PRef(KL)",
+   "PRef(KXL)"
+  ],
+  "az": "直线与叉线交骈点",
+  "ae": "Line-CrossLine intersections",
+  "ez": "[out 0] 是直线 [in 0] 与叉线 [in 1] 的交骈点",
+  "ee": "[out 0] is the pair of intersections of line [in 0] with CrossLine [in 1]",
+  "eval": "|args| one(GeoObject::Ddot(xline(args, 1).meet_line(line(args, 0))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/x_line.rs",
+    "line": 66,
+    "sig": "pub fn meet_line(&self, other: Line) -> Ddot",
+    "body": "pub fn meet_line(&self, other: Line) -> Ddot {\n        Ddot::new(self.lm.meet(other), self.ln.meet(other))\n    }"
+   }
+  ]
+ },
+ "x_pair_l_l": {
+  "outs": [
+   "KXL"
+  ],
+  "ins": [
+   "PRef(KL)",
+   "PRef(KL)"
+  ],
+  "az": "叉线·两线",
+  "ae": "CrossLine from two lines",
+  "ez": "[out 0] 是由直线 [in 0] 与 [in 1] 构成的叉线",
+  "ee": "[out 0] is the CrossLine formed by lines [in 0] and [in 1]",
+  "eval": "|args| one(GeoObject::XLine(XLine::new(line(args, 0), line(args, 1))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/x_line.rs",
+    "line": 18,
+    "sig": "pub const fn new(lm_: Line, ln_: Line) -> XLine",
+    "body": "pub const fn new(lm_: Line, ln_: Line) -> XLine {\n        XLine { lm: lm_, ln: ln_ }\n    }"
+   }
+  ]
+ },
+ "x_l2_l_l": {
+  "outs": [
+   "KXL"
+  ],
+  "ins": [
+   "PRef(KL)",
+   "PRef(KL)"
+  ],
+  "az": "叉线·两线",
+  "ae": "CrossLine from two lines",
+  "ez": "[out 0] 是由直线 [in 0] 与 [in 1] 构成的叉线",
+  "ee": "[out 0] is the CrossLine formed by lines [in 0] and [in 1]",
+  "eval": "|args| one(GeoObject::XLine(XLine::new(line(args, 0), line(args, 1))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/x_line.rs",
+    "line": 18,
+    "sig": "pub const fn new(lm_: Line, ln_: Line) -> XLine",
+    "body": "pub const fn new(lm_: Line, ln_: Line) -> XLine {\n        XLine { lm: lm_, ln: ln_ }\n    }"
+   }
+  ]
+ },
+ "x_d4_d_d_d_d": {
+  "outs": [
+   "KXL"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "叉线·四点",
+  "ae": "CrossLine from four points",
+  "ez": "[out 0] 是由点 [in 0]、[in 1] 与点 [in 2]、[in 3] 各自连线构成的叉线",
+  "ee": "[out 0] is the CrossLine of the lines through [in 0]-[in 1] and [in 2]-[in 3]",
+  "eval": "|args| {\n            one(GeoObject::XLine(XLine::from_d4(\n                dot(args, 0),\n                dot(args, 1),\n                dot(args, 2),\n                dot(args, 3),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/x_line.rs",
+    "line": 24,
+    "sig": "pub fn from_d4(lm_p1: Dot, lm_p2: Dot, ln_p1: Dot, ln_p2: Dot) -> XLine",
+    "body": "pub fn from_d4(lm_p1: Dot, lm_p2: Dot, ln_p1: Dot, ln_p2: Dot) -> XLine {\n        XLine {\n            lm: lm_p1.join(lm_p2),\n            ln: ln_p1.join(ln_p2),\n        }\n    }"
+   }
+  ]
+ },
+ "x_d3_d_d_d": {
+  "outs": [
+   "KXL"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "叉线·三点",
+  "ae": "CrossLine from center and two points",
+  "ez": "[out 0] 是以点 [in 0] 为中心、分别过点 [in 1] 与 [in 2] 的两条直线构成的叉线",
+  "ee": "[out 0] is the CrossLine centered at [in 0], with its two lines through [in 1] and [in 2]",
+  "eval": "|args| {\n            one(GeoObject::XLine(XLine::from_d_d_d(\n                dot(args, 0),\n                dot(args, 1),\n                dot(args, 2),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/x_line.rs",
+    "line": 39,
+    "sig": "pub fn from_d_d_d(dot: Dot, d1: Dot, d2: Dot) -> XLine",
+    "body": "pub fn from_d_d_d(dot: Dot, d1: Dot, d2: Dot) -> XLine {\n        XLine::from_d4(dot, d1, dot, d2)\n    }"
+   }
+  ]
+ },
+ "x_join_d_dd": {
+  "outs": [
+   "KXL"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KDD)"
+  ],
+  "az": "叉线·点+骈点连线",
+  "ae": "CrossLine from point and DuDot",
+  "ez": "[out 0] 是点 [in 0] 与骈点 [in 1] 两点分别连线构成的叉线",
+  "ee": "[out 0] is the CrossLine joining point [in 0] to the two points of DuDot [in 1]",
+  "eval": "|args| {\n            one(GeoObject::XLine(XLine::from_d_dd(\n                dot(args, 0),\n                ddot(args, 1),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/x_line.rs",
+    "line": 33,
+    "sig": "pub fn from_d_dd(dot: Dot, d_dot: Ddot) -> XLine",
+    "body": "pub fn from_d_dd(dot: Dot, d_dot: Ddot) -> XLine {\n        XLine::from_d4(dot, d_dot.p(), dot, d_dot.q())\n    }"
+   }
+  ]
+ },
+ "x_tangent_d_c": {
+  "outs": [
+   "KXL"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KC)"
+  ],
+  "az": "叉线·切线对",
+  "ae": "Tangent pair",
+  "ez": "[out 0] 是过点 [in 0] 到曲线 [in 1] 的切线对",
+  "ee": "[out 0] is the tangent pair from point [in 0] to conic [in 1]",
+  "eval": "|args| one(GeoObject::XLine(conic(args, 1).tangents(&dot(args, 0))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic.rs",
+    "line": 228,
+    "sig": "pub fn tangents(&self, p: &Dot) -> XLine",
+    "body": "pub fn tangents(&self, p: &Dot) -> XLine {\n        let zero_line = Line::from_cov3c(Cov3C::ZERO);\n        if !self.is_finite() || !p.is_finite() {\n            return XLine::new(zero_line, zero_line); // [zero_line, zero_line];\n        }\n        let pn = match p.p.normalize() {\n            Some(v) => v,\n            None => return XLine::new(zero_line, zero_line),\n        };\n        let qn = match self.normalize() {\n            Some(c) => c,\n            None => return XLine::new(zero_line, zero_line),\n        };\n        let q_dual = qn.q.adjugate();\n        if q_dual.is_zero() {\n            return XLine::new(zero_line, zero_line);\n        }\n\n        // 选取模长最小分量对应的标准基，构造过 pn 的 Hermite 正交单位直线束基 (u, v)\n        let mut min_k = 0usize;\n        if pn.v[1].abs() < pn.v[min_k].abs() {\n            min_k = 1;\n        }\n        if pn.v[2].abs() < pn.v[min_k].abs() {\n            min_k = 2;\n        }\n        let ek = match min_k {\n            0 => Vec3C::E0,\n            1 => Vec3C::E1,\n            _ => Vec3C::E2,\n        };\n        let u = match ek.cross(pn).normalize() {\n            Some(v) => v,\n            None => return XLine::new(zero_line, zero_line),\n        };\n        let v = match u.conj().cross(pn).normalize() {\n            Some(w) => w,\n            None => return XLine::new(zero_line, zero_line),\n        };\n\n        // 限制对偶二次型到过 pn 的直线束 l(α, β) = α·u + β·v\n        let qu = q_dual.mul_vec(u);\n        let qv = q_dual.mul_vec(v);\n        let a = u.transpose().dot(qu);\n        let b = u.transpose().dot(qv);\n        let c = v.transpose().dot(qv);\n\n        if a.is_zero() && b.is_zero() && c.is_zero() {\n            return XLine::new(zero_line, zero_line);\n        }\n\n        // 稳健求解齐次二次方程 A·α² + 2B·αβ + C·β² = 0\n        let disc = (b * b - a * c).sqrt();\n        let d_plus = b + disc;\n        let d_minus = b - disc;\n        let d = if d_plus.abs() >= d_minus.abs() {\n            d_plus\n        } else {\n            d_minus\n        };\n\n        let (a1, b1) = if a.is_zero() && d.is_zero() {\n            (Complex::ONE, Complex::ZERO)\n        } else {\n            (-d, a)\n        };\n        let (a2, b2) = if c.is_zero() && d.is_zero() {\n            (Complex::ZERO, Complex::ONE)\n        } else {\n            (-c, d)\n        };\n\n        let l1 = Line::from_cov3c(u.mul_complex(a1).add(v.mul_complex(b1)).transpose())\n            .normalize()\n            .unwrap_or(zero_line);\n        let l2 = Line::from_cov3c(u.mul_complex(a2).add(v.mul_complex(b2)).transpose())\n            .normalize()\n            .unwrap_or(zero_line);\n\n        XLine::new(l1, l2)\n    }"
+   }
+  ]
+ },
+ "x_polar_c_dd": {
+  "outs": [
+   "KXL"
+  ],
+  "ins": [
+   "PRef(KC)",
+   "PRef(KDD)"
+  ],
+  "az": "叉线·骈点极线",
+  "ae": "Polars of DuDot",
+  "ez": "[out 0] 是骈点 [in 1] 关于曲线 [in 0] 的极线",
+  "ee": "[out 0] is the polar pair of DuDot [in 1] with respect to conic [in 0]",
+  "eval": "|args| one(GeoObject::XLine(ddot(args, 1).polar(conic(args, 0))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/d_dot/d_dot.rs",
+    "line": 93,
+    "sig": "pub fn polar(&self, c: Conic) -> XLine",
+    "body": "pub fn polar(&self, c: Conic) -> XLine {\n        XLine::new(c.polar(&self.p), c.polar(&self.q))\n    }"
+   }
+  ]
+ },
+ "x_asy_c": {
+  "outs": [
+   "KXL"
+  ],
+  "ins": [
+   "PRef(KC)"
+  ],
+  "az": "叉线·渐近线",
+  "ae": "Asymptotes",
+  "ez": "[out 0] 是曲线 [in 0] 的渐近线",
+  "ee": "[out 0] is the asymptote pair of conic [in 0]",
+  "eval": "|args| one(GeoObject::XLine(conic(args, 0).conic_asymptotes()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 634,
+    "sig": "pub fn conic_asymptotes(&self) -> XLine",
+    "body": "pub fn conic_asymptotes(&self) -> XLine {\n        let d_inf = self.conic_inf_dots();\n        XLine::new(self.polar(&d_inf.p()), self.polar(&d_inf.q()))\n    }"
+   }
+  ]
+ },
+ "x_axes_c": {
+  "outs": [
+   "KXL"
+  ],
+  "ins": [
+   "PRef(KC)"
+  ],
+  "az": "叉线·主轴",
+  "ae": "Axes",
+  "ez": "[out 0] 是曲线 [in 0] 的主轴",
+  "ee": "[out 0] is the axis pair of conic [in 0]",
+  "eval": "|args| one(GeoObject::XLine(conic(args, 0).conic_axes()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 831,
+    "sig": "pub fn conic_axes(&self) -> XLine",
+    "body": "pub fn conic_axes(&self) -> XLine {\n        let qn = self.normalize().unwrap_or(*self);\n        let (a, b, c) = (qn.a(), qn.b(), qn.c());\n        let diff = a - c;\n\n        let (d1, d2) = if diff.abs() <= 1e-12 && b.abs() <= 1e-12 {\n            // 圆或退化至各向同性对称：取标准正交方向\n            (\n                Dot::new(Complex::ONE, Complex::ZERO, Complex::ZERO),\n                Dot::new(Complex::ZERO, Complex::ONE, Complex::ZERO),\n            )\n        } else {\n            let b2 = b.mul_f64(2.0);\n            let r_raw = (diff * diff + b2 * b2).sqrt();\n            let r = if (diff.conj() * r_raw).re >= 0.0 {\n                r_raw\n            } else {\n                -r_raw\n            };\n            let u1 = diff + r;\n            let v1 = b2;\n            (\n                Dot::new(u1, v1, Complex::ZERO),\n                Dot::new(-v1, u1, Complex::ZERO),\n            )\n        };\n\n        let l1 = qn.polar(&d2);\n        let l2 = qn.polar(&d1);\n        XLine::new(l1.normalize().unwrap_or(l1), l2.normalize().unwrap_or(l2))\n    }"
+   }
+  ]
+ },
+ "x_rdirectrix_c": {
+  "outs": [
+   "KXL"
+  ],
+  "ins": [
+   "PRef(KC)"
+  ],
+  "az": "叉线·实准线",
+  "ae": "Real directrices",
+  "ez": "[out 0] 是曲线 [in 0] 的实准线",
+  "ee": "[out 0] is the real directrix pair of conic [in 0]",
+  "eval": "|args| one(GeoObject::XLine(conic(args, 0).conic_real_directrices()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 821,
+    "sig": "pub fn conic_real_directrices(&self) -> XLine",
+    "body": "pub fn conic_real_directrices(&self) -> XLine {\n        let d1 = self.conic_real_foci();\n        XLine::new(self.polar(&d1.p()), self.polar(&d1.q()))\n    }"
+   }
+  ]
+ },
+ "x_asxline_c": {
+  "outs": [
+   "KXL"
+  ],
+  "ins": [
+   "PRef(KC)"
+  ],
+  "az": "叉线·曲线退化",
+  "ae": "Degenerate CrossLine",
+  "ez": "[out 0] 是退化曲线 [in 0] 的交叉直线",
+  "ee": "[out 0] is the CrossLine of degenerate conic [in 0]",
+  "eval": "|args| one(GeoObject::XLine(conic(args, 0).as_xline()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic.rs",
+    "line": 462,
+    "sig": "pub fn as_xline(&self) -> XLine",
+    "body": "pub fn as_xline(&self) -> XLine {\n        let (l1, l2) = self.decompose_lines(1e-12).unwrap_or((\n            Line::new(Complex::ZERO, Complex::ZERO, Complex::ZERO),\n            Line::new(Complex::ZERO, Complex::ZERO, Complex::ZERO),\n        ));\n        XLine::new(l1, l2)\n    }"
+   }
+  ]
+ },
+ "qd_d4_d_d_d_d": {
+  "outs": [
+   "KQ"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "合点·四点",
+  "ae": "QuDot from four points",
+  "ez": "[out 0] 是由点 [in 0]、[in 1]、[in 2]、[in 3] 构成的合点",
+  "ee": "[out 0] is the QuDot formed by points [in 0], [in 1], [in 2], [in 3]",
+  "eval": "|args| {\n            one(GeoObject::Qdot(Qdot::new(\n                dot(args, 0),\n                dot(args, 1),\n                dot(args, 2),\n                dot(args, 3),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/q_dot.rs",
+    "line": 31,
+    "sig": "pub const fn new(p_: Dot, q_: Dot, m_: Dot, n_: Dot) -> Qdot",
+    "body": "pub const fn new(p_: Dot, q_: Dot, m_: Dot, n_: Dot) -> Qdot {\n        Qdot {\n            p: p_,\n            q: q_,\n            m: m_,\n            n: n_,\n        }\n    }"
+   }
+  ]
+ },
+ "qd_foci_c": {
+  "outs": [
+   "KQ"
+  ],
+  "ins": [
+   "PRef(KC)"
+  ],
+  "az": "合点·虚实焦点",
+  "ae": "Foci of QuDot",
+  "ez": "[out 0] 是曲线 [in 0] 的焦点",
+  "ee": "[out 0] is the focus DuDot of conic [in 0]",
+  "eval": "|args| one(GeoObject::Qdot(conic(args, 0).conic_foci()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 795,
+    "sig": "pub fn conic_foci(&self) -> Qdot",
+    "body": "pub fn conic_foci(&self) -> Qdot {\n        let (d1, d2) = self.conic_foci_pair();\n        Qdot::from_ddot2(d1, d2)\n    }"
+   }
+  ]
+ },
+ "qd_vertices_c": {
+  "outs": [
+   "KQ"
+  ],
+  "ins": [
+   "PRef(KC)"
+  ],
+  "az": "合点·曲线顶点",
+  "ae": "Vertices of QuDot",
+  "ez": "[out 0] 是曲线 [in 0] 的顶点",
+  "ee": "[out 0] is the vertex QuDot of conic [in 0]",
+  "eval": "|args| one(GeoObject::Qdot(conic(args, 0).conic_vertices()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 870,
+    "sig": "pub fn conic_vertices(&self) -> Qdot",
+    "body": "pub fn conic_vertices(&self) -> Qdot {\n        let axes = self.conic_axes();\n        Qdot::from_ddot2(\n            self.intersect_line(&axes.lm()),\n            self.intersect_line(&axes.ln()),\n        )\n    }"
+   }
+  ]
+ },
+ "qd_dd2_dd_dd": {
+  "outs": [
+   "KQ"
+  ],
+  "ins": [
+   "PRef(KDD)",
+   "PRef(KDD)"
+  ],
+  "az": "合点·两骈点",
+  "ae": "QuDot from two DuDots",
+  "ez": "[out 0] 是由骈点 [in 0] 与 [in 1] 构造的合点",
+  "ee": "[out 0] is the QuDot constructed from DuDots [in 0] and [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Qdot(Qdot::from_ddot2(\n                ddot(args, 0),\n                ddot(args, 1),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/q_dot.rs",
+    "line": 42,
+    "sig": "pub const fn from_ddot2(ddot_1: Ddot, ddot_2: Ddot) -> Qdot",
+    "body": "pub const fn from_ddot2(ddot_1: Ddot, ddot_2: Ddot) -> Qdot {\n        Qdot {\n            p: ddot_1.p(),\n            q: ddot_1.q(),\n            m: ddot_2.p(),\n            n: ddot_2.q(),\n        }\n    }"
+   }
+  ]
+ },
+ "qd_ins_x_x": {
+  "outs": [
+   "KQ"
+  ],
+  "ins": [
+   "PRef(KXL)",
+   "PRef(KXL)"
+  ],
+  "az": "合点·两叉线交点",
+  "ae": "QuDot from CrossLine intersection",
+  "ez": "[out 0] 是叉线 [in 0] 与 [in 1] 的四个交点构成的合点",
+  "ee": "[out 0] is the QuDot of intersections of CrossLines [in 0] and [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Qdot(Qdot::from_x_x_intersect(\n                xline(args, 0),\n                xline(args, 1),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/q_dot.rs",
+    "line": 124,
+    "sig": "pub fn from_x_x_intersect(xa: XLine, xb: XLine) -> Qdot",
+    "body": "pub fn from_x_x_intersect(xa: XLine, xb: XLine) -> Qdot {\n        let m = xa.lm();\n        let n = xa.ln();\n        let a = xb.lm();\n        let b = xb.ln();\n        let p1 = n.meet(b);\n        let p2 = n.meet(a);\n        let p3 = m.meet(a);\n        let p4 = m.meet(b);\n        Qdot::from_ddot2(Ddot::new(p1, p3), Ddot::new(p2, p4))\n    }"
+   }
+  ]
+ },
+ "qd_ins_x_c": {
+  "outs": [
+   "KQ"
+  ],
+  "ins": [
+   "PRef(KXL)",
+   "PRef(KC)"
+  ],
+  "az": "合点·叉线与曲线交点",
+  "ae": "QuDot of CrossLine-conic intersections",
+  "ez": "[out 0] 是叉线 [in 0] 的两条直线分别与曲线 [in 1] 的交点构成的合点，每个骈点的两个单点位于叉线同一支上",
+  "ee": "[out 0] is the QuDot of intersections of the two lines of CrossLine [in 0] with conic [in 1]; the two points of each DuDot lie on one line of the CrossLine",
+  "eval": "|args| {\n            one(GeoObject::Qdot(\n                xline(args, 0).meet_conic(&conic(args, 1)),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/x_line.rs",
+    "line": 81,
+    "sig": "pub fn meet_conic(&self, c: &Conic) -> Qdot",
+    "body": "pub fn meet_conic(&self, c: &Conic) -> Qdot {\n        Qdot::from_ddot2(\n            c.intersect_line(&self.lm),\n            c.intersect_line(&self.ln),\n        )\n    }"
+   }
+  ]
+ },
+ "qd_meet_dx_l": {
+  "outs": [
+   "KQ"
+  ],
+  "ins": [
+   "PRef(KDXL)",
+   "PRef(KL)"
+  ],
+  "az": "合点·骈叉线与直线交点",
+  "ae": "DuCrossLine-line intersections",
+  "ez": "[out 0] 是骈叉线 [in 0] 与直线 [in 1] 的四个交点",
+  "ee": "[out 0] is the QuDot of intersections of DuCrossLine [in 0] with line [in 1]",
+  "eval": "|args| one(GeoObject::Qdot(dxline(args, 0).meet_line(line(args, 1))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/d_x_line.rs",
+    "line": 39,
+    "sig": "pub fn meet_line(&self, other: Line) -> Qdot",
+    "body": "pub fn meet_line(&self, other: Line) -> Qdot {\n        Qdot::from_ddot2(self.xlm.meet_line(other), self.xln.meet_line(other))\n    }"
+   }
+  ]
+ },
+ "dx_pair_x_x": {
+  "outs": [
+   "KDXL"
+  ],
+  "ins": [
+   "PRef(KXL)",
+   "PRef(KXL)"
+  ],
+  "az": "骈叉线·两叉线",
+  "ae": "DuCrossLine from two CrossLines",
+  "ez": "[out 0] 是由叉线 [in 0] 与 [in 1] 构成的骈叉线",
+  "ee": "[out 0] is the DuCrossLine formed by CrossLines [in 0] and [in 1]",
+  "eval": "|args| {\n            one(GeoObject::DXLine(DXLine::new(\n                xline(args, 0),\n                xline(args, 1),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/d_x_line.rs",
+    "line": 15,
+    "sig": "pub const fn new(xlm_: XLine, xln_: XLine) -> DXLine",
+    "body": "pub const fn new(xlm_: XLine, xln_: XLine) -> DXLine {\n        DXLine {\n            xlm: xlm_,\n            xln: xln_,\n        }\n    }"
+   }
+  ]
+ },
+ "dx_x2_x_x": {
+  "outs": [
+   "KDXL"
+  ],
+  "ins": [
+   "PRef(KXL)",
+   "PRef(KXL)"
+  ],
+  "az": "骈叉线·两叉线",
+  "ae": "DuCrossLine from two CrossLines",
+  "ez": "[out 0] 是由叉线 [in 0] 与 [in 1] 构成的骈叉线",
+  "ee": "[out 0] is the DuCrossLine formed by CrossLines [in 0] and [in 1]",
+  "eval": "|args| {\n            one(GeoObject::DXLine(DXLine::new(\n                xline(args, 0),\n                xline(args, 1),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/d_x_line.rs",
+    "line": 15,
+    "sig": "pub const fn new(xlm_: XLine, xln_: XLine) -> DXLine",
+    "body": "pub const fn new(xlm_: XLine, xln_: XLine) -> DXLine {\n        DXLine {\n            xlm: xlm_,\n            xln: xln_,\n        }\n    }"
+   }
+  ]
+ },
+ "dx_join_dd_dd": {
+  "outs": [
+   "KDXL"
+  ],
+  "ins": [
+   "PRef(KDD)",
+   "PRef(KDD)"
+  ],
+  "az": "骈叉线·两骈点连线",
+  "ae": "DuCrossLine joining two DuDots",
+  "ez": "[out 0] 是由骈点 [in 0] 与 [in 1] 两两连线构成的骈叉线",
+  "ee": "[out 0] is the DuCrossLine joining DuDots [in 0] and [in 1]",
+  "eval": "|args| {\n            one(GeoObject::DXLine(DXLine::from_ddot2_join(\n                ddot(args, 0),\n                ddot(args, 1),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/d_x_line.rs",
+    "line": 47,
+    "sig": "pub fn from_ddot2_join(dda: Ddot, ddb: Ddot) -> DXLine",
+    "body": "pub fn from_ddot2_join(dda: Ddot, ddb: Ddot) -> DXLine {\n        let l11 = dda.p().join(ddb.p());\n        let l22 = dda.q().join(ddb.q());\n        let l12 = dda.p().join(ddb.q());\n        let l21 = dda.q().join(ddb.p());\n        DXLine::new(XLine::new(l11, l22), XLine::new(l12, l21))\n    }"
+   }
+  ]
+ },
+ "dx_directrix_c": {
+  "outs": [
+   "KDXL"
+  ],
+  "ins": [
+   "PRef(KC)"
+  ],
+  "az": "骈叉线·虚实准线",
+  "ae": "Directrices",
+  "ez": "[out 0] 是曲线 [in 0] 的准线",
+  "ee": "[out 0] is the directrix DuCrossLine of conic [in 0]",
+  "eval": "|args| one(GeoObject::DXLine(conic(args, 0).conic_directrices()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 810,
+    "sig": "pub fn conic_directrices(&self) -> DXLine",
+    "body": "pub fn conic_directrices(&self) -> DXLine {\n        let (d1, d2) = self.conic_foci_pair();\n        DXLine::new(\n            XLine::new(self.polar(&d1.p()), self.polar(&d1.q())),\n            XLine::new(self.polar(&d2.p()), self.polar(&d2.q())),\n        )\n    }"
+   }
+  ]
+ },
+ "dx_cross_qd": {
+  "outs": [
+   "KDXL"
+  ],
+  "ins": [
+   "PRef(KQ)"
+  ],
+  "az": "骈叉线·合点的骈交叉直线",
+  "ae": "DuCrossLine",
+  "ez": "[out 0] 是合点 [in 0] 的骈交叉直线",
+  "ee": "[out 0] is the DuCrossLine of QuDot [in 0]",
+  "eval": "|args| one(GeoObject::DXLine(qdot(args, 0).dxl()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/q_dot.rs",
+    "line": 108,
+    "sig": "pub fn dxl(&self) -> DXLine",
+    "body": "pub fn dxl(&self) -> DXLine {\n        DXLine::new(\n            XLine::from_d4(self.p, self.n, self.m, self.q),\n            XLine::from_d4(self.p, self.m, self.n, self.q),\n        )\n    }"
+   }
+  ]
+ },
+ "dx_polar_c_qd": {
+  "outs": [
+   "KDXL"
+  ],
+  "ins": [
+   "PRef(KC)",
+   "PRef(KQ)"
+  ],
+  "az": "骈叉线·合点极线",
+  "ae": "Polars of QuDot",
+  "ez": "[out 0] 是合点 [in 1] 的两个骈点分别关于曲线 [in 0] 的极线构成的骈叉线",
+  "ee": "[out 0] is the polar DuCrossLine of QuDot [in 1] with respect to conic [in 0]",
+  "eval": "|args| {\n            let q = qdot(args, 1);\n            let c = conic(args, 0);\n            one(GeoObject::DXLine(DXLine::new(\n                q.ddot_1().polar(c),\n                q.ddot_2().polar(c),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/q_dot.rs",
+    "line": 53,
+    "sig": "pub fn ddot_1(&self) -> Ddot",
+    "body": "pub fn ddot_1(&self) -> Ddot {\n        Ddot::new(self.p, self.q)\n    }"
+   },
+   {
+    "path": "src/pakoo_forest/geo/q_dot.rs",
+    "line": 58,
+    "sig": "pub fn ddot_2(&self) -> Ddot",
+    "body": "pub fn ddot_2(&self) -> Ddot {\n        Ddot::new(self.m, self.n)\n    }"
+   },
+   {
+    "path": "src/pakoo_forest/geo/d_dot/d_dot.rs",
+    "line": 93,
+    "sig": "pub fn polar(&self, c: Conic) -> XLine",
+    "body": "pub fn polar(&self, c: Conic) -> XLine {\n        XLine::new(c.polar(&self.p), c.polar(&self.q))\n    }"
+   }
+  ]
+ },
+ "qd_polar_dx_c": {
+  "outs": [
+   "KQ"
+  ],
+  "ins": [
+   "PRef(KDXL)",
+   "PRef(KC)"
+  ],
+  "az": "合点·骈叉线极点",
+  "ae": "Poles of DuCrossLine",
+  "ez": "[out 0] 是骈叉线 [in 0] 的两条交叉直线分别关于曲线 [in 1] 的极点构成的合点",
+  "ee": "[out 0] is the pole QuDot of DuCrossLine [in 0] with respect to conic [in 1]",
+  "eval": "|args| {\n            let dx = dxline(args, 0);\n            let c = conic(args, 1);\n            one(GeoObject::Qdot(Qdot::from_ddot2(\n                dx.xlm().polar_points(c),\n                dx.xln().polar_points(c),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/d_x_line.rs",
+    "line": 23,
+    "sig": "pub const fn xlm(&self) -> XLine",
+    "body": "pub const fn xlm(&self) -> XLine {\n        self.xlm\n    }"
+   },
+   {
+    "path": "src/pakoo_forest/geo/d_x_line.rs",
+    "line": 28,
+    "sig": "pub const fn xln(&self) -> XLine",
+    "body": "pub const fn xln(&self) -> XLine {\n        self.xln\n    }"
+   },
+   {
+    "path": "src/pakoo_forest/geo/x_line.rs",
+    "line": 73,
+    "sig": "pub fn polar_points(&self, c: Conic) -> Ddot",
+    "body": "pub fn polar_points(&self, c: Conic) -> Ddot {\n        Ddot::new(c.pole(&self.lm), c.pole(&self.ln))\n    }"
+   },
+   {
+    "path": "src/pakoo_forest/geo/q_dot.rs",
+    "line": 42,
+    "sig": "pub const fn from_ddot2(ddot_1: Ddot, ddot_2: Ddot) -> Qdot",
+    "body": "pub const fn from_ddot2(ddot_1: Ddot, ddot_2: Ddot) -> Qdot {\n        Qdot {\n            p: ddot_1.p(),\n            q: ddot_1.q(),\n            m: ddot_2.p(),\n            n: ddot_2.q(),\n        }\n    }"
+   }
+  ]
+ },
+ "td_d_d_d": {
+  "outs": [
+   "KTD"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KD)",
+   "PRef(KD)"
+  ],
+  "az": "汆点·三点",
+  "ae": "TriDot from 3 points",
+  "ez": "[out 0] 是由点 [in 0]、[in 1]、[in 2] 组成的汆点",
+  "ee": "[out 0] is the TriDot formed by points [in 0], [in 1] and [in 2]",
+  "eval": "|args| {\n            one(GeoObject::Tdot(Tdot::new(\n                dot(args, 0),\n                dot(args, 1),\n                dot(args, 2),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 55,
+    "sig": "pub const fn new(p_: Dot, q_: Dot, r_: Dot) -> Tdot",
+    "body": "pub const fn new(p_: Dot, q_: Dot, r_: Dot) -> Tdot {\n        Tdot {\n            p: p_,\n            q: q_,\n            r: r_,\n        }\n    }"
+   }
+  ]
+ },
+ "tl_l_l_l": {
+  "outs": [
+   "KTL"
+  ],
+  "ins": [
+   "PRef(KL)",
+   "PRef(KL)",
+   "PRef(KL)"
+  ],
+  "az": "汆线·三线",
+  "ae": "TriLine from 3 lines",
+  "ez": "[out 0] 是由直线 [in 0]、[in 1]、[in 2] 组成的汆线",
+  "ee": "[out 0] is the TriLine formed by lines [in 0], [in 1] and [in 2]",
+  "eval": "|args| {\n            one(GeoObject::TLine(TLine::new(\n                line(args, 0),\n                line(args, 1),\n                line(args, 2),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_line/t_line.rs",
+    "line": 29,
+    "sig": "pub const fn new(l_: Line, m_: Line, n_: Line) -> TLine",
+    "body": "pub const fn new(l_: Line, m_: Line, n_: Line) -> TLine {\n        TLine {\n            l: l_,\n            m: m_,\n            n: n_,\n        }\n    }"
+   }
+  ]
+ },
+ "d_d_d_td": {
+  "outs": [
+   "KD",
+   "KD",
+   "KD"
+  ],
+  "ins": [
+   "PRef(KTD)"
+  ],
+  "az": "汆点·三顶点",
+  "ae": "Vertices of TriDot",
+  "ez": "[out 0]、[out 1]、[out 2] 是汆点 [in 0] 的三个顶点",
+  "ee": "[out 0], [out 1] and [out 2] are the vertices of TriDot [in 0]",
+  "eval": "|args| {\n            let [p, q, r] = tdot(args, 0).dots();\n            vec![GeoObject::Dot(p), GeoObject::Dot(q), GeoObject::Dot(r)]\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 80,
+    "sig": "pub const fn dots(&self) -> [Dot; 3]",
+    "body": "pub const fn dots(&self) -> [Dot; 3] {\n        [self.p, self.q, self.r]\n    }"
+   }
+  ]
+ },
+ "l_l_l_tl": {
+  "outs": [
+   "KL",
+   "KL",
+   "KL"
+  ],
+  "ins": [
+   "PRef(KTL)"
+  ],
+  "az": "汆线·三边",
+  "ae": "Sides of TriLine",
+  "ez": "[out 0]、[out 1]、[out 2] 是汆线 [in 0] 的三条边",
+  "ee": "[out 0], [out 1] and [out 2] are the sides of TriLine [in 0]",
+  "eval": "|args| {\n            let [l, m, n] = tline(args, 0).lines();\n            vec![GeoObject::Line(l), GeoObject::Line(m), GeoObject::Line(n)]\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_line/t_line.rs",
+    "line": 54,
+    "sig": "pub const fn lines(&self) -> [Line; 3]",
+    "body": "pub const fn lines(&self) -> [Line; 3] {\n        [self.l, self.m, self.n]\n    }"
+   }
+  ]
+ },
+ "tl_sides_td": {
+  "outs": [
+   "KTL"
+  ],
+  "ins": [
+   "PRef(KTD)"
+  ],
+  "az": "汆线·三边",
+  "ae": "Sides of TriDot",
+  "ez": "[out 0] 是汆点 [in 0] 三边组成的汆线",
+  "ee": "[out 0] is the TriLine of sides of TriDot [in 0]",
+  "eval": "|args| one(GeoObject::TLine(tdot(args, 0).sides()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 86,
+    "sig": "pub fn sides(&self) -> TLine",
+    "body": "pub fn sides(&self) -> TLine {\n        TLine::new(self.p.join(self.q), self.q.join(self.r), self.r.join(self.p))\n    }"
+   }
+  ]
+ },
+ "td_vertices_tl": {
+  "outs": [
+   "KTD"
+  ],
+  "ins": [
+   "PRef(KTL)"
+  ],
+  "az": "汆点·三顶点",
+  "ae": "Vertices of TriLine",
+  "ez": "[out 0] 是汆线 [in 0] 三顶点组成的汆点",
+  "ee": "[out 0] is the TriDot of vertices of TriLine [in 0]",
+  "eval": "|args| one(GeoObject::Tdot(tline(args, 0).vertices()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_line/t_line.rs",
+    "line": 60,
+    "sig": "pub fn vertices(&self) -> Tdot",
+    "body": "pub fn vertices(&self) -> Tdot {\n        Tdot::new(\n            self.l.meet(self.m),\n            self.m.meet(self.n),\n            self.n.meet(self.l),\n        )\n    }"
+   }
+  ]
+ },
+ "d_centroid_td": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KTD)"
+  ],
+  "az": "汆点·重心",
+  "ae": "Centroid of TriDot",
+  "ez": "[out 0] 是汆点 [in 0] 的重心",
+  "ee": "[out 0] is the centroid of TriDot [in 0]",
+  "eval": "|args| one(GeoObject::Dot(tdot(args, 0).centroid()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 93,
+    "sig": "pub fn centroid(&self) -> Dot",
+    "body": "pub fn centroid(&self) -> Dot {\n        affine_combo(\n            [Complex::ONE, Complex::ONE, Complex::ONE],\n            [self.p, self.q, self.r],\n        )\n    }"
+   }
+  ]
+ },
+ "d_circumcenter_td": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KTD)"
+  ],
+  "az": "汆点·外心",
+  "ae": "Circumcenter of TriDot",
+  "ez": "[out 0] 是汆点 [in 0] 的外心",
+  "ee": "[out 0] is the circumcenter of TriDot [in 0]",
+  "eval": "|args| one(GeoObject::Dot(tdot(args, 0).circumcenter()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 105,
+    "sig": "pub fn circumcenter(&self) -> Dot",
+    "body": "pub fn circumcenter(&self) -> Dot {\n        let ab = self.p.join(self.q);\n        let bc = self.q.join(self.r);\n        ab.perpendicular_through(&self.p.mid(&self.q))\n            .meet(bc.perpendicular_through(&self.q.mid(&self.r)))\n    }"
+   }
+  ]
+ },
+ "d_orthocenter_td": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KTD)"
+  ],
+  "az": "汆点·垂心",
+  "ae": "Orthocenter of TriDot",
+  "ez": "[out 0] 是汆点 [in 0] 的垂心",
+  "ee": "[out 0] is the orthocenter of TriDot [in 0]",
+  "eval": "|args| one(GeoObject::Dot(tdot(args, 0).orthocenter()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 117,
+    "sig": "pub fn orthocenter(&self) -> Dot",
+    "body": "pub fn orthocenter(&self) -> Dot {\n        let bc = self.q.join(self.r);\n        let ca = self.r.join(self.p);\n        bc.perpendicular_through(&self.p)\n            .meet(ca.perpendicular_through(&self.q))\n    }"
+   }
+  ]
+ },
+ "d_incenter_td": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KTD)"
+  ],
+  "az": "汆点·内心",
+  "ae": "Incenter of TriDot",
+  "ez": "[out 0] 是汆点 [in 0] 的内心",
+  "ee": "[out 0] is the incenter of TriDot [in 0]",
+  "eval": "|args| one(GeoObject::Dot(tdot(args, 0).incenter()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 130,
+    "sig": "pub fn incenter(&self) -> Dot",
+    "body": "pub fn incenter(&self) -> Dot {\n        let a = self.q.distance_complex(&self.r);\n        let b = self.r.distance_complex(&self.p);\n        let c = self.p.distance_complex(&self.q);\n        affine_combo([a, b, c], [self.p, self.q, self.r])\n    }"
+   }
+  ]
+ },
+ "c_circumcircle_td": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KTD)"
+  ],
+  "az": "汆点·外接圆",
+  "ae": "Circumcircle of TriDot",
+  "ez": "[out 0] 是汆点 [in 0] 的外接圆",
+  "ee": "[out 0] is the circumcircle of TriDot [in 0]",
+  "eval": "|args| one(GeoObject::Conic(tdot(args, 0).circumcircle()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 142,
+    "sig": "pub fn circumcircle(&self) -> Conic",
+    "body": "pub fn circumcircle(&self) -> Conic {\n        Conic::conic_from_5_dots(self.p, self.q, self.r, Dot::I, Dot::J)\n    }"
+   }
+  ]
+ },
+ "td_orthic_td": {
+  "outs": [
+   "KTD"
+  ],
+  "ins": [
+   "PRef(KTD)"
+  ],
+  "az": "汆点·垂足",
+  "ae": "Orthic triangle of TriDot",
+  "ez": "[out 0] 是汆点 [in 0] 三个顶点到对边的垂足组成的汆点",
+  "ee": "[out 0] is the orthic triangle (altitude feet) of TriDot [in 0]",
+  "eval": "|args| one(GeoObject::Tdot(tdot(args, 0).orthic()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 176,
+    "sig": "pub fn orthic(&self) -> Tdot",
+    "body": "pub fn orthic(&self) -> Tdot {\n        let [bc, ca, ab] = self.side_lines();\n        Tdot::new(\n            Self::foot(bc, &self.p),\n            Self::foot(ca, &self.q),\n            Self::foot(ab, &self.r),\n        )\n    }"
+   }
+  ]
+ },
+ "td_intouch_td": {
+  "outs": [
+   "KTD"
+  ],
+  "ins": [
+   "PRef(KTD)"
+  ],
+  "az": "汆点·内切点",
+  "ae": "Intouch triangle of TriDot",
+  "ez": "[out 0] 是汆点 [in 0] 的内切圆与三边的三个切点组成的汆点",
+  "ee": "[out 0] is the intouch triangle (incircle contact points) of TriDot [in 0]",
+  "eval": "|args| one(GeoObject::Tdot(tdot(args, 0).intouch()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 188,
+    "sig": "pub fn intouch(&self) -> Tdot",
+    "body": "pub fn intouch(&self) -> Tdot {\n        self.pedal(&self.incenter())\n    }"
+   }
+  ]
+ },
+ "c_incircle_td": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KTD)"
+  ],
+  "az": "汆点·内切圆",
+  "ae": "Incircle of TriDot",
+  "ez": "[out 0] 是汆点 [in 0] 的内切圆",
+  "ee": "[out 0] is the incircle of TriDot [in 0]",
+  "eval": "|args| one(GeoObject::Conic(tdot(args, 0).incircle()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 198,
+    "sig": "pub fn incircle(&self) -> Conic",
+    "body": "pub fn incircle(&self) -> Conic {\n        let i = self.incenter();\n        let [bc, _, _] = self.side_lines();\n        Conic::circle_from_center_point(i, Self::foot(bc, &i))\n    }"
+   }
+  ]
+ },
+ "tc_excircles_td": {
+  "outs": [
+   "KTC"
+  ],
+  "ins": [
+   "PRef(KTD)"
+  ],
+  "az": "汆点·三旁切圆",
+  "ae": "Excircles of TriDot",
+  "ez": "[out 0] 是汆点 [in 0] 的三个旁切圆组成的汆圆",
+  "ee": "[out 0] is the TriCircle of the three excircles of TriDot [in 0]",
+  "eval": "|args| one(GeoObject::Tcir(tdot(args, 0).excircles()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 226,
+    "sig": "pub fn excircles(&self) -> Tcir",
+    "body": "pub fn excircles(&self) -> Tcir {\n        let ex = self.excenters();\n        let [bc, ca, ab] = self.side_lines();\n        Tcir::new(\n            Conic::circle_from_center_point(ex.p(), Self::foot(bc, &ex.p())),\n            Conic::circle_from_center_point(ex.q(), Self::foot(ca, &ex.q())),\n            Conic::circle_from_center_point(ex.r(), Self::foot(ab, &ex.r())),\n        )\n    }"
+   }
+  ]
+ },
+ "td_excenters_td": {
+  "outs": [
+   "KTD"
+  ],
+  "ins": [
+   "PRef(KTD)"
+  ],
+  "az": "汆点·旁心",
+  "ae": "Excenters of TriDot",
+  "ez": "[out 0] 是汆点 [in 0] 的三个旁心组成的汆点",
+  "ee": "[out 0] is the excentral triangle (three excenters) of TriDot [in 0]",
+  "eval": "|args| one(GeoObject::Tdot(tdot(args, 0).excenters()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 210,
+    "sig": "pub fn excenters(&self) -> Tdot",
+    "body": "pub fn excenters(&self) -> Tdot {\n        let a = self.q.distance_complex(&self.r);\n        let b = self.r.distance_complex(&self.p);\n        let c = self.p.distance_complex(&self.q);\n        Tdot::new(\n            affine_combo([-a, b, c], [self.p, self.q, self.r]),\n            affine_combo([a, -b, c], [self.p, self.q, self.r]),\n            affine_combo([a, b, -c], [self.p, self.q, self.r]),\n        )\n    }"
+   }
+  ]
+ },
+ "td_extouch_td": {
+  "outs": [
+   "KTD"
+  ],
+  "ins": [
+   "PRef(KTD)"
+  ],
+  "az": "汆点·旁切点",
+  "ae": "Extouch triangle of TriDot",
+  "ez": "[out 0] 是汆点 [in 0] 的三个旁切圆与对应边的切点组成的汆点",
+  "ee": "[out 0] is the extouch triangle (excircle contact points) of TriDot [in 0]",
+  "eval": "|args| one(GeoObject::Tdot(tdot(args, 0).extouch()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 239,
+    "sig": "pub fn extouch(&self) -> Tdot",
+    "body": "pub fn extouch(&self) -> Tdot {\n        let ex = self.excenters();\n        let [bc, ca, ab] = self.side_lines();\n        Tdot::new(\n            Self::foot(bc, &ex.p()),\n            Self::foot(ca, &ex.q()),\n            Self::foot(ab, &ex.r()),\n        )\n    }"
+   }
+  ]
+ },
+ "d_gergonne_td": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KTD)"
+  ],
+  "az": "汆点·热尔冈点",
+  "ae": "Gergonne point of TriDot",
+  "ez": "[out 0] 是汆点 [in 0] 的热尔冈点",
+  "ee": "[out 0] is the Gergonne point of TriDot [in 0]",
+  "eval": "|args| one(GeoObject::Dot(tdot(args, 0).gergonne()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 253,
+    "sig": "pub fn gergonne(&self) -> Dot",
+    "body": "pub fn gergonne(&self) -> Dot {\n        let touch = self.intouch().dots();\n        self.p\n            .join(touch[0])\n            .meet(self.q.join(touch[1]))\n    }"
+   }
+  ]
+ },
+ "d_nagel_td": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KTD)"
+  ],
+  "az": "汆点·奈格尔点",
+  "ae": "Nagel point of TriDot",
+  "ez": "[out 0] 是汆点 [in 0] 的奈格尔点",
+  "ee": "[out 0] is the Nagel point of TriDot [in 0]",
+  "eval": "|args| one(GeoObject::Dot(tdot(args, 0).nagel()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 264,
+    "sig": "pub fn nagel(&self) -> Dot",
+    "body": "pub fn nagel(&self) -> Dot {\n        let touch = self.extouch().dots();\n        self.p\n            .join(touch[0])\n            .meet(self.q.join(touch[1]))\n    }"
+   }
+  ]
+ },
+ "td_medial_td": {
+  "outs": [
+   "KTD"
+  ],
+  "ins": [
+   "PRef(KTD)"
+  ],
+  "az": "汆点·中点",
+  "ae": "Medial triangle of TriDot",
+  "ez": "[out 0] 是汆点 [in 0] 三边中点组成的汆点",
+  "ee": "[out 0] is the medial triangle (side midpoints) of TriDot [in 0]",
+  "eval": "|args| one(GeoObject::Tdot(tdot(args, 0).medial()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 274,
+    "sig": "pub fn medial(&self) -> Tdot",
+    "body": "pub fn medial(&self) -> Tdot {\n        Tdot::new(\n            self.q.mid(&self.r),\n            self.r.mid(&self.p),\n            self.p.mid(&self.q),\n        )\n    }"
+   }
+  ]
+ },
+ "c_ninepoint_td": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KTD)"
+  ],
+  "az": "汆点·九点圆",
+  "ae": "Nine-point circle of TriDot",
+  "ez": "[out 0] 是汆点 [in 0] 的九点圆",
+  "ee": "[out 0] is the nine-point circle of TriDot [in 0]",
+  "eval": "|args| one(GeoObject::Conic(tdot(args, 0).ninepoint_circle()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 285,
+    "sig": "pub fn ninepoint_circle(&self) -> Conic",
+    "body": "pub fn ninepoint_circle(&self) -> Conic {\n        self.medial().circumcircle()\n    }"
+   }
+  ]
+ },
+ "d_ninecenter_td": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KTD)"
+  ],
+  "az": "汆点·九点圆心",
+  "ae": "Nine-point center of TriDot",
+  "ez": "[out 0] 是汆点 [in 0] 的九点圆心",
+  "ee": "[out 0] is the nine-point center of TriDot [in 0]",
+  "eval": "|args| one(GeoObject::Dot(tdot(args, 0).ninepoint_center()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 292,
+    "sig": "pub fn ninepoint_center(&self) -> Dot",
+    "body": "pub fn ninepoint_center(&self) -> Dot {\n        self.circumcenter().mid(&self.orthocenter())\n    }"
+   }
+  ]
+ },
+ "l_euler_td": {
+  "outs": [
+   "KL"
+  ],
+  "ins": [
+   "PRef(KTD)"
+  ],
+  "az": "汆点·欧拉线",
+  "ae": "Euler line of TriDot",
+  "ez": "[out 0] 是汆点 [in 0] 的欧拉线",
+  "ee": "[out 0] is the Euler line of TriDot [in 0]",
+  "eval": "|args| one(GeoObject::Line(tdot(args, 0).euler_line()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_dot/t_dot.rs",
+    "line": 299,
+    "sig": "pub fn euler_line(&self) -> Line",
+    "body": "pub fn euler_line(&self) -> Line {\n        self.circumcenter().join(self.orthocenter())\n    }"
+   }
+  ]
+ },
+ "td_centers_tc": {
+  "outs": [
+   "KTD"
+  ],
+  "ins": [
+   "PRef(KTC)"
+  ],
+  "az": "汆圆·三圆心",
+  "ae": "Centers of TriCircle",
+  "ez": "[out 0] 是汆圆 [in 0] 三个圆的圆心组成的汆点",
+  "ee": "[out 0] is the TriDot of the three circle centers of TriCircle [in 0]",
+  "eval": "|args| one(GeoObject::Tdot(tcir(args, 0).centers()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_cir/t_cir.rs",
+    "line": 61,
+    "sig": "pub fn centers(&self) -> Tdot",
+    "body": "pub fn centers(&self) -> Tdot {\n        Tdot::new(\n            self.c1.circle_center(),\n            self.c2.circle_center(),\n            self.c3.circle_center(),\n        )\n    }"
+   }
+  ]
+ },
+ "d_radcenter_tc": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KTC)"
+  ],
+  "az": "汆圆·根心",
+  "ae": "Radical center of TriCircle",
+  "ez": "[out 0] 是汆圆 [in 0] 三个圆的根心",
+  "ee": "[out 0] is the radical center of the three circles of TriCircle [in 0]",
+  "eval": "|args| one(GeoObject::Dot(tcir(args, 0).radical_center()))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_cir/t_cir.rs",
+    "line": 83,
+    "sig": "pub fn radical_center(&self) -> Dot",
+    "body": "pub fn radical_center(&self) -> Dot {\n        self.c1\n            .circle_radical_center(&self.c2, &self.c3)\n    }"
+   }
+  ]
+ },
+ "tc_c_c_c": {
+  "outs": [
+   "KTC"
+  ],
+  "ins": [
+   "PRef(KC)",
+   "PRef(KC)",
+   "PRef(KC)"
+  ],
+  "az": "汆圆·三圆",
+  "ae": "TriCircle from 3 conics",
+  "ez": "[out 0] 是由三个圆锥曲线 [in 0]、[in 1]、[in 2] 组成的汆圆（按广义圆使用）",
+  "ee": "[out 0] is the TriCircle of conics [in 0], [in 1] and [in 2] (treated as generalized circles)",
+  "eval": "|args| {\n            one(GeoObject::Tcir(Tcir::new(\n                conic(args, 0),\n                conic(args, 1),\n                conic(args, 2),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_cir/t_cir.rs",
+    "line": 26,
+    "sig": "pub const fn new(c1_: Conic, c2_: Conic, c3_: Conic) -> Tcir",
+    "body": "pub const fn new(c1_: Conic, c2_: Conic, c3_: Conic) -> Tcir {\n        Tcir {\n            c1: c1_,\n            c2: c2_,\n            c3: c3_,\n        }\n    }"
+   }
+  ]
+ },
+ "c_c_c_tc": {
+  "outs": [
+   "KC",
+   "KC",
+   "KC"
+  ],
+  "ins": [
+   "PRef(KTC)"
+  ],
+  "az": "汆圆·三圆",
+  "ae": "Circles of TriCircle",
+  "ez": "[out 0]、[out 1]、[out 2] 是汆圆 [in 0] 的三个圆",
+  "ee": "[out 0], [out 1] and [out 2] are the three circles of TriCircle [in 0]",
+  "eval": "|args| {\n            let [c1, c2, c3] = tcir(args, 0).circles();\n            vec![\n                GeoObject::Conic(c1),\n                GeoObject::Conic(c2),\n                GeoObject::Conic(c3),\n            ]\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/t_cir/t_cir.rs",
+    "line": 51,
+    "sig": "pub const fn circles(&self) -> [Conic; 3]",
+    "body": "pub const fn circles(&self) -> [Conic; 3] {\n        [self.c1, self.c2, self.c3]\n    }"
+   }
+  ]
+ },
+ "d_d_ins_c_l": {
+  "outs": [
+   "KD",
+   "KD"
+  ],
+  "ins": [
+   "PRef(KC)",
+   "PRef(KL)"
+  ],
+  "az": "交点·两点",
+  "ae": "Intersection points",
+  "ez": "[out 0]、[out 1] 是曲线 [in 0] 与直线 [in 1] 的交点",
+  "ee": "[out 0] and [out 1] are the intersections of conic [in 0] and line [in 1]",
+  "eval": "|args| {\n            let dd = conic(args, 0).intersect_line(&line(args, 1));\n            vec![GeoObject::Dot(dd.p()), GeoObject::Dot(dd.q())]\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic.rs",
+    "line": 361,
+    "sig": "pub fn intersect_line(&self, l: &Line) -> Ddot",
+    "body": "pub fn intersect_line(&self, l: &Line) -> Ddot {\n        let zero = Ddot::from_vec3cs(Vec3C::ZERO, Vec3C::ZERO);\n        let qn = match self.normalize() {\n            Some(n) => n,\n            None => return zero,\n        };\n        let ln = match l.normalize() {\n            Some(n) => n,\n            None => return zero,\n        };\n\n        let lv = Vec3C::from_array(ln.to_array());\n        let lx = Mat3C::from_cross(lv);\n        // [l]×ᵀ = -[l]×，故 B = [l]×ᵀ · Q · [l]× 对称且满足 B·l = 0\n        let b = lx.transpose().mul(&qn.q).mul(&lx);\n\n        // 选取模长最大的分量 k，避免除零（包括迷向直线 a²+b²+c²=0 情形）\n        let mut k = 0usize;\n        let mut max_l = lv.v[0].abs();\n        for i in 1..3 {\n            let a = lv.v[i].abs();\n            if a > max_l {\n                max_l = a;\n                k = i;\n            }\n        }\n        if max_l == 0.0 || !max_l.is_finite() {\n            return zero;\n        }\n\n        let alpha = (-b.cofactor(k, k)).sqrt() / lv.v[k];\n        let m = b.add(&lx.mul_complex(alpha));\n\n        // 从秩-1 矩阵 M = x1·x2ᵀ 中选取最大模长元，其对应列/行必非零\n        let mut r_max = 0usize;\n        let mut c_max = 0usize;\n        let mut max_m = 0.0f64;\n        for r in 0..3 {\n            for c in 0..3 {\n                let a = m.m[r][c].abs();\n                if a > max_m {\n                    max_m = a;\n                    r_max = r;\n                    c_max = c;\n                }\n            }\n        }\n        if max_m == 0.0 || !max_m.is_finite() {\n            return zero;\n        }\n\n        let x1 = m.col_vec(c_max).normalize().unwrap_or(Vec3C::ZERO);\n        let x2 = m\n            .row_cov(r_max)\n            .transpose()\n            .normalize()\n            .unwrap_or(Vec3C::ZERO);\n        Ddot::from_vec3cs(x1, x2)\n    }"
+   },
+   {
+    "path": "src/pakoo_forest/geo/d_dot/d_dot.rs",
+    "line": 43,
+    "sig": "pub const fn p(&self) -> Dot",
+    "body": "pub const fn p(&self) -> Dot {\n        self.p\n    }"
+   },
+   {
+    "path": "src/pakoo_forest/geo/d_dot/d_dot.rs",
+    "line": 48,
+    "sig": "pub const fn q(&self) -> Dot",
+    "body": "pub const fn q(&self) -> Dot {\n        self.q\n    }"
+   }
+  ]
+ },
+ "d_d_dissoc_dd": {
+  "outs": [
+   "KD",
+   "KD"
+  ],
+  "ins": [
+   "PRef(KDD)"
+  ],
+  "az": "骈点解构",
+  "ae": "Dissociate DuDot",
+  "ez": "[out 0]、[out 1] 是骈点 [in 0] 的两个分点",
+  "ee": "[out 0] and [out 1] are the two dots of DuDot [in 0]",
+  "eval": "|args| {\n            let (p, q) = ddot(args, 0).dissoc();\n            vec![GeoObject::Dot(p), GeoObject::Dot(q)]\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/d_dot/d_dot.rs",
+    "line": 99,
+    "sig": "pub const fn dissoc(&self) -> (Dot, Dot)",
+    "body": "pub const fn dissoc(&self) -> (Dot, Dot) {\n        (self.p, self.q)\n    }"
+   }
+  ]
+ },
+ "l_l_dissoc_x": {
+  "outs": [
+   "KL",
+   "KL"
+  ],
+  "ins": [
+   "PRef(KXL)"
+  ],
+  "az": "叉线解构",
+  "ae": "Dissociate CrossLine",
+  "ez": "[out 0]、[out 1] 是叉线 [in 0] 的两条直线",
+  "ee": "[out 0] and [out 1] are the two lines of CrossLine [in 0]",
+  "eval": "|args| {\n            let (lm, ln) = xline(args, 0).dissoc();\n            vec![GeoObject::Line(lm), GeoObject::Line(ln)]\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/x_line.rs",
+    "line": 90,
+    "sig": "pub const fn dissoc(&self) -> (Line, Line)",
+    "body": "pub const fn dissoc(&self) -> (Line, Line) {\n        (self.lm, self.ln)\n    }"
+   }
+  ]
+ },
+ "d_invert_d_c": {
+  "outs": [
+   "KD"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KC)"
+  ],
+  "az": "反演点",
+  "ae": "Invert point",
+  "ez": "[out 0] 是点 [in 0] 关于圆 [in 1] 的反演点",
+  "ee": "[out 0] is the inverse of point [in 0] with respect to circle [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Dot(\n                conic(args, 1).circle_invert_dot(&dot(args, 0)),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_as_circle.rs",
+    "line": 299,
+    "sig": "pub fn circle_invert_dot(&self, p: &Dot) -> Dot",
+    "body": "pub fn circle_invert_dot(&self, p: &Dot) -> Dot {\n        let q0 = self.normalize().unwrap_or(*self);\n        let pn = p.normalize().unwrap_or(*p);\n        let (a0, d0, e0, f0) = (q0.a(), q0.d(), q0.e(), q0.f());\n        let (x, y, z) = (pn.x(), pn.y(), pn.z());\n        let k0 = d0 * d0 + e0 * e0 - a0 * f0;\n\n        let out = if a0.is_zero() {\n            // 广义直线退化：反射公式\n            let p_q_p = d0 * x * z.mul_f64(2.0) + e0 * y * z.mul_f64(2.0) + f0 * z * z;\n            Dot::new(k0 * z * x - d0 * p_q_p, k0 * z * y - e0 * p_q_p, k0 * z * z)\n        } else {\n            let dx = a0 * x + d0 * z;\n            let dy = a0 * y + e0 * z;\n            let n2 = dx * dx + dy * dy;\n            Dot::new(k0 * z * dx - d0 * n2, k0 * z * dy - e0 * n2, a0 * n2)\n        };\n        out.normalize().unwrap_or(out)\n    }"
+   }
+  ]
+ },
+ "c_ellip_fp_d_dd": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KDD)"
+  ],
+  "az": "椭圆·骈焦点+点",
+  "ae": "Ellipse by foci pair & point",
+  "ez": "[out 0] 是以骈点 [in 1] 为焦点、过 [in 0] 的椭圆",
+  "ee": "[out 0] is the ellipse with DuDot [in 1] as foci through [in 0]",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::conic_from_foci_point_ellipse(\n                ddot(args, 1),\n                dot(args, 0),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 560,
+    "sig": "pub fn conic_from_foci_point_ellipse(foci: Ddot, p: Dot) -> Conic",
+    "body": "pub fn conic_from_foci_point_ellipse(foci: Ddot, p: Dot) -> Conic {\n        Conic::conic_from_2_foci_point_ellipse(foci.p(), foci.q(), p)\n    }"
+   }
+  ]
+ },
+ "c_hyper_fp_d_dd": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KDD)"
+  ],
+  "az": "双曲线·骈焦点+点",
+  "ae": "Hyperbola by foci pair & point",
+  "ez": "[out 0] 是以骈点 [in 1] 为焦点、过 [in 0] 的双曲线",
+  "ee": "[out 0] is the hyperbola with DuDot [in 1] as foci through [in 0]",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::conic_from_foci_point_hyperbola(\n                ddot(args, 1),\n                dot(args, 0),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 567,
+    "sig": "pub fn conic_from_foci_point_hyperbola(foci: Ddot, p: Dot) -> Conic",
+    "body": "pub fn conic_from_foci_point_hyperbola(foci: Ddot, p: Dot) -> Conic {\n        Conic::conic_from_2_foci_point_hyperbola(foci.p(), foci.q(), p)\n    }"
+   }
+  ]
+ },
+ "c_hyper_ad_d_x": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KD)",
+   "PRef(KXL)"
+  ],
+  "az": "双曲线·渐近线+点",
+  "ae": "Hyperbola by asymptotes & point",
+  "ez": "[out 0] 是以 [in 1] 为渐近线、过 [in 0] 的双曲线",
+  "ee": "[out 0] is the hyperbola with asymptotes [in 1] through [in 0]",
+  "eval": "|args| {\n            one(GeoObject::Conic(Conic::conic_from_asymptotes_dot(\n                xline(args, 1),\n                dot(args, 0),\n            )))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 597,
+    "sig": "pub fn conic_from_asymptotes_dot(asy: XLine, p: Dot) -> Conic",
+    "body": "pub fn conic_from_asymptotes_dot(asy: XLine, p: Dot) -> Conic {\n        let q_asy = asy.as_conic();\n        let q_asy = q_asy.normalize().unwrap_or(q_asy);\n        let pn = p.normalize().unwrap_or(p);\n        let pz2 = pn.z() * pn.z();\n        let eval = q_asy.evaluate(&pn);\n        let out = Conic {\n            q: q_asy.q.mul_complex(pz2).sub(&L_INF_SQR.mul_complex(eval)),\n        };\n        out.normalize().unwrap_or(out)\n    }"
+   }
+  ]
+ },
+ "l_par_l_d": {
+  "outs": [
+   "KL"
+  ],
+  "ins": [
+   "PRef(KL)",
+   "PRef(KD)"
+  ],
+  "az": "过点平行线",
+  "ae": "Parallel line through point",
+  "ez": "[out 0] 是过点 [in 1] 且平行于直线 [in 0] 的直线",
+  "ee": "[out 0] is the line through point [in 1] parallel to line [in 0]",
+  "eval": "|args| {\n            one(GeoObject::Line(\n                line(args, 0).parallel_through(&dot(args, 1)),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/line/line.rs",
+    "line": 228,
+    "sig": "pub fn parallel_through(&self, p: &Dot) -> Line",
+    "body": "pub fn parallel_through(&self, p: &Dot) -> Line {\n        p.join(self.inf_point())\n    }"
+   }
+  ]
+ },
+ "l_perp_l_d": {
+  "outs": [
+   "KL"
+  ],
+  "ins": [
+   "PRef(KL)",
+   "PRef(KD)"
+  ],
+  "az": "过点垂线",
+  "ae": "Perpendicular line through point",
+  "ez": "[out 0] 是过点 [in 1] 且垂直于直线 [in 0] 的直线",
+  "ee": "[out 0] is the line through point [in 1] perpendicular to line [in 0]",
+  "eval": "|args| {\n            one(GeoObject::Line(\n                line(args, 0).perpendicular_through(&dot(args, 1)),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/line/line.rs",
+    "line": 239,
+    "sig": "pub fn perpendicular_through(&self, p: &Dot) -> Line",
+    "body": "pub fn perpendicular_through(&self, p: &Dot) -> Line {\n        p.join(Dot::new(self.x(), self.y(), Complex::ZERO))\n    }"
+   }
+  ]
+ },
+ "l_conjdiam_l_c": {
+  "outs": [
+   "KL"
+  ],
+  "ins": [
+   "PRef(KL)",
+   "PRef(KC)"
+  ],
+  "az": "共轭直径",
+  "ae": "Conjugate diameter",
+  "ez": "[out 0] 是直线 [in 0] 关于曲线 [in 1] 的共轭直径",
+  "ee": "[out 0] is the conjugate diameter of line [in 0] with respect to conic [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Line(\n                conic(args, 1).conic_conjugate_diameter(&line(args, 0)),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_metric.rs",
+    "line": 663,
+    "sig": "pub fn conic_conjugate_diameter(&self, l: &Line) -> Line",
+    "body": "pub fn conic_conjugate_diameter(&self, l: &Line) -> Line {\n        self.polar(&l.inf_point())\n    }"
+   }
+  ]
+ },
+ "c_invert_l_c": {
+  "outs": [
+   "KC"
+  ],
+  "ins": [
+   "PRef(KL)",
+   "PRef(KC)"
+  ],
+  "az": "反演直线",
+  "ae": "Invert line",
+  "ez": "[out 0] 是直线 [in 0] 关于圆 [in 1] 的反演",
+  "ee": "[out 0] is the inversion of line [in 0] with respect to circle [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Conic(\n                conic(args, 1).circle_invert_line(&line(args, 0)),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_as_circle.rs",
+    "line": 352,
+    "sig": "pub fn circle_invert_line(&self, l: &Line) -> Conic",
+    "body": "pub fn circle_invert_line(&self, l: &Line) -> Conic {\n        self.circle_invert_conic_as_circle(&Conic::line_as_generalized_circle(l))\n    }"
+   },
+   {
+    "path": "src/pakoo_forest/geo/conic/conic_as_circle.rs",
+    "line": 328,
+    "sig": "pub fn circle_invert_conic_as_circle(&self, target: &Conic) -> Conic",
+    "body": "pub fn circle_invert_conic_as_circle(&self, target: &Conic) -> Conic {\n        let q0 = self.normalize().unwrap_or(*self);\n        let qt = target.normalize().unwrap_or(*target);\n        let (a0, d0, e0, f0) = (q0.a(), q0.d(), q0.e(), q0.f());\n        let (a, d, e, f) = (qt.a(), qt.d(), qt.e(), qt.f());\n\n        let s0 = d0 * d0 + e0 * e0;\n        let k0 = s0 - a0 * f0;\n        let t = d0 * d + e0 * e;\n\n        let a_out = s0 * a - a0 * t.mul_f64(2.0) + a0 * a0 * f;\n        let d_out =\n            f0 * d0 * a + (k0 - d0 * d0.mul_f64(2.0)) * d - d0 * e0 * e.mul_f64(2.0) + a0 * d0 * f;\n        let e_out =\n            f0 * e0 * a - d0 * e0 * d.mul_f64(2.0) + (k0 - e0 * e0.mul_f64(2.0)) * e + a0 * e0 * f;\n        let f_out = f0 * f0 * a - f0 * t.mul_f64(2.0) + s0 * f;\n\n        let out = Conic::new(a_out, Complex::ZERO, a_out, d_out, e_out, f_out);\n        out.normalize().unwrap_or(out)\n    }"
+   }
+  ]
+ },
+ "dd_ins_l_c": {
+  "outs": [
+   "KDD"
+  ],
+  "ins": [
+   "PRef(KL)",
+   "PRef(KC)"
+  ],
+  "az": "曲线与直线交骈点",
+  "ae": "Conic-line intersections",
+  "ez": "[out 0] 是直线 [in 0] 与曲线 [in 1] 的交点",
+  "ee": "[out 0] is an intersection of line [in 0] and conic [in 1]",
+  "eval": "|args| {\n            one(GeoObject::Ddot(\n                conic(args, 1).intersect_line(&line(args, 0)),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic.rs",
+    "line": 361,
+    "sig": "pub fn intersect_line(&self, l: &Line) -> Ddot",
+    "body": "pub fn intersect_line(&self, l: &Line) -> Ddot {\n        let zero = Ddot::from_vec3cs(Vec3C::ZERO, Vec3C::ZERO);\n        let qn = match self.normalize() {\n            Some(n) => n,\n            None => return zero,\n        };\n        let ln = match l.normalize() {\n            Some(n) => n,\n            None => return zero,\n        };\n\n        let lv = Vec3C::from_array(ln.to_array());\n        let lx = Mat3C::from_cross(lv);\n        // [l]×ᵀ = -[l]×，故 B = [l]×ᵀ · Q · [l]× 对称且满足 B·l = 0\n        let b = lx.transpose().mul(&qn.q).mul(&lx);\n\n        // 选取模长最大的分量 k，避免除零（包括迷向直线 a²+b²+c²=0 情形）\n        let mut k = 0usize;\n        let mut max_l = lv.v[0].abs();\n        for i in 1..3 {\n            let a = lv.v[i].abs();\n            if a > max_l {\n                max_l = a;\n                k = i;\n            }\n        }\n        if max_l == 0.0 || !max_l.is_finite() {\n            return zero;\n        }\n\n        let alpha = (-b.cofactor(k, k)).sqrt() / lv.v[k];\n        let m = b.add(&lx.mul_complex(alpha));\n\n        // 从秩-1 矩阵 M = x1·x2ᵀ 中选取最大模长元，其对应列/行必非零\n        let mut r_max = 0usize;\n        let mut c_max = 0usize;\n        let mut max_m = 0.0f64;\n        for r in 0..3 {\n            for c in 0..3 {\n                let a = m.m[r][c].abs();\n                if a > max_m {\n                    max_m = a;\n                    r_max = r;\n                    c_max = c;\n                }\n            }\n        }\n        if max_m == 0.0 || !max_m.is_finite() {\n            return zero;\n        }\n\n        let x1 = m.col_vec(c_max).normalize().unwrap_or(Vec3C::ZERO);\n        let x2 = m\n            .row_cov(r_max)\n            .transpose()\n            .normalize()\n            .unwrap_or(Vec3C::ZERO);\n        Ddot::from_vec3cs(x1, x2)\n    }"
+   }
+  ]
+ },
+ "d_d_ins_l_c": {
+  "outs": [
+   "KD",
+   "KD"
+  ],
+  "ins": [
+   "PRef(KL)",
+   "PRef(KC)"
+  ],
+  "az": "交点·两点",
+  "ae": "Intersection points",
+  "ez": "[out 0]、[out 1] 是直线 [in 0] 与曲线 [in 1] 的交点",
+  "ee": "[out 0] and [out 1] are the intersections of line [in 0] and conic [in 1]",
+  "eval": "|args| {\n            let dd = conic(args, 1).intersect_line(&line(args, 0));\n            vec![GeoObject::Dot(dd.p()), GeoObject::Dot(dd.q())]\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic.rs",
+    "line": 361,
+    "sig": "pub fn intersect_line(&self, l: &Line) -> Ddot",
+    "body": "pub fn intersect_line(&self, l: &Line) -> Ddot {\n        let zero = Ddot::from_vec3cs(Vec3C::ZERO, Vec3C::ZERO);\n        let qn = match self.normalize() {\n            Some(n) => n,\n            None => return zero,\n        };\n        let ln = match l.normalize() {\n            Some(n) => n,\n            None => return zero,\n        };\n\n        let lv = Vec3C::from_array(ln.to_array());\n        let lx = Mat3C::from_cross(lv);\n        // [l]×ᵀ = -[l]×，故 B = [l]×ᵀ · Q · [l]× 对称且满足 B·l = 0\n        let b = lx.transpose().mul(&qn.q).mul(&lx);\n\n        // 选取模长最大的分量 k，避免除零（包括迷向直线 a²+b²+c²=0 情形）\n        let mut k = 0usize;\n        let mut max_l = lv.v[0].abs();\n        for i in 1..3 {\n            let a = lv.v[i].abs();\n            if a > max_l {\n                max_l = a;\n                k = i;\n            }\n        }\n        if max_l == 0.0 || !max_l.is_finite() {\n            return zero;\n        }\n\n        let alpha = (-b.cofactor(k, k)).sqrt() / lv.v[k];\n        let m = b.add(&lx.mul_complex(alpha));\n\n        // 从秩-1 矩阵 M = x1·x2ᵀ 中选取最大模长元，其对应列/行必非零\n        let mut r_max = 0usize;\n        let mut c_max = 0usize;\n        let mut max_m = 0.0f64;\n        for r in 0..3 {\n            for c in 0..3 {\n                let a = m.m[r][c].abs();\n                if a > max_m {\n                    max_m = a;\n                    r_max = r;\n                    c_max = c;\n                }\n            }\n        }\n        if max_m == 0.0 || !max_m.is_finite() {\n            return zero;\n        }\n\n        let x1 = m.col_vec(c_max).normalize().unwrap_or(Vec3C::ZERO);\n        let x2 = m\n            .row_cov(r_max)\n            .transpose()\n            .normalize()\n            .unwrap_or(Vec3C::ZERO);\n        Ddot::from_vec3cs(x1, x2)\n    }"
+   },
+   {
+    "path": "src/pakoo_forest/geo/d_dot/d_dot.rs",
+    "line": 43,
+    "sig": "pub const fn p(&self) -> Dot",
+    "body": "pub const fn p(&self) -> Dot {\n        self.p\n    }"
+   },
+   {
+    "path": "src/pakoo_forest/geo/d_dot/d_dot.rs",
+    "line": 48,
+    "sig": "pub const fn q(&self) -> Dot",
+    "body": "pub const fn q(&self) -> Dot {\n        self.q\n    }"
+   }
+  ]
+ },
+ "l_polar_c_d": {
+  "outs": [
+   "KL"
+  ],
+  "ins": [
+   "PRef(KC)",
+   "PRef(KD)"
+  ],
+  "az": "极线",
+  "ae": "Polar",
+  "ez": "[out 0] 是点 [in 1] 关于曲线 [in 0] 的极线",
+  "ee": "[out 0] is the polar of point [in 1] with respect to conic [in 0]",
+  "eval": "|args| one(GeoObject::Line(conic(args, 0).polar(&dot(args, 1))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic.rs",
+    "line": 206,
+    "sig": "pub fn polar(&self, p: &Dot) -> Line",
+    "body": "pub fn polar(&self, p: &Dot) -> Line {\n        Line::from_cov3c(self.q.mul_vec(p.p).transpose())\n    }"
+   }
+  ]
+ },
+ "x_tangent_c_d": {
+  "outs": [
+   "KXL"
+  ],
+  "ins": [
+   "PRef(KC)",
+   "PRef(KD)"
+  ],
+  "az": "叉线·切线对",
+  "ae": "Tangent pair",
+  "ez": "[out 0] 是点 [in 1] 到曲线 [in 0] 的切线对",
+  "ee": "[out 0] is the tangent pair from point [in 1] to conic [in 0]",
+  "eval": "|args| one(GeoObject::XLine(conic(args, 0).tangents(&dot(args, 1))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/conic/conic.rs",
+    "line": 228,
+    "sig": "pub fn tangents(&self, p: &Dot) -> XLine",
+    "body": "pub fn tangents(&self, p: &Dot) -> XLine {\n        let zero_line = Line::from_cov3c(Cov3C::ZERO);\n        if !self.is_finite() || !p.is_finite() {\n            return XLine::new(zero_line, zero_line); // [zero_line, zero_line];\n        }\n        let pn = match p.p.normalize() {\n            Some(v) => v,\n            None => return XLine::new(zero_line, zero_line),\n        };\n        let qn = match self.normalize() {\n            Some(c) => c,\n            None => return XLine::new(zero_line, zero_line),\n        };\n        let q_dual = qn.q.adjugate();\n        if q_dual.is_zero() {\n            return XLine::new(zero_line, zero_line);\n        }\n\n        // 选取模长最小分量对应的标准基，构造过 pn 的 Hermite 正交单位直线束基 (u, v)\n        let mut min_k = 0usize;\n        if pn.v[1].abs() < pn.v[min_k].abs() {\n            min_k = 1;\n        }\n        if pn.v[2].abs() < pn.v[min_k].abs() {\n            min_k = 2;\n        }\n        let ek = match min_k {\n            0 => Vec3C::E0,\n            1 => Vec3C::E1,\n            _ => Vec3C::E2,\n        };\n        let u = match ek.cross(pn).normalize() {\n            Some(v) => v,\n            None => return XLine::new(zero_line, zero_line),\n        };\n        let v = match u.conj().cross(pn).normalize() {\n            Some(w) => w,\n            None => return XLine::new(zero_line, zero_line),\n        };\n\n        // 限制对偶二次型到过 pn 的直线束 l(α, β) = α·u + β·v\n        let qu = q_dual.mul_vec(u);\n        let qv = q_dual.mul_vec(v);\n        let a = u.transpose().dot(qu);\n        let b = u.transpose().dot(qv);\n        let c = v.transpose().dot(qv);\n\n        if a.is_zero() && b.is_zero() && c.is_zero() {\n            return XLine::new(zero_line, zero_line);\n        }\n\n        // 稳健求解齐次二次方程 A·α² + 2B·αβ + C·β² = 0\n        let disc = (b * b - a * c).sqrt();\n        let d_plus = b + disc;\n        let d_minus = b - disc;\n        let d = if d_plus.abs() >= d_minus.abs() {\n            d_plus\n        } else {\n            d_minus\n        };\n\n        let (a1, b1) = if a.is_zero() && d.is_zero() {\n            (Complex::ONE, Complex::ZERO)\n        } else {\n            (-d, a)\n        };\n        let (a2, b2) = if c.is_zero() && d.is_zero() {\n            (Complex::ZERO, Complex::ONE)\n        } else {\n            (-c, d)\n        };\n\n        let l1 = Line::from_cov3c(u.mul_complex(a1).add(v.mul_complex(b1)).transpose())\n            .normalize()\n            .unwrap_or(zero_line);\n        let l2 = Line::from_cov3c(u.mul_complex(a2).add(v.mul_complex(b2)).transpose())\n            .normalize()\n            .unwrap_or(zero_line);\n\n        XLine::new(l1, l2)\n    }"
+   }
+  ]
+ },
+ "x_polar_dd_c": {
+  "outs": [
+   "KXL"
+  ],
+  "ins": [
+   "PRef(KDD)",
+   "PRef(KC)"
+  ],
+  "az": "叉线·骈点极线",
+  "ae": "Polars of DuDot",
+  "ez": "[out 0] 是骈点 [in 0] 关于曲线 [in 1] 的极线",
+  "ee": "[out 0] is the polar pair of DuDot [in 0] with respect to conic [in 1]",
+  "eval": "|args| one(GeoObject::XLine(ddot(args, 0).polar(conic(args, 1))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/d_dot/d_dot.rs",
+    "line": 93,
+    "sig": "pub fn polar(&self, c: Conic) -> XLine",
+    "body": "pub fn polar(&self, c: Conic) -> XLine {\n        XLine::new(c.polar(&self.p), c.polar(&self.q))\n    }"
+   }
+  ]
+ },
+ "x_perp_dd_l": {
+  "outs": [
+   "KXL"
+  ],
+  "ins": [
+   "PRef(KDD)",
+   "PRef(KL)"
+  ],
+  "az": "叉线·骈点垂线",
+  "ae": "Perpendiculars through DuDot",
+  "ez": "[out 0] 是骈点 [in 0] 的两个分点分别作直线 [in 1] 的垂线组成的交叉直线",
+  "ee": "[out 0] is the CrossLine of the perpendiculars to line [in 1] through the two points of DuDot [in 0]",
+  "eval": "|args| {\n            one(GeoObject::XLine(\n                ddot(args, 0).perpendicular_lines(&line(args, 1)),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/d_dot/d_dot.rs",
+    "line": 74,
+    "sig": "pub fn perpendicular_lines(&self, l: &Line) -> XLine",
+    "body": "pub fn perpendicular_lines(&self, l: &Line) -> XLine {\n        XLine::new(\n            l.perpendicular_through(&self.p),\n            l.perpendicular_through(&self.q),\n        )\n    }"
+   }
+  ]
+ },
+ "x_par_dd_l": {
+  "outs": [
+   "KXL"
+  ],
+  "ins": [
+   "PRef(KDD)",
+   "PRef(KL)"
+  ],
+  "az": "叉线·骈点平行线",
+  "ae": "Parallels through DuDot",
+  "ez": "[out 0] 是骈点 [in 0] 的两个分点分别作直线 [in 1] 的平行线组成的交叉直线",
+  "ee": "[out 0] is the CrossLine of the parallels to line [in 1] through the two points of DuDot [in 0]",
+  "eval": "|args| {\n            one(GeoObject::XLine(\n                ddot(args, 0).parallel_lines(&line(args, 1)),\n            ))\n        }",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/d_dot/d_dot.rs",
+    "line": 84,
+    "sig": "pub fn parallel_lines(&self, l: &Line) -> XLine",
+    "body": "pub fn parallel_lines(&self, l: &Line) -> XLine {\n        XLine::new(\n            l.parallel_through(&self.p),\n            l.parallel_through(&self.q),\n        )\n    }"
+   }
+  ]
+ },
+ "dd_polar_x_c": {
+  "outs": [
+   "KDD"
+  ],
+  "ins": [
+   "PRef(KXL)",
+   "PRef(KC)"
+  ],
+  "az": "骈点·叉线极点",
+  "ae": "Poles of CrossLine",
+  "ez": "[out 0] 是交叉直线 [in 0] 的两条直线分别关于曲线 [in 1] 的极点组成的骈点",
+  "ee": "[out 0] is the DuDot of the poles of the two lines of CrossLine [in 0] with respect to conic [in 1]",
+  "eval": "|args| one(GeoObject::Ddot(xline(args, 0).polar_points(conic(args, 1))))",
+  "cores": [
+   {
+    "path": "src/pakoo_forest/geo/x_line.rs",
+    "line": 73,
+    "sig": "pub fn polar_points(&self, c: Conic) -> Ddot",
+    "body": "pub fn polar_points(&self, c: Conic) -> Ddot {\n        Ddot::new(c.pole(&self.lm), c.pole(&self.ln))\n    }"
+   }
+  ]
+ }
+}

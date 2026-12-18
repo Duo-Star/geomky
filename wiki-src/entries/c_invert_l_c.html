@@ -1,0 +1,85 @@
+---
+title: 直线关于圆反演 · c_invert_l_c
+slug: c_invert_l_c
+category: 构造方法 · 圆锥曲线
+aliases: c_invert_l_c, Invert line, 反演直线
+tags: 构造方法, 圆锥曲线, 反演直线
+summary: 直线关于圆的反演像：一般得到过圆心的圆，过圆心时得到广义直线。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods
+---
+<p><strong>直线关于圆反演</strong>（<code>c_invert_l_c</code>）：直线关于圆的反演像：一般得到过圆心的圆，过圆心时得到广义直线。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>先把直线 \(l\) 嵌入广义圆空间（\(A=0\)，表示 \(l\cup l_\infty\)），再调用广义圆反演公式。若直线到反演圆心距离为 \(d\ne0\)，反演像是过反演圆心、圆心在垂线上、半径 \(R^2/(2d)\) 的圆；若直线过反演圆心（\(d=0\)），像退化为它自身所在的广义直线类（\(A'=0\)）。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_invert_l_c</code>，输出 <code>圆锥曲线</code>；输入 <code>直线</code>、<code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : c_invert_l_c l C</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_invert_l_c l Inv</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+Inv : c_circle_cr_d_f O 1.5 # sky
+L1 : d_xy_f_f 1 -2 # hidden
+L2 : d_xy_f_f 1 2 # hidden
+l : l_join_d_d L1 L2 # red
+C : c_invert_l_c l Inv # sun
+</code></pre>
+<gmk3-embed title="直线关于圆反演 c_invert_l_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+Inv : c_circle_cr_d_f O 1.5 # sky
+L1 : d_xy_f_f 1 -2 # hidden
+L2 : d_xy_f_f 1 2 # hidden
+l : l_join_d_d L1 L2 # red
+C : c_invert_l_c l Inv # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Conic(
+        conic(args, 1).circle_invert_line(&amp;line(args, 0)),
+    ))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_as_circle.rs#L352" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_as_circle.rs:352</code></a></p>
+<pre><code class="language-rust">pub fn circle_invert_line(&amp;self, l: &amp;Line) -&gt; Conic {
+    self.circle_invert_conic_as_circle(&amp;Conic::line_as_generalized_circle(l))
+}</code></pre>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_as_circle.rs#L328" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_as_circle.rs:328</code></a></p>
+<pre><code class="language-rust">pub fn circle_invert_conic_as_circle(&amp;self, target: &amp;Conic) -&gt; Conic {
+    let q0 = self.normalize().unwrap_or(*self);
+    let qt = target.normalize().unwrap_or(*target);
+    let (a0, d0, e0, f0) = (q0.a(), q0.d(), q0.e(), q0.f());
+    let (a, d, e, f) = (qt.a(), qt.d(), qt.e(), qt.f());
+
+    let s0 = d0 * d0 + e0 * e0;
+    let k0 = s0 - a0 * f0;
+    let t = d0 * d + e0 * e;
+
+    let a_out = s0 * a - a0 * t.mul_f64(2.0) + a0 * a0 * f;
+    let d_out =
+        f0 * d0 * a + (k0 - d0 * d0.mul_f64(2.0)) * d - d0 * e0 * e.mul_f64(2.0) + a0 * d0 * f;
+    let e_out =
+        f0 * e0 * a - d0 * e0 * d.mul_f64(2.0) + (k0 - e0 * e0.mul_f64(2.0)) * e + a0 * e0 * f;
+    let f_out = f0 * f0 * a - f0 * t.mul_f64(2.0) + s0 * f;
+
+    let out = Conic::new(a_out, Complex::ZERO, a_out, d_out, e_out, f_out);
+    out.normalize().unwrap_or(out)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>反演基必须是圆或广义圆（按圆的系数公式处理）；接口不校验。</li>
+<li>返回类型始终是 <code>Conic</code>：过反演中心的直线对应广义直线类（直线 ∪ 无穷远直线），需要直线时用圆桥接方法提取。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

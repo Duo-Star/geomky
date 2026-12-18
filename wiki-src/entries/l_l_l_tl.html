@@ -1,0 +1,73 @@
+---
+title: 汆线三边解构 · l_l_l_tl
+slug: l_l_l_tl
+category: 构造方法 · 直线
+aliases: l_l_l_tl, Sides of TriLine, 汆线·三边
+tags: 构造方法, 直线, 汆线·三边
+summary: 按存储顺序拆出汆线的三条直线。
+updated: 2026-12-19
+order: 2100
+related: construction-methods, tri-line
+---
+<p><strong>汆线三边解构</strong>（<code>l_l_l_tl</code>）：按存储顺序拆出汆线的三条直线。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>汆线是三条直线的无序三元组，但内部按构造输入保存顺序。本方法返回 \((l,m,n)\)，三个输出名与存储顺序一一对应。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>l_l_l_tl</code>，输出 <code>直线</code>、<code>直线</code>、<code>直线</code>；输入 <code>汆线</code>。</p>
+<pre><code class="language-gmk3">out1 out2 out3 : l_l_l_tl TL</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">m1 m2 m3 : l_l_l_tl TL</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 0 0 # hidden
+B : d_xy_f_f 2 0 # hidden
+C : d_xy_f_f 0.5 1.5 # hidden
+l1 : l_join_d_d A B # hidden
+l2 : l_join_d_d B C # hidden
+l3 : l_join_d_d C A # hidden
+TL : tl_l_l_l l1 l2 l3 # hidden
+m1 m2 m3 : l_l_l_tl TL # sun
+[views]
+active 0
+view mode=projective center=0.8,0.6 half_height=2.0 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</code></pre>
+<gmk3-embed title="汆线三边解构 l_l_l_tl 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 0 0 # hidden
+B : d_xy_f_f 2 0 # hidden
+C : d_xy_f_f 0.5 1.5 # hidden
+l1 : l_join_d_d A B # hidden
+l2 : l_join_d_d B C # hidden
+l3 : l_join_d_d C A # hidden
+TL : tl_l_l_l l1 l2 l3 # hidden
+m1 m2 m3 : l_l_l_tl TL # sun
+[views]
+active 0
+view mode=projective center=0.8,0.6 half_height=2.0 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    let [l, m, n] = tline(args, 0).lines();
+    vec![GeoObject::Line(l), GeoObject::Line(m), GeoObject::Line(n)]
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/t_line/t_line.rs#L54" rel="noopener"><code>src/pakoo_forest/geo/t_line/t_line.rs:54</code></a></p>
+<pre><code class="language-rust">pub const fn lines(&amp;self) -&gt; [Line; 3] {
+    [self.l, self.m, self.n]
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>输出顺序等于构造实参顺序；几何对象本身对三条线的排列不敏感。</li>
+<li>需要顶点请用 <code>td_vertices_tl</code>。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

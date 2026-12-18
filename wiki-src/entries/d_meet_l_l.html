@@ -1,0 +1,68 @@
+---
+title: 两线交点 · d_meet_l_l
+slug: d_meet_l_l
+category: 构造方法 · 点
+aliases: d_meet_l_l, Intersection of two lines, 两线交点
+tags: 构造方法, 点, 两线交点
+summary: 两直线叉积得到射影交点，平行线自然交于无穷远点。
+updated: 2026-12-19
+order: 2000
+related: construction-methods
+---
+<p><strong>两线交点</strong>（<code>d_meet_l_l</code>）：两直线叉积得到射影交点，平行线自然交于无穷远点。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>在齐次坐标下，直线 \(\mathbf l=(a:b:c)\) 与 \(\mathbf m=(a':b':c')\) 的交点为</p>
+\[
+\mathbf p=\mathbf l\times\mathbf m.
+\]
+<p>这自动覆盖所有情形：不平行时得到有限交点；平行时 \(z=0\)，得到同一方向无穷远点；两线重合时叉积为零向量 \((0:0:0)\)，即零对象。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>d_meet_l_l</code>，输出 <code>点</code>；输入 <code>直线</code>、<code>直线</code>。</p>
+<pre><code class="language-gmk3">out : d_meet_l_l l l2</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">P : d_meet_l_l l m</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # red
+B : d_xy_f_f 2 1 # red
+C : d_xy_f_f -2 1 # sky
+D : d_xy_f_f 2 -1 # sky
+l : l_join_d_d A B # navy
+m : l_join_d_d C D # forest
+P : d_meet_l_l l m # sun
+</code></pre>
+<gmk3-embed title="两线交点 d_meet_l_l 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # red
+B : d_xy_f_f 2 1 # red
+C : d_xy_f_f -2 1 # sky
+D : d_xy_f_f 2 -1 # sky
+l : l_join_d_d A B # navy
+m : l_join_d_d C D # forest
+P : d_meet_l_l l m # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Dot(line(args, 0).meet(line(args, 1))))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/line/line.rs#L165" rel="noopener"><code>src/pakoo_forest/geo/line/line.rs:165</code></a></p>
+<pre><code class="language-rust">pub fn meet(&amp;self, other: Line) -&gt; Dot {
+    let a = Vec3C::from_array(self.p.v);
+    let b = Vec3C::from_array(other.p.v);
+    Dot::from_vec3c(a.cross(b))
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>两线平行时输出无穷远点：它仍是合法、可继续参与构造的点，只是默认仿射视图不绘制。</li>
+<li>两线重合（同一直线）时叉积为零点，输出零对象。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

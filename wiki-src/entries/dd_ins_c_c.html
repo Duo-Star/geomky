@@ -1,0 +1,67 @@
+---
+title: 两圆交骈点 · dd_ins_c_c
+slug: dd_ins_c_c
+category: 构造方法 · 骈点与叉线
+aliases: dd_ins_c_c, Circle-circle intersections, 两圆交骈点
+tags: 构造方法, 骈点, 两圆交骈点, 复生量
+summary: 两个圆的交点整体：先求根轴，再与第一个圆求交。
+updated: 2026-12-19
+order: 2300
+related: du-dot, construction-methods
+---
+<p><strong>两圆交骈点</strong>（<code>dd_ins_c_c</code>）：两个圆的交点整体：先求根轴，再与第一个圆求交。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>圆 \(C_1,C_2\) 的公共点必在根轴 \(l=\operatorname{axis}(C_1,C_2)\) 上，因此</p>
+\[
+C_1\cap C_2 = C_1\cap l,
+\]
+<p>返回骈点。这样两圆相交、相切、相离与同心都统一处理：相离得到共轭复点；相切得到重根；同心相异两圆的根轴是无穷远直线 \(z=0\)，与圆交于虚圆点对 \(\{I,J\}\)；重合圆根轴为零直线，交点为双零点。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>dd_ins_c_c</code>，输出 <code>骈点</code>；输入 <code>圆锥曲线</code>、<code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : dd_ins_c_c C C2</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">DD : dd_ins_c_c C1 C2</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O1 : d_xy_f_f -0.8 0 # hidden
+O2 : d_xy_f_f 0.8 0 # hidden
+C1 : c_circle_cr_d_f O1 1.5 # navy
+C2 : c_circle_cr_d_f O2 1.5 # forest
+DD : dd_ins_c_c C1 C2 # sun
+</code></pre>
+<gmk3-embed title="两圆交骈点 dd_ins_c_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O1 : d_xy_f_f -0.8 0 # hidden
+O2 : d_xy_f_f 0.8 0 # hidden
+C1 : c_circle_cr_d_f O1 1.5 # navy
+C2 : c_circle_cr_d_f O2 1.5 # forest
+DD : dd_ins_c_c C1 C2 # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Ddot(
+        conic(args, 0).circle_intersect_circle(&amp;conic(args, 1)),
+    ))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_as_circle.rs#L282" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_as_circle.rs:282</code></a></p>
+<pre><code class="language-rust">pub fn circle_intersect_circle(&amp;self, other: &amp;Conic) -&gt; Ddot {
+    let axis = self.circle_radical_axis(other);
+    self.intersect_line(&amp;axis)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>接口按圆的系数公式计算根轴，不检查成员真的是圆；非圆成员只是代数延拓。</li>
+<li>同心相异两圆返回 \(\{I,J\}\)；两圆重合时根轴为零直线，返回零点骈点。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

@@ -1,0 +1,88 @@
+---
+title: 合点的骈叉线 · dx_cross_qd
+slug: dx_cross_qd
+category: 构造方法 · 合点与骈叉线
+aliases: dx_cross_qd, DuCrossLine, 骈叉线·合点的骈交叉直线
+tags: 构造方法, 骈叉线, 骈叉线·合点的骈交叉直线, 复生量
+summary: 把合点的四点按另两种交叉配对比作两条叉线，得到骈叉线。
+updated: 2026-12-19
+order: 2400
+related: du-cross-line, construction-methods, qu-dot
+---
+<p><strong>合点的骈叉线</strong>（<code>dx_cross_qd</code>）：把合点的四点按另两种交叉配对比作两条叉线，得到骈叉线。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对合点 \(Q=\{\{p,q\},\{m,n\}\}\)，构造</p>
+\[
+X_1=\{p\cup n,\ m\cup q\},\qquad
+X_2=\{p\cup m,\ n\cup q\},
+\]
+<p>骈叉线 \(DX=\{X_1,X_2\}\)。两条叉线的中心分别是合点的两个衍骈分点，因此它与衍骈点、衍线和心点一起构成完全四点形的对角结构。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>dx_cross_qd</code>，输出 <code>骈叉线</code>；输入 <code>合点</code>。</p>
+<pre><code class="language-gmk3">out : dx_cross_qd QD</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">DX : dx_cross_qd Q</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+L1 : d_xy_f_f 0 -2 # hidden
+L2 : d_xy_f_f 0 2 # hidden
+ym : l_join_d_d L1 L2 # hidden
+L3 : d_xy_f_f -2 0 # hidden
+L4 : d_xy_f_f 2 0 # hidden
+xm : l_join_d_d L3 L4 # hidden
+M1 : d_xy_f_f 0 1 # hidden
+M2 : d_xy_f_f 1 0 # hidden
+la : l_join_d_d M1 M2 # hidden
+M3 : d_xy_f_f 1 -1 # hidden
+M4 : d_xy_f_f 3 1 # hidden
+lb : l_join_d_d M3 M4 # hidden
+xa : x_pair_l_l ym xm # hidden
+xb : x_pair_l_l la lb # hidden
+Q : qd_ins_x_x xa xb # red
+DX : dx_cross_qd Q # sun
+</code></pre>
+<gmk3-embed title="合点的骈叉线 dx_cross_qd 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+L1 : d_xy_f_f 0 -2 # hidden
+L2 : d_xy_f_f 0 2 # hidden
+ym : l_join_d_d L1 L2 # hidden
+L3 : d_xy_f_f -2 0 # hidden
+L4 : d_xy_f_f 2 0 # hidden
+xm : l_join_d_d L3 L4 # hidden
+M1 : d_xy_f_f 0 1 # hidden
+M2 : d_xy_f_f 1 0 # hidden
+la : l_join_d_d M1 M2 # hidden
+M3 : d_xy_f_f 1 -1 # hidden
+M4 : d_xy_f_f 3 1 # hidden
+lb : l_join_d_d M3 M4 # hidden
+xa : x_pair_l_l ym xm # hidden
+xb : x_pair_l_l la lb # hidden
+Q : qd_ins_x_x xa xb # red
+DX : dx_cross_qd Q # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::DXLine(qdot(args, 0).dxl()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/q_dot.rs#L108" rel="noopener"><code>src/pakoo_forest/geo/q_dot.rs:108</code></a></p>
+<pre><code class="language-rust">pub fn dxl(&amp;self) -&gt; DXLine {
+    DXLine::new(
+        XLine::from_d4(self.p, self.n, self.m, self.q),
+        XLine::from_d4(self.p, self.m, self.n, self.q),
+    )
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>结果依赖合点配对约定；配对改变时得到的是同一四点集合的另一种对角叉线结构。</li>
+<li>若某些交叉线平行则对应叉线中心为无穷远点；成员线重合/点重时自然退化。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

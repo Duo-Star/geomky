@@ -1,0 +1,138 @@
+---
+title: 过点作曲线切线对 · x_tangent_d_c
+slug: x_tangent_d_c
+category: 构造方法 · 骈点与叉线
+aliases: x_tangent_d_c, Tangent pair, 叉线·切线对, x_tangent_c_d
+tags: 构造方法, 叉线, 叉线·切线对, 复生量
+summary: 过点 P 向圆锥曲线作两条切线，组成叉线（实数、复切线、重切线统一）。
+updated: 2026-12-19
+order: 2300
+related: cross-line, construction-methods, conic-sections
+---
+<p><strong>过点作曲线切线对</strong>（<code>x_tangent_d_c</code>）：过点 P 向圆锥曲线作两条切线，组成叉线（实数、复切线、重切线统一）。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>过点 \(P\) 的切线 \(\mathbf l\) 满足切点在曲线上且过 \(P\)，即 \(\mathbf l^{\mathsf T}Q^{-1}\mathbf l=0\) 且 \(\mathbf l^{\mathsf T}P=0\)。消元后得到退化二次型</p>
+\[
+D_Q(P)=(P^{\mathsf T}QP)\,Q-(QP)(QP)^{\mathsf T},
+\]
+<p>其秩 2 分解给出两条切线组成的叉线。点 P 在曲线外时得到两条实切线；在曲线内时得到共轭复切线（不绘制）；在曲线上时得到该点切线的二重线。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>x_tangent_d_c</code>，输出 <code>叉线</code>；输入 <code>点</code>、<code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : x_tangent_d_c P C</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">X : x_tangent_d_c P C</code></pre>
+<p>等价写法：</p>
+<ul>
+<li><code>x_tangent_c_d</code>（实参类型：圆锥曲线、点）与主方法等价，参数顺序相反。</li>
+</ul>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+P : d_xy_f_f 2 2 # red
+X : x_tangent_d_c P C # sun
+</code></pre>
+<gmk3-embed title="过点作曲线切线对 x_tangent_d_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+P : d_xy_f_f 2 2 # red
+X : x_tangent_d_c P C # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::XLine(conic(args, 1).tangents(&amp;dot(args, 0))))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic.rs#L228" rel="noopener"><code>src/pakoo_forest/geo/conic/conic.rs:228</code></a></p>
+<pre><code class="language-rust">pub fn tangents(&amp;self, p: &amp;Dot) -&gt; XLine {
+    let zero_line = Line::from_cov3c(Cov3C::ZERO);
+    if !self.is_finite() || !p.is_finite() {
+        return XLine::new(zero_line, zero_line); // [zero_line, zero_line];
+    }
+    let pn = match p.p.normalize() {
+        Some(v) =&gt; v,
+        None =&gt; return XLine::new(zero_line, zero_line),
+    };
+    let qn = match self.normalize() {
+        Some(c) =&gt; c,
+        None =&gt; return XLine::new(zero_line, zero_line),
+    };
+    let q_dual = qn.q.adjugate();
+    if q_dual.is_zero() {
+        return XLine::new(zero_line, zero_line);
+    }
+
+    // 选取模长最小分量对应的标准基，构造过 pn 的 Hermite 正交单位直线束基 (u, v)
+    let mut min_k = 0usize;
+    if pn.v[1].abs() &lt; pn.v[min_k].abs() {
+        min_k = 1;
+    }
+    if pn.v[2].abs() &lt; pn.v[min_k].abs() {
+        min_k = 2;
+    }
+    let ek = match min_k {
+        0 =&gt; Vec3C::E0,
+        1 =&gt; Vec3C::E1,
+        _ =&gt; Vec3C::E2,
+    };
+    let u = match ek.cross(pn).normalize() {
+        Some(v) =&gt; v,
+        None =&gt; return XLine::new(zero_line, zero_line),
+    };
+    let v = match u.conj().cross(pn).normalize() {
+        Some(w) =&gt; w,
+        None =&gt; return XLine::new(zero_line, zero_line),
+    };
+
+    // 限制对偶二次型到过 pn 的直线束 l(α, β) = α·u + β·v
+    let qu = q_dual.mul_vec(u);
+    let qv = q_dual.mul_vec(v);
+    let a = u.transpose().dot(qu);
+    let b = u.transpose().dot(qv);
+    let c = v.transpose().dot(qv);
+
+    if a.is_zero() &amp;&amp; b.is_zero() &amp;&amp; c.is_zero() {
+        return XLine::new(zero_line, zero_line);
+    }
+
+    // 稳健求解齐次二次方程 A·α² + 2B·αβ + C·β² = 0
+    let disc = (b * b - a * c).sqrt();
+    let d_plus = b + disc;
+    let d_minus = b - disc;
+    let d = if d_plus.abs() &gt;= d_minus.abs() {
+        d_plus
+    } else {
+        d_minus
+    };
+
+    let (a1, b1) = if a.is_zero() &amp;&amp; d.is_zero() {
+        (Complex::ONE, Complex::ZERO)
+    } else {
+        (-d, a)
+    };
+    let (a2, b2) = if c.is_zero() &amp;&amp; d.is_zero() {
+        (Complex::ZERO, Complex::ONE)
+    } else {
+        (-c, d)
+    };
+
+// …（完整实现见上方源码链接）</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>点 P 在曲线上时两条切线重合为该点的二重切线；在实椭圆内部时两条切线为共轭复直线，整个叉线不绘制。</li>
+<li>等价变体 <code>x_tangent_c_d</code> 实参顺序为“曲线、点”。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

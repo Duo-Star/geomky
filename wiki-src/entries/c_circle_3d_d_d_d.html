@@ -1,0 +1,85 @@
+---
+title: 三点定圆 · c_circle_3d_d_d_d
+slug: c_circle_3d_d_d_d
+category: 构造方法 · 圆锥曲线
+aliases: c_circle_3d_d_d_d, Circle through 3 points, 三点圆
+tags: 构造方法, 圆锥曲线, 三点圆
+summary: 过三个非共线点的圆，齐次 4×4 行列式闭式解。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods
+---
+<p><strong>三点定圆</strong>（<code>c_circle_3d_d_d_d</code>）：过三个非共线点的圆，齐次 4×4 行列式闭式解。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>圆要求二次项满足 \(A=C,\ B=0\)，即只含 \(x^2+y^2\) 二次项。代入三个点并列出行列式条件</p>
+\[
+\det\begin{pmatrix}
+x_i^2+y_i^2 & x_i z_i & y_i z_i & z_i^2
+\end{pmatrix}_{i=1..3,\ \text{附加点}}=0,
+\]
+<p>展开即得圆系数 \((A,D,E,F)\)。三点共线时二次项系数 \(A=0\)，退化直线与 \(l_\infty\) 的并；存在重合点时行列式全零，返回零曲线。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_circle_3d_d_d_d</code>，输出 <code>圆锥曲线</code>；输入 <code>点</code>、<code>点</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : c_circle_3d_d_d_d P P2 P3</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">Circ : c_circle_3d_d_d_d A B C</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 -0.5 # red
+B : d_xy_f_f 1.5 -0.5 # sky
+C : d_xy_f_f 0.5 1.5 # forest
+Circ : c_circle_3d_d_d_d A B C # navy
+</code></pre>
+<gmk3-embed title="三点定圆 c_circle_3d_d_d_d 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 -0.5 # red
+B : d_xy_f_f 1.5 -0.5 # sky
+C : d_xy_f_f 0.5 1.5 # forest
+Circ : c_circle_3d_d_d_d A B C # navy
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Conic(Conic::circle_from_3_dots(
+        dot(args, 0),
+        dot(args, 1),
+        dot(args, 2),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_as_circle.rs#L164" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_as_circle.rs:164</code></a></p>
+<pre><code class="language-rust">pub fn circle_from_3_dots(p1: Dot, p2: Dot, p3: Dot) -&gt; Conic {
+    let n1 = p1.normalize().unwrap_or(p1);
+    let n2 = p2.normalize().unwrap_or(p2);
+    let n3 = p3.normalize().unwrap_or(p3);
+
+    let w = [
+        n1.x() * n1.x() + n1.y() * n1.y(),
+        n2.x() * n2.x() + n2.y() * n2.y(),
+        n3.x() * n3.x() + n3.y() * n3.y(),
+    ];
+    let u = [n1.x() * n1.z(), n2.x() * n2.z(), n3.x() * n3.z()];
+    let v = [n1.y() * n1.z(), n2.y() * n2.z(), n3.y() * n3.z()];
+    let t = [n1.z() * n1.z(), n2.z() * n2.z(), n3.z() * n3.z()];
+
+    let a = det3(u, v, t);
+    let d = -det3(w, v, t).mul_f64(0.5);
+    let e = det3(w, u, t).mul_f64(0.5);
+    let f = -det3(w, u, v);
+    Conic::new(a, Complex::ZERO, a, d, e, f)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>三点共线时输出广义直线（\(A=0\)，即直线 ∪ 无穷远直线），不会失败。</li>
+<li>重合点导致零曲线。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

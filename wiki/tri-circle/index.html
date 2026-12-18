@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>汆圆｜GeoMKY 维基</title>
+  <meta name="description" content="汆圆是三个（广义）圆的复合整体，成员仍用圆锥曲线表示，圆心与半径按需现算，并可整体求根心与拆出三圆。">
+  <link rel="canonical" href="https://geomky.cloud/wiki/tri-circle/">
+  <meta name="theme-color" content="#f6f2e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171510" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="汆圆｜GeoMKY 维基">
+  <meta property="og:description" content="汆圆是三个（广义）圆的复合整体，成员仍用圆锥曲线表示，圆心与半径按需现算，并可整体求根心与拆出三圆。">
+  <meta property="og:url" content="https://geomky.cloud/wiki/tri-circle/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="汆圆｜GeoMKY 维基">
+  <meta name="twitter:description" content="汆圆是三个（广义）圆的复合整体，成员仍用圆锥曲线表示，圆心与半径按需现算，并可整体求根心与拆出三圆。">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/wiki.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://geomky.cloud/wiki/tri-circle/#article",
+      "headline": "汆圆",
+      "description": "汆圆是三个（广义）圆的复合整体，成员仍用圆锥曲线表示，圆心与半径按需现算，并可整体求根心与拆出三圆。",
+      "url": "https://geomky.cloud/wiki/tri-circle/",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-19",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "name": "GeoMKY 维基",
+        "url": "https://geomky.cloud/wiki/"
+      },
+      "keywords": "复生量, 汆圆, TriCircle, Tcir, 三圆, 根心, 旁切圆"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/wiki/tri-circle/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://geomky.cloud/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "维基",
+          "item": "https://geomky.cloud/wiki/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "汆圆",
+          "item": "https://geomky.cloud/wiki/tri-circle/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud 首页">GeoMKY</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../gmk3_doc/">文档</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../">维基</a>
+      <a href="../../history/">历史</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+      <span class="lang-switch" aria-label="语言"><span aria-current="true">中文</span> / <a href="../../en/" hreflang="en" lang="en">EN</a></span>
+    </nav>
+  </header>
+
+  <main id="main" class="wiki-main" data-wiki-root="../">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../">首页</a> / <a href="../">维基</a> / <span aria-current="page">汆圆</span>
+    </nav>
+
+    <article class="wiki-article">
+      <header class="wiki-article-head">
+        <p class="wiki-kicker">复生量</p>
+        <h1>汆圆</h1>
+        <p class="lead">汆圆是三个（广义）圆的复合整体，成员仍用圆锥曲线表示，圆心与半径按需现算，并可整体求根心与拆出三圆。</p>
+        <p class="wiki-meta">最后更新：2026-12-19</p>
+      </header>
+      <div class="wiki-content">
+<p><strong>汆圆</strong>（<code>TriCircle</code> / <code>Tcir</code>，DSL 类型码 <code>tc</code>）是三个（广义）圆的整体：</p>
+\[
+TC=\{C_1,C_2,C_3\}.
+\]
+<p>每个成员仍用 <code>Conic</code> 表示（圆是 \(A=C,B=0\) 且过虚圆点的广义圆），绘制时展开为三条圆锥曲线；圆心、半径在需要时通过圆系数公式现算，不另存一份度量数据，避免同步失效。</p>
+
+<h2 id="operations">结构与操作</h2>
+<ul>
+  <li><strong>三圆成汆圆</strong>：<code>tc_c_c_c</code>。构造器不校验每个成员真的是圆，允许任意圆锥曲线按广义圆参与后续公式。</li>
+  <li><strong>解构三圆</strong>：<code>c_c_c_tc</code> 按存储顺序输出三个成员圆锥曲线。</li>
+  <li><strong>三圆心汆点</strong>：<code>td_centers_tc</code> 逐成员调用 <code>circle_center()</code> 得 \((-D:-E:A)\) 三点组成汆点。</li>
+  <li><strong>三圆根心</strong>：<code>d_radcenter_tc</code> 复用圆的根轴/根心公式：两条根轴交点；同心时根轴退化为无穷远直线。</li>
+  <li><strong>三旁切圆</strong>：<code>tc_excircles_td</code> 由三角形三个旁心与对应边垂足构造三个旁切圆，输出汆圆。</li>
+  <li><strong>实性与退化</strong>：三个成员都射影实时才绘制；任一为零对象时整个汆圆视为零/跳过。圆半径的复数平方根取主值分支。</li>
+</ul>
+
+<h2 id="methods">相关构造方法</h2>
+<div class="wiki-table-wrap">
+<table class="wiki-table">
+  <thead><tr><th>构造</th><th>方法</th><th>输出</th></tr></thead>
+  <tbody>
+    <tr><td>三圆成汆圆</td><td><a href="../tc_c_c_c/"><code>tc_c_c_c</code></a></td><td>汆圆</td></tr>
+    <tr><td>汆圆解构</td><td><a href="../c_c_c_tc/"><code>c_c_c_tc</code></a></td><td>三个圆锥曲线</td></tr>
+    <tr><td>三圆心汆点</td><td><a href="../td_centers_tc/"><code>td_centers_tc</code></a></td><td>汆点</td></tr>
+    <tr><td>汆圆根心</td><td><a href="../d_radcenter_tc/"><code>d_radcenter_tc</code></a></td><td>点</td></tr>
+    <tr><td>三角形三旁切圆</td><td><a href="../tc_excircles_td/"><code>tc_excircles_td</code></a></td><td>汆圆</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="example">交互示例</h2>
+<p>三个圆的圆心与根心：拖动三个红色圆心可改变半径固定的三圆：</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O1 : d_xy_f_f -1 0 # red
+O2 : d_xy_f_f 1.1 0.4 # red
+O3 : d_xy_f_f 0.1 -1 # red
+C1 : c_circle_cr_d_f O1 0.9 # navy
+C2 : c_circle_cr_d_f O2 1 # forest
+C3 : c_circle_cr_d_f O3 1.1 # ube
+TC : tc_c_c_c C1 C2 C3 # hidden
+R : d_radcenter_tc TC # sun
+T : td_centers_tc TC # hidden
+[views]
+active 0
+view mode=projective center=0,0 half_height=2.2 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</code></pre>
+<figure class="gmk3-embed" data-display="canvas">
+  <template class="gmk3-source">// gmk3 0.0.5
+[geometry]
+O1 : d_xy_f_f -1 0 # red
+O2 : d_xy_f_f 1.1 0.4 # red
+O3 : d_xy_f_f 0.1 -1 # red
+C1 : c_circle_cr_d_f O1 0.9 # navy
+C2 : c_circle_cr_d_f O2 1 # forest
+C3 : c_circle_cr_d_f O3 1.1 # ube
+TC : tc_c_c_c C1 C2 C3 # hidden
+R : d_radcenter_tc TC # sun
+T : td_centers_tc TC # hidden
+[views]
+active 0
+view mode=projective center=0,0 half_height=2.2 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0</template>
+  <iframe src="https://gmk3.mduo.cloud/" title="汆圆：三圆根心" loading="lazy" style="height: 480px"></iframe>
+  <p class="gmk3-embed-error" role="alert" hidden></p>
+</figure>
+
+<h2 id="caveats">退化与注意</h2>
+<ul>
+  <li><code>tc_c_c_c</code> 的成员可以是任意圆锥曲线，但只有广义圆才具有圆心/根轴/反演的几何意义；其他曲线只是按圆系数公式做代数延拓。</li>
+  <li>三圆同心时根轴退化为无穷远直线；两圆重合时根轴为零直线，根心可能退化。</li>
+  <li>复半径取主值分支；负半径与正半径在圆方程中通过 \(r^2\) 等价。</li>
+</ul>
+<p class="wiki-note">延伸阅读：<a href="../composite-objects/">复生量总览</a>、<a href="../tri-dot/">汆点</a>、<a href="../conic-sections/">圆锥曲线</a>、<a href="../circular-points/">虚圆点</a>、<a href="../construction-methods/">构造方法总览</a>。</p>
+      </div>
+      <footer class="wiki-article-foot">
+        <div class="wiki-tags" aria-label="条目标签"><a class="wiki-tag" href="../search/?q=复生量">复生量</a> <a class="wiki-tag" href="../search/?q=汆圆">汆圆</a> <a class="wiki-tag" href="../search/?q=TriCircle">TriCircle</a> <a class="wiki-tag" href="../search/?q=Tcir">Tcir</a> <a class="wiki-tag" href="../search/?q=三圆">三圆</a> <a class="wiki-tag" href="../search/?q=根心">根心</a> <a class="wiki-tag" href="../search/?q=旁切圆">旁切圆</a></div>
+      </footer>
+    </article>
+    <section class="wiki-related" aria-labelledby="related">
+      <h2 id="related">相关条目</h2>
+      <div class="wiki-related-grid">
+        <a class="wiki-related-card" href="../composite-objects/"><strong>复生量</strong><span>复生量是 GMK3 把成对、三元或四元几何结构作为无序整体保存的一等对象体系，覆盖骈点、合点、叉线、骈叉线、汆点、汆线与汆圆。</span></a>
+        <a class="wiki-related-card" href="../tri-dot/"><strong>汆点</strong><span>汆点是三个射影点的无序整体，即三角形的直接抽象，承载四心、内外切圆、旁心、九点圆与欧拉线等经典构造。</span></a>
+        <a class="wiki-related-card" href="../conic-sections/"><strong>圆锥曲线</strong><span>圆锥曲线由二次齐次方程定义，在射影平面中统一了椭圆、抛物线、双曲线与退化情形，是 GeoMKY 3 的核心研究对象。</span></a>
+        <a class="wiki-related-card" href="../d_radcenter_tc/"><strong>汆圆根心 · d_radcenter_tc</strong><span>汆圆三个圆的根心（两两根轴交点）。</span></a>
+        <a class="wiki-related-card" href="../circular-points/"><strong>虚圆点</strong><span>虚圆点是无穷远直线上的两个复点 I 与 J，所有圆都经过它们，是复射影几何中统一处理圆与圆锥曲线的关键对象。</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="页脚导航">
+      <a href="../../">首页</a>
+      <a href="../">维基</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../../gmk3_doc/">GMK3 文档</a>
+      <a href="../../history/">历史与归档</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 在线版</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 源码</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 归档仓库</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 归档仓库</a>
+    </nav>
+    <p>geomky.cloud 是 GeoMKY 系列的官方信息源，由 Duo / Duo-Star 维护。最后更新：2026-12-19。</p>
+    <p>维基内容采用中文编写，遵循 MIT 许可证；具体条款以仓库 <code>LICENSE</code> 为准。</p>
+  </footer>
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <script defer src="../../assets/wiki.js"></script>
+  <script defer src="../../assets/gmk3-embed.js"></script>
+</body>
+</html>

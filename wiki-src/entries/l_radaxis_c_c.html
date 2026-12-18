@@ -1,0 +1,73 @@
+---
+title: 两圆根轴 · l_radaxis_c_c
+slug: l_radaxis_c_c
+category: 构造方法 · 直线
+aliases: l_radaxis_c_c, Radical axis, 两圆根轴
+tags: 构造方法, 直线, 两圆根轴
+summary: 两圆等幂点轨迹：从圆方程消去二次项得到的一次直线。
+updated: 2026-12-19
+order: 2100
+related: construction-methods, tri-circle
+---
+<p><strong>两圆根轴</strong>（<code>l_radaxis_c_c</code>）：两圆等幂点轨迹：从圆方程消去二次项得到的一次直线。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>把两圆写成广义圆形式 \(Q_i=A_i(x^2+y^2)+2D_ixz+2E_iyz+F_iz^2\)。两圆等幂条件 \(Q_1/A_1=Q_2/A_2\) 相减消去 \(x^2+y^2\)，得到根轴</p>
+\[
+(2(A_2D_1-A_1D_2))x+2(A_2E_1-A_1E_2)y+(A_2F_1-A_1F_2)z=0.
+\]
+<p>同心相异两圆给出无穷远直线；重合两圆给出零直线；其中一个成员是广义直线 \(z(ax+by+cz)=0\) 时，根轴自动退化为该直线。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>l_radaxis_c_c</code>，输出 <code>直线</code>；输入 <code>圆锥曲线</code>、<code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : l_radaxis_c_c C C2</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">l : l_radaxis_c_c C1 C2</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O1 : d_xy_f_f -0.8 0 # hidden
+O2 : d_xy_f_f 0.8 0 # hidden
+C1 : c_circle_cr_d_f O1 1.5 # navy
+C2 : c_circle_cr_d_f O2 1.5 # forest
+l : l_radaxis_c_c C1 C2 # sun
+</code></pre>
+<gmk3-embed title="两圆根轴 l_radaxis_c_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O1 : d_xy_f_f -0.8 0 # hidden
+O2 : d_xy_f_f 0.8 0 # hidden
+C1 : c_circle_cr_d_f O1 1.5 # navy
+C2 : c_circle_cr_d_f O2 1.5 # forest
+l : l_radaxis_c_c C1 C2 # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Line(
+        conic(args, 0).circle_radical_axis(&amp;conic(args, 1)),
+    ))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_as_circle.rs#L255" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_as_circle.rs:255</code></a></p>
+<pre><code class="language-rust">pub fn circle_radical_axis(&amp;self, other: &amp;Conic) -&gt; Line {
+    let q1 = self.normalize().unwrap_or(*self);
+    let q2 = other.normalize().unwrap_or(*other);
+    let (a1, a2) = (q1.a(), q2.a());
+    Line::new(
+        (a2 * q1.d() - a1 * q2.d()).mul_f64(2.0),
+        (a2 * q1.e() - a1 * q2.e()).mul_f64(2.0),
+        a2 * q1.f() - a1 * q2.f(),
+    )
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>公式按圆的系数形式推导，接口不检查成员为圆；任意圆锥曲线的结果只是代数延拓。</li>
+<li>两圆相离、相交或内含都得到同一条垂直连心线的根轴；同心时得到无穷远直线。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

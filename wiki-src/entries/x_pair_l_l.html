@@ -1,0 +1,66 @@
+---
+title: 叉线·两线 · x_pair_l_l
+slug: x_pair_l_l
+category: 构造方法 · 骈点与叉线
+aliases: x_pair_l_l, CrossLine from two lines, 叉线·两线, x_l2_l_l
+tags: 构造方法, 叉线, 叉线·两线, 复生量
+summary: 把两条直线组成无序叉线整体。
+updated: 2026-12-19
+order: 2300
+related: cross-line, construction-methods
+---
+<p><strong>叉线·两线</strong>（<code>x_pair_l_l</code>）：把两条直线组成无序叉线整体。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>叉线 \(X=\{l,m\}\) 是两条射影直线的无序对。它是骈点 \(\{P,Q\}\) 的射影对偶：点↔线、连线↔交点。两条直线不必相交于有限点；平行线对仍是合法叉线，中心在无穷远。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>x_pair_l_l</code>，输出 <code>叉线</code>；输入 <code>直线</code>、<code>直线</code>。</p>
+<pre><code class="language-gmk3">out : x_pair_l_l l l2</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">X : x_pair_l_l l m</code></pre>
+<p>等价写法：</p>
+<ul>
+<li><code>x_l2_l_l</code>（实参类型：直线、直线）与主方法等价，历史同义名。</li>
+</ul>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # hidden
+B : d_xy_f_f 2 1 # hidden
+l : l_join_d_d A B # navy
+C : d_xy_f_f -2 1 # hidden
+D : d_xy_f_f 2 -1 # hidden
+m : l_join_d_d C D # forest
+X : x_pair_l_l l m # sun
+</code></pre>
+<gmk3-embed title="叉线·两线 x_pair_l_l 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # hidden
+B : d_xy_f_f 2 1 # hidden
+l : l_join_d_d A B # navy
+C : d_xy_f_f -2 1 # hidden
+D : d_xy_f_f 2 -1 # hidden
+m : l_join_d_d C D # forest
+X : x_pair_l_l l m # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::XLine(XLine::new(line(args, 0), line(args, 1))))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/x_line.rs#L18" rel="noopener"><code>src/pakoo_forest/geo/x_line.rs:18</code></a></p>
+<pre><code class="language-rust">pub const fn new(lm_: Line, ln_: Line) -&gt; XLine {
+    XLine { lm: lm_, ln: ln_ }
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>不要求两条成员直线相异：两成员相同时中心为线上任意点/零点；叉线仍按存储两条直线保存。</li>
+<li>等价同义名 <code>x_l2_l_l</code> 与 <code>x_pair_l_l</code> 实现完全相同。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>曲线与无穷远线交骈点 · dd_inf_c｜GeoMKY 维基</title>
+  <meta name="description" content="圆锥曲线与无穷远直线的两个交点，用于射影分类与渐近方向。">
+  <link rel="canonical" href="https://geomky.cloud/wiki/dd_inf_c/">
+  <meta name="theme-color" content="#f6f2e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171510" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="曲线与无穷远线交骈点 · dd_inf_c｜GeoMKY 维基">
+  <meta property="og:description" content="圆锥曲线与无穷远直线的两个交点，用于射影分类与渐近方向。">
+  <meta property="og:url" content="https://geomky.cloud/wiki/dd_inf_c/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="曲线与无穷远线交骈点 · dd_inf_c｜GeoMKY 维基">
+  <meta name="twitter:description" content="圆锥曲线与无穷远直线的两个交点，用于射影分类与渐近方向。">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/wiki.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://geomky.cloud/wiki/dd_inf_c/#article",
+      "headline": "曲线与无穷远线交骈点 · dd_inf_c",
+      "description": "圆锥曲线与无穷远直线的两个交点，用于射影分类与渐近方向。",
+      "url": "https://geomky.cloud/wiki/dd_inf_c/",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-19",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "name": "GeoMKY 维基",
+        "url": "https://geomky.cloud/wiki/"
+      },
+      "keywords": "构造方法, 骈点, 曲线与灭线交骈点, 复生量"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/wiki/dd_inf_c/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://geomky.cloud/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "维基",
+          "item": "https://geomky.cloud/wiki/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "曲线与无穷远线交骈点 · dd_inf_c",
+          "item": "https://geomky.cloud/wiki/dd_inf_c/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud 首页">GeoMKY</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../gmk3_doc/">文档</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../">维基</a>
+      <a href="../../history/">历史</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+      <span class="lang-switch" aria-label="语言"><span aria-current="true">中文</span> / <a href="../../en/" hreflang="en" lang="en">EN</a></span>
+    </nav>
+  </header>
+
+  <main id="main" class="wiki-main" data-wiki-root="../">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../">首页</a> / <a href="../">维基</a> / <span aria-current="page">曲线与无穷远线交骈点 · dd_inf_c</span>
+    </nav>
+
+    <article class="wiki-article">
+      <header class="wiki-article-head">
+        <p class="wiki-kicker">构造方法 · 骈点与叉线</p>
+        <h1>曲线与无穷远线交骈点 · dd_inf_c</h1>
+        <p class="lead">圆锥曲线与无穷远直线的两个交点，用于射影分类与渐近方向。</p>
+        <p class="wiki-meta">最后更新：2026-12-19</p>
+      </header>
+      <div class="wiki-content">
+<p><strong>曲线与无穷远线交骈点</strong>（<code>dd_inf_c</code>）：圆锥曲线与无穷远直线的两个交点，用于射影分类与渐近方向。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>与无穷远直线 \(l_\infty=(0:0:1)\) 求交得到</p>
+\[
+D_\infty(Q)=\{Q\cap l_\infty\}.
+\]
+<p>交点类型决定仿射分类：椭圆给出一对共轭复无穷远点；双曲线给出两个相异实无穷远点（对应两条渐近方向）；抛物线给出一个二重实无穷远点（无穷远直线是它的切线）；退化曲线给出对应退化交点。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>dd_inf_c</code>，输出 <code>骈点</code>；输入 <code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : dd_inf_c C</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">DD : dd_inf_c C</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 1.8 0 # hidden
+V : d_xy_f_f 0 1 # hidden
+C : c_conic_cdh_d_d_d O U V # navy
+DD : dd_inf_c C # sun
+ASY : x_asy_c C # sky dashed
+</code></pre>
+<figure class="gmk3-embed" data-display="canvas">
+  <template class="gmk3-source">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 1.8 0 # hidden
+V : d_xy_f_f 0 1 # hidden
+C : c_conic_cdh_d_d_d O U V # navy
+DD : dd_inf_c C # sun
+ASY : x_asy_c C # sky dashed</template>
+  <iframe src="https://gmk3.mduo.cloud/" title="曲线与无穷远线交骈点 dd_inf_c 交互示例" loading="lazy" style="height: 480px"></iframe>
+  <p class="gmk3-embed-error" role="alert" hidden></p>
+</figure>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Ddot(conic(args, 0).conic_inf_dots()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L627" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:627</code></a></p>
+<pre><code class="language-rust">pub fn conic_inf_dots(&amp;self) -&gt; Ddot {
+    self.intersect_line(&amp;Line::INF)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>双曲线的无穷远点与渐近方向对应；默认仿射视图不绘制无穷远点，图中用渐近线辅助观察。</li>
+<li>椭圆或抛物线的无穷远点可能为复点/二重点，仍然返回合法骈点；零曲线为零骈点。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>
+      </div>
+      <footer class="wiki-article-foot">
+        <div class="wiki-tags" aria-label="条目标签"><a class="wiki-tag" href="../search/?q=构造方法">构造方法</a> <a class="wiki-tag" href="../search/?q=骈点">骈点</a> <a class="wiki-tag" href="../search/?q=曲线与灭线交骈点">曲线与灭线交骈点</a> <a class="wiki-tag" href="../search/?q=复生量">复生量</a></div>
+      </footer>
+    </article>
+    <section class="wiki-related" aria-labelledby="related">
+      <h2 id="related">相关条目</h2>
+      <div class="wiki-related-grid">
+        <a class="wiki-related-card" href="../du-dot/"><strong>骈点</strong><span>骈点是一对无序射影点 {P,Q} 的整体，用来无分支地表示直线与圆锥曲线的交点、两圆交点、焦点对等成对结构。</span></a>
+        <a class="wiki-related-card" href="../construction-methods/"><strong>GMK3 构造方法总览</strong><span>按输出类型汇总 GMK3 的全部构造方法及其数学原理、DSL 写法、交互示例与 Rust 源码片段。</span></a>
+        <a class="wiki-related-card" href="../conic-sections/"><strong>圆锥曲线</strong><span>圆锥曲线由二次齐次方程定义，在射影平面中统一了椭圆、抛物线、双曲线与退化情形，是 GeoMKY 3 的核心研究对象。</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="页脚导航">
+      <a href="../../">首页</a>
+      <a href="../">维基</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../../gmk3_doc/">GMK3 文档</a>
+      <a href="../../history/">历史与归档</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 在线版</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 源码</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 归档仓库</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 归档仓库</a>
+    </nav>
+    <p>geomky.cloud 是 GeoMKY 系列的官方信息源，由 Duo / Duo-Star 维护。最后更新：2026-12-19。</p>
+    <p>维基内容采用中文编写，遵循 MIT 许可证；具体条款以仓库 <code>LICENSE</code> 为准。</p>
+  </footer>
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <script defer src="../../assets/wiki.js"></script>
+  <script defer src="../../assets/gmk3-embed.js"></script>
+</body>
+</html>

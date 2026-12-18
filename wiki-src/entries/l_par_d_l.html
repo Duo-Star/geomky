@@ -1,0 +1,70 @@
+---
+title: 过点平行线 · l_par_d_l
+slug: l_par_d_l
+category: 构造方法 · 直线
+aliases: l_par_d_l, Parallel line through point, 过点平行线, l_par_l_d
+tags: 构造方法, 直线, 过点平行线
+summary: 过点 P 且平行于直线 l 的直线：连接 P 与 l 的无穷远点。
+updated: 2026-12-19
+order: 2100
+related: construction-methods
+---
+<p><strong>过点平行线</strong>（<code>l_par_d_l</code>）：过点 P 且平行于直线 l 的直线：连接 P 与 l 的无穷远点。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>直线 \(l\) 的方向无穷远点为 \(P_\infty(l)=(b:-a:0)\)。过点 \(P\) 且与 \(l\) 平行的直线就是</p>
+\[
+m = P\times P_\infty(l).
+\]
+<p>两条直线平行等价于它们共享同一个方向无穷远点，因此“平行”不需要例外分支；对复系数直线同样按线性公式定义。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>l_par_d_l</code>，输出 <code>直线</code>；输入 <code>点</code>、<code>直线</code>。</p>
+<pre><code class="language-gmk3">out : l_par_d_l P l</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">m : l_par_d_l P l</code></pre>
+<p>等价写法：</p>
+<ul>
+<li><code>l_par_l_d</code>（实参类型：直线、点）与主方法等价，参数顺序相反。</li>
+</ul>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 0 # hidden
+B : d_xy_f_f 2 1 # hidden
+l : l_join_d_d A B # navy
+P : d_xy_f_f -0.5 1.5 # red
+m : l_par_d_l P l # sun
+</code></pre>
+<gmk3-embed title="过点平行线 l_par_d_l 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 0 # hidden
+B : d_xy_f_f 2 1 # hidden
+l : l_join_d_d A B # navy
+P : d_xy_f_f -0.5 1.5 # red
+m : l_par_d_l P l # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Line(
+        line(args, 1).parallel_through(&amp;dot(args, 0)),
+    ))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/line/line.rs#L228" rel="noopener"><code>src/pakoo_forest/geo/line/line.rs:228</code></a></p>
+<pre><code class="language-rust">pub fn parallel_through(&amp;self, p: &amp;Dot) -&gt; Line {
+    p.join(self.inf_point())
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>若 \(l\) 为无穷远直线，方向部分为零，<code>parallel_through</code> 返回零直线；P 恰在方向无穷远点时构造点重合，也返回零直线。</li>
+<li>调用形式为“点、直线”；等价变体 <code>l_par_l_d</code> 为“直线、点”。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

@@ -1,0 +1,61 @@
+---
+title: 点与骈点的中点骈点 · dd_mid_d_dd
+slug: dd_mid_d_dd
+category: 构造方法 · 骈点与叉线
+aliases: dd_mid_d_dd, Midpoints with DuDot, 点与骈点的中点骈点
+tags: 构造方法, 骈点, 点与骈点的中点骈点, 复生量
+summary: 给定点 P 分别与骈点的两个分点取中点，得到新的骈点。
+updated: 2026-12-19
+order: 2300
+related: du-dot, construction-methods
+---
+<p><strong>点与骈点的中点骈点</strong>（<code>dd_mid_d_dd</code>）：给定点 P 分别与骈点的两个分点取中点，得到新的骈点。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对骈点 \(D=\{A,B\}\) 与点 \(P\)，构造</p>
+\[
+D'=\left\{\frac{P+A}{2},\ \frac{P+B}{2}\right\}.
+\]
+<p>中点沿用齐次无缩放依赖公式；两个结果仍按骈点保存而不是两个有编号的单点，因此不会出现分支交换问题。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>dd_mid_d_dd</code>，输出 <code>骈点</code>；输入 <code>点</code>、<code>骈点</code>。</p>
+<pre><code class="language-gmk3">out : dd_mid_d_dd P DD</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">M : dd_mid_d_dd P DD</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 -0.5 # red
+B : d_xy_f_f 1.5 0.5 # sky
+DD : dd_pair_d_d A B # hidden
+P : d_xy_f_f 0 1.5 # forest
+M : dd_mid_d_dd P DD # sun
+</code></pre>
+<gmk3-embed title="点与骈点的中点骈点 dd_mid_d_dd 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -1.5 -0.5 # red
+B : d_xy_f_f 1.5 0.5 # sky
+DD : dd_pair_d_d A B # hidden
+P : d_xy_f_f 0 1.5 # forest
+M : dd_mid_d_dd P DD # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Ddot(ddot(args, 1).mid_with(&amp;dot(args, 0))))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/d_dot/d_dot.rs#L67" rel="noopener"><code>src/pakoo_forest/geo/d_dot/d_dot.rs:67</code></a></p>
+<pre><code class="language-rust">pub fn mid_with(&amp;self, p: &amp;Dot) -&gt; Ddot {
+    Ddot::new(p.mid(&amp;self.p), p.mid(&amp;self.q))
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>两个中点重合（如 P 在某个分点上且 A=B）或出现无穷远/零点时按齐次中点自然退化。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

@@ -1,0 +1,68 @@
+---
+title: 直线的极点 · d_polar_l_c
+slug: d_polar_l_c
+category: 构造方法 · 点
+aliases: d_polar_l_c, Pole of line, 极点
+tags: 构造方法, 点, 极点
+summary: 直线关于圆锥曲线的极点 p ∝ adj(Q) l。
+updated: 2026-12-19
+order: 2000
+related: construction-methods, conic-sections
+---
+<p><strong>直线的极点</strong>（<code>d_polar_l_c</code>）：直线关于圆锥曲线的极点 p ∝ adj(Q) l。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对圆锥曲线 \(Q\) 与直线 \(\mathbf l\)，极点满足 \(\mathbf l\propto Q\mathbf p\)，即</p>
+\[
+\mathbf p\propto Q^{-1}\mathbf l\propto \operatorname{adj}(Q)\mathbf l.
+\]
+<p>当直线与曲线相切时，极点就是切点；当直线是无穷远直线时，极点是曲线中心。使用伴随矩阵使退化曲线也保持全函数。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>d_polar_l_c</code>，输出 <code>点</code>；输入 <code>直线</code>、<code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : d_polar_l_c l C</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">P : d_polar_l_c l C</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+L1 : d_xy_f_f 2 -2 # red
+L2 : d_xy_f_f 2 2 # sky
+l : l_join_d_d L1 L2 # forest
+P : d_polar_l_c l C # sun
+</code></pre>
+<gmk3-embed title="直线的极点 d_polar_l_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+L1 : d_xy_f_f 2 -2 # red
+L2 : d_xy_f_f 2 2 # sky
+l : l_join_d_d L1 L2 # forest
+P : d_polar_l_c l C # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Dot(conic(args, 1).pole(&amp;line(args, 0))))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic.rs#L216" rel="noopener"><code>src/pakoo_forest/geo/conic/conic.rs:216</code></a></p>
+<pre><code class="language-rust">pub fn pole(&amp;self, l: &amp;Line) -&gt; Dot {
+    Dot::from_vec3c(self.q.adjugate().mul_vec(l.to_cov3c().transpose()))
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>零直线关于非退化曲线的极点为零点；退化曲线的极点可能为零或非唯一，取决于伴随矩阵的秩。</li>
+<li>直线过中心时极点落在无穷远直线上。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

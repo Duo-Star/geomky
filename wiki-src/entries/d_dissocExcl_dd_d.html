@@ -1,0 +1,79 @@
+---
+title: 消骈·排除已知点 · d_dissocExcl_dd_d
+slug: d_dissocExcl_dd_d
+category: 构造方法 · 点
+aliases: d_dissocExcl_dd_d, Dissociate, 消骈·排除
+tags: 构造方法, 点, 消骈·排除
+summary: 从骈点中排除离已知点较近的分点，输出另一个分点。
+updated: 2026-12-19
+order: 2000
+related: construction-methods, du-dot
+---
+<p><strong>消骈·排除已知点</strong>（<code>d_dissocExcl_dd_d</code>）：从骈点中排除离已知点较近的分点，输出另一个分点。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>骈点 \(\{P,Q\}\) 本身不区分两分点。给定已知点 \(R\)，比较欧氏仿射距离</p>
+\[
+d_P=\|P-R\|,\qquad d_Q=\|Q-R\|,
+\]
+<p>排除较近者（视为与 \(R\) 重合的那个分点），返回较远者；当 \(d_P=d_Q\) 时固定排除存储中的第一个分点 \(P\)，返回 \(Q\)，以保证确定性。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>d_dissocExcl_dd_d</code>，输出 <code>点</code>；输入 <code>骈点</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : d_dissocExcl_dd_d DD P</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">P : d_dissocExcl_dd_d DD R</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+L1 : d_xy_f_f -2 0 # hidden
+L2 : d_xy_f_f 2 0 # hidden
+l : l_join_d_d L1 L2 # forest
+DD : dd_ins_c_l C l # hidden
+R : d_xy_f_f 1.5 0 # red
+P : d_dissocExcl_dd_d DD R # sun
+</code></pre>
+<gmk3-embed title="消骈·排除已知点 d_dissocExcl_dd_d 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+L1 : d_xy_f_f -2 0 # hidden
+L2 : d_xy_f_f 2 0 # hidden
+l : l_join_d_d L1 L2 # forest
+DD : dd_ins_c_l C l # hidden
+R : d_xy_f_f 1.5 0 # red
+P : d_dissocExcl_dd_d DD R # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Dot(ddot(args, 0).dissoc_excl(&amp;dot(args, 1))))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/d_dot/dissoc.rs#L17" rel="noopener"><code>src/pakoo_forest/geo/d_dot/dissoc.rs:17</code></a></p>
+<pre><code class="language-rust">pub fn dissoc_excl(&amp;self, known: &amp;Dot) -&gt; Dot {
+    let dp = self.p().distance_f64(known);
+    let dq = self.q().distance_f64(known);
+    if dp &lt;= dq {
+        self.q()
+    } else {
+        self.p()
+    }
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>该方法本质上使用欧氏距离，不是射影不变构造；拖动使已知点跨越中垂线时输出会切换到另一分点。</li>
+<li>无穷远点或复点的距离不是有限实数，比较按非有限值的确定性顺序进行，不做额外回退。</li>
+<li>若只想完整保留一对交点，应直接使用骈点；若已经知道其中一个交点，可用本方法提取另一个。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

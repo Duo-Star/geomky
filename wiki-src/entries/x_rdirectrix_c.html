@@ -1,0 +1,63 @@
+---
+title: 圆锥曲线实准线对 · x_rdirectrix_c
+slug: x_rdirectrix_c
+category: 构造方法 · 骈点与叉线
+aliases: x_rdirectrix_c, Real directrices, 叉线·实准线
+tags: 构造方法, 叉线, 叉线·实准线, 复生量
+summary: 实焦点对的两点极线组成叉线；抛物线返回 {准线, 无穷远直线}。
+updated: 2026-12-19
+order: 2300
+related: cross-line, construction-methods, conic-sections
+---
+<p><strong>圆锥曲线实准线对</strong>（<code>x_rdirectrix_c</code>）：实焦点对的两点极线组成叉线；抛物线返回 {准线, 无穷远直线}。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>准线是焦点的极线：若实焦点对为 \(D=\{F_1,F_2\}\)，则</p>
+\[
+X_{\text{dir}}=\{QF_1,\ QF_2\}.
+\]
+<p>椭圆与双曲线有两个有限实焦点，得到两条实准线；抛物线实焦点对为 \(\{F,P_\infty\}\)，其极线分别为有限准线与 \(l_\infty\)（因为 \(P_\infty\) 在曲线上，极线是该点切线 \(l_\infty\)）。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>x_rdirectrix_c</code>，输出 <code>叉线</code>；输入 <code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : x_rdirectrix_c C</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">X : x_rdirectrix_c C</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 1.8 0 # red
+V : d_xy_f_f 0 1.4 # sky
+C : c_conic_cde_d_d_d O U V # navy
+X : x_rdirectrix_c C # sun
+</code></pre>
+<gmk3-embed title="圆锥曲线实准线对 x_rdirectrix_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 1.8 0 # red
+V : d_xy_f_f 0 1.4 # sky
+C : c_conic_cde_d_d_d O U V # navy
+X : x_rdirectrix_c C # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::XLine(conic(args, 0).conic_real_directrices()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L821" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:821</code></a></p>
+<pre><code class="language-rust">pub fn conic_real_directrices(&amp;self) -&gt; XLine {
+    let d1 = self.conic_real_foci();
+    XLine::new(self.polar(&amp;d1.p()), self.polar(&amp;d1.q()))
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>抛物线返回的叉线含无穷远直线（不可见），另一条成员是实际准线。</li>
+<li>椭圆/双曲线以外或复曲线仍按实焦点对极线返回，可能含复直线或退化。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

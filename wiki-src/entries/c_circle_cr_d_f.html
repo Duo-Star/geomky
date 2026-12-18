@@ -1,0 +1,65 @@
+---
+title: 圆·圆心+半径 · c_circle_cr_d_f
+slug: c_circle_cr_d_f
+category: 构造方法 · 圆锥曲线
+aliases: c_circle_cr_d_f, Circle by center & radius, 圆·圆心+半径
+tags: 构造方法, 圆锥曲线, 圆·圆心+半径
+summary: 以圆心与实半径 r 构造圆（半径平方参与方程）。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods
+---
+<p><strong>圆·圆心+半径</strong>（<code>c_circle_cr_d_f</code>）：以圆心与实半径 r 构造圆（半径平方参与方程）。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>圆方程为</p>
+\[
+(x z_0-x_0 z)^2+(y z_0-y_0 z)^2=r^2 z_0^2 z^2.
+\]
+<p>按齐次展开即</p>
+\[
+z_0^2(x^2+y^2)-2x_0z_0xz-2y_0z_0yz+(x_0^2+y_0^2-r^2z_0^2)z^2=0.
+\]
+<p>内核用 \(r^2\) 进入系数，因此 \(r\) 与 \(-r\) 给出同一个圆；\(z_0=0\) 时退化为 \((x_0^2+y_0^2)z^2=0\)。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_circle_cr_d_f</code>，输出 <code>圆锥曲线</code>；输入 <code>点</code>、<code>实数</code>。</p>
+<pre><code class="language-gmk3">out : c_circle_cr_d_f P 0</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_circle_cr_d_f O 1.5</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0.5 -0.2 # red
+C : c_circle_cr_d_f O 1.5 # navy
+</code></pre>
+<gmk3-embed title="圆·圆心+半径 c_circle_cr_d_f 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0.5 -0.2 # red
+C : c_circle_cr_d_f O 1.5 # navy
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Conic(Conic::circle_from_center_r_f64(
+        dot(args, 0),
+        lit(args, 1),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_as_circle.rs#L121" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_as_circle.rs:121</code></a></p>
+<pre><code class="language-rust">pub fn circle_from_center_r_f64(center: Dot, r: f64) -&gt; Conic {
+    Conic::circle_from_center_r_complex(center, Complex::from_f64(r))
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>半径以字面量给出且只通过 \(r^2\) 进入，负半径与正半径等价；r=0 为点圆。</li>
+<li>圆心在无穷远时退化为二重无穷远直线（系数形式）。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

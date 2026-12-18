@@ -1,0 +1,74 @@
+---
+title: 合点·四点 · qd_d4_d_d_d_d
+slug: qd_d4_d_d_d_d
+category: 构造方法 · 合点与骈叉线
+aliases: qd_d4_d_d_d_d, QuDot from four points, 合点·四点
+tags: 构造方法, 合点, 合点·四点, 复生量
+summary: 按输入顺序把四点配成两个骈点，组成合点。
+updated: 2026-12-19
+order: 2400
+related: qu-dot, construction-methods
+---
+<p><strong>合点·四点</strong>（<code>qd_d4_d_d_d_d</code>）：按输入顺序把四点配成两个骈点，组成合点。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>给定四点 \(A,B,C,D\)，构造合点</p>
+\[
+Q=\bigl\{\{A,B\},\ \{C,D\}\bigr\}.
+\]
+<p>合点在几何上是“两个骈点的无序对”，但四点完全四点形有 3 种分组方式；本方法采用输入顺序指定的分组 \(\{A,B\}\mid\{C,D\}\)。后续心点、衍点、衍线和骈叉线都依赖这一配对约定。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>qd_d4_d_d_d_d</code>，输出 <code>合点</code>；输入 <code>点</code>、<code>点</code>、<code>点</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : qd_d4_d_d_d_d P P2 P3 P4</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">Q : qd_d4_d_d_d_d A B C1 D</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # red
+B : d_xy_f_f 2 1 # red
+C1 : d_xy_f_f -2 1 # sky
+D : d_xy_f_f 2 -1 # sky
+Q : qd_d4_d_d_d_d A B C1 D # sun
+</code></pre>
+<gmk3-embed title="合点·四点 qd_d4_d_d_d_d 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # red
+B : d_xy_f_f 2 1 # red
+C1 : d_xy_f_f -2 1 # sky
+D : d_xy_f_f 2 -1 # sky
+Q : qd_d4_d_d_d_d A B C1 D # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Qdot(Qdot::new(
+        dot(args, 0),
+        dot(args, 1),
+        dot(args, 2),
+        dot(args, 3),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/q_dot.rs#L31" rel="noopener"><code>src/pakoo_forest/geo/q_dot.rs:31</code></a></p>
+<pre><code class="language-rust">pub const fn new(p_: Dot, q_: Dot, m_: Dot, n_: Dot) -&gt; Qdot {
+    Qdot {
+        p: p_,
+        q: q_,
+        m: m_,
+        n: n_,
+    }
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>Qdot 的绘制展开为四个点；若任一分点为零/复点，整个合点可能不绘制。</li>
+<li>换分组（如 A,C | B,D）会改变心点/衍点等导出量；不同配对的导出结构在射影意义下同构。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

@@ -1,0 +1,86 @@
+---
+title: 汆线
+slug: tri-line
+category: 复生量
+tags: 复生量, 汆线, TriLine, TLine, 三线形
+aliases: 汆线, TriLine, TLine, 三条直线, 三线形
+summary: 汆线是三条射影直线的无序整体，与汆点对偶，常用于三角形三边、三线内切圆与三线顶点构造。
+updated: 2026-12-19
+order: 105
+related: composite-objects, tri-dot, tri-circle, cross-line, c_circle_3l_l_l_l
+---
+<p><strong>汆线</strong>（<code>TriLine</code> / <code>TLine</code>，DSL 类型码 <code>tl</code>）是三条射影直线的无序集合：</p>
+\[
+TL=\{l,m,n\}.
+\]
+<p>它是<a href="../tri-dot/">汆点</a>的射影对偶：三点两两连线得三线，三线两两相交得三点。存储保留顺序以便按位解构，但几何语义不依赖排列。</p>
+
+<h2 id="operations">结构操作</h2>
+<ul>
+  <li><strong>三线成汆线</strong>：<code>tl_l_l_l</code>。</li>
+  <li><strong>顶点汆点</strong>：<code>td_vertices_tl</code> 返回 \(l\cap m,\ m\cap n,\ n\cap l\) 三点组成的汆点；两线平行时对应顶点为无穷远点。</li>
+  <li><strong>三顶点汆点成边</strong>：<code>tl_sides_td</code> 是反向：三角形三顶点 \(P,Q,R\) 的三边 \(PQ,QR,RP\) 组成汆线。</li>
+  <li><strong>三边解构</strong>：<code>l_l_l_tl</code> 按存储顺序返回三条直线。</li>
+  <li><strong>三线内切圆</strong>：<code>c_circle_3l_l_l_l</code> 先用三线求顶点汆点，再走三角形内心 + 垂足构造内切圆。</li>
+  <li><strong>退化与实性</strong>：三线都射影实时才绘制；两线平行/重合、三线共点时按求交公式自然产生无穷远、重合或零对象。</li>
+</ul>
+
+<h2 id="methods">相关构造方法</h2>
+<div class="wiki-table-wrap">
+<table class="wiki-table">
+  <thead><tr><th>构造</th><th>方法</th><th>输出</th></tr></thead>
+  <tbody>
+    <tr><td>三线成汆线</td><td><a href="../tl_l_l_l/"><code>tl_l_l_l</code></a></td><td>汆线</td></tr>
+    <tr><td>三边解构</td><td><a href="../l_l_l_tl/"><code>l_l_l_tl</code></a></td><td>三条直线</td></tr>
+    <tr><td>汆点三边成汆线</td><td><a href="../tl_sides_td/"><code>tl_sides_td</code></a></td><td>汆线</td></tr>
+    <tr><td>三线交点成汆点</td><td><a href="../td_vertices_tl/"><code>td_vertices_tl</code></a></td><td>汆点</td></tr>
+    <tr><td>三线内切圆</td><td><a href="../c_circle_3l_l_l_l/"><code>c_circle_3l_l_l_l</code></a></td><td>圆锥曲线（圆）</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="example">交互示例</h2>
+<p>三条直线围成三角形，并求其顶点汆点的内切圆：</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 0 # hidden
+B : d_xy_f_f 2 0 # hidden
+l1 : l_join_d_d A B # navy
+C1 : d_xy_f_f 0 -2 # hidden
+D1 : d_xy_f_f 0 2 # hidden
+l2 : l_join_d_d C1 D1 # forest
+E1 : d_xy_f_f 2 0 # hidden
+F1 : d_xy_f_f 0 2 # hidden
+l3 : l_join_d_d E1 F1 # ube
+TL : tl_l_l_l l1 l2 l3 # hidden
+C : c_circle_3l_l_l_l l1 l2 l3 # sun
+[views]
+active 0
+view mode=projective center=0.7,0.7 half_height=1.7 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</code></pre>
+<gmk3-embed title="汆线：三线内切圆" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 0 # hidden
+B : d_xy_f_f 2 0 # hidden
+l1 : l_join_d_d A B # navy
+C1 : d_xy_f_f 0 -2 # hidden
+D1 : d_xy_f_f 0 2 # hidden
+l2 : l_join_d_d C1 D1 # forest
+E1 : d_xy_f_f 2 0 # hidden
+F1 : d_xy_f_f 0 2 # hidden
+l3 : l_join_d_d E1 F1 # ube
+TL : tl_l_l_l l1 l2 l3 # hidden
+C : c_circle_3l_l_l_l l1 l2 l3 # sun
+[views]
+active 0
+view mode=projective center=0.7,0.7 half_height=1.7 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</gmk3-embed>
+
+<h2 id="caveats">退化与注意</h2>
+<ul>
+  <li>三条直线一般有四个相切圆；<code>c_circle_3l_l_l_l</code> 在实三角形中固定选择内切圆分支，复三角形依赖主值边长分支。</li>
+  <li>三线共点时三个顶点重合于一点，汆点不为零但边/圆构造退化；两线平行时交点在无穷远。</li>
+  <li><code>l_l_l_tl</code> 的输出顺序是存储顺序，不是几何排序。</li>
+</ul>
+<p class="wiki-note">延伸阅读：<a href="../composite-objects/">复生量总览</a>、<a href="../tri-dot/">汆点</a>、<a href="../tri-circle/">汆圆</a>、<a href="../construction-methods/">构造方法总览</a>。</p>

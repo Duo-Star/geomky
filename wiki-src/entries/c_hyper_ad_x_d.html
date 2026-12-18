@@ -1,0 +1,87 @@
+---
+title: 双曲线·渐近线+点 · c_hyper_ad_x_d
+slug: c_hyper_ad_x_d
+category: 构造方法 · 圆锥曲线
+aliases: c_hyper_ad_x_d, Hyperbola by asymptotes & point, 双曲线·渐近线+点, c_hyper_ad_d_x
+tags: 构造方法, 圆锥曲线, 双曲线·渐近线+点
+summary: 以叉线两条成员直线为渐近线、过给定点的圆锥曲线（实交叉线给双曲线）。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods, cross-line
+---
+<p><strong>双曲线·渐近线+点</strong>（<code>c_hyper_ad_x_d</code>）：以叉线两条成员直线为渐近线、过给定点的圆锥曲线（实交叉线给双曲线）。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>设渐近线为叉线 \(X=\{l,m\}\)，其退化二次型 \(Q_{\text{asy}}=\tfrac12(lm^{\mathsf T}+ml^{\mathsf T})\)。所有以 \(l\cup m\) 为渐近线的圆锥曲线在由 \(Q_{\text{asy}}\) 与二重无穷远直线 \(L_\infty^2\) 张成的铅笔中，代入点 \(P\)：</p>
+\[
+Q=P_z^2\,Q_{\text{asy}}-(P^{\mathsf T}Q_{\text{asy}}P)\,L_\infty^2.
+\]
+<p>实数交叉直线给出双曲线；共轭复交叉直线给出椭圆；一般复交叉直线给出复圆锥曲线。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_hyper_ad_x_d</code>，输出 <code>圆锥曲线</code>；输入 <code>叉线</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : c_hyper_ad_x_d X P</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_hyper_ad_x_d X P</code></pre>
+<p>等价写法：</p>
+<ul>
+<li><code>c_hyper_ad_d_x</code>（实参类型：点、叉线）与主方法等价，参数顺序相反。</li>
+</ul>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A1 : d_xy_f_f -2 -2 # hidden
+A2 : d_xy_f_f 2 2 # hidden
+l1 : l_join_d_d A1 A2 # navy
+B1 : d_xy_f_f -2 2 # hidden
+B2 : d_xy_f_f 2 -2 # hidden
+l2 : l_join_d_d B1 B2 # forest
+X : x_pair_l_l l1 l2 # hidden
+P : d_xy_f_f 2 1 # red
+C : c_hyper_ad_x_d X P # sun
+</code></pre>
+<gmk3-embed title="双曲线·渐近线+点 c_hyper_ad_x_d 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A1 : d_xy_f_f -2 -2 # hidden
+A2 : d_xy_f_f 2 2 # hidden
+l1 : l_join_d_d A1 A2 # navy
+B1 : d_xy_f_f -2 2 # hidden
+B2 : d_xy_f_f 2 -2 # hidden
+l2 : l_join_d_d B1 B2 # forest
+X : x_pair_l_l l1 l2 # hidden
+P : d_xy_f_f 2 1 # red
+C : c_hyper_ad_x_d X P # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Conic(Conic::conic_from_asymptotes_dot(
+        xline(args, 0),
+        dot(args, 1),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L597" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:597</code></a></p>
+<pre><code class="language-rust">pub fn conic_from_asymptotes_dot(asy: XLine, p: Dot) -&gt; Conic {
+    let q_asy = asy.as_conic();
+    let q_asy = q_asy.normalize().unwrap_or(q_asy);
+    let pn = p.normalize().unwrap_or(p);
+    let pz2 = pn.z() * pn.z();
+    let eval = q_asy.evaluate(&amp;pn);
+    let out = Conic {
+        q: q_asy.q.mul_complex(pz2).sub(&amp;L_INF_SQR.mul_complex(eval)),
+    };
+    out.normalize().unwrap_or(out)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>点 P 落在渐近线上（\(P^{\mathsf T}Q_{\text{asy}}P=0\)）时退化；两条渐近线重合时也退化。</li>
+<li>等价变体 <code>c_hyper_ad_d_x</code> 实参顺序为“点、叉线”。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

@@ -1,0 +1,73 @@
+---
+title: 汆点中点汆点 · td_medial_td
+slug: td_medial_td
+category: 构造方法 · 汆点、汆线与汆圆
+aliases: td_medial_td, Medial triangle of TriDot, 汆点·中点
+tags: 构造方法, 汆点, 汆点·中点, 复生量
+summary: 三边中点组成的三角形（中点三角形）。
+updated: 2026-12-19
+order: 2500
+related: tri-dot, construction-methods
+---
+<p><strong>汆点中点汆点</strong>（<code>td_medial_td</code>）：三边中点组成的三角形（中点三角形）。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对三角形 \(T=\{P,Q,R\}\)，中点三角形为</p>
+\[
+M(T)=\left\{\frac{Q+R}{2},\ \frac{R+P}{2},\ \frac{P+Q}{2}\right\}.
+\]
+<p>它是九点圆的基础：九点圆即中点三角形的外接圆；中线三角形与原三角形位似，相似比 \(1/2\)，重心相同。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>td_medial_td</code>，输出 <code>汆点</code>；输入 <code>汆点</code>。</p>
+<pre><code class="language-gmk3">out : td_medial_td TD</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">Med : td_medial_td T</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 0 0 # red
+B : d_xy_f_f 1.6 0 # sky
+C1 : d_xy_f_f 0.4 1.2 # forest
+T : td_d_d_d A B C1 # hidden
+Sides : tl_sides_td T # sky dashed
+Med : td_medial_td T # sun
+[views]
+active 0
+view mode=projective center=0.9,0.7 half_height=1.9 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</code></pre>
+<gmk3-embed title="汆点中点汆点 td_medial_td 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 0 0 # red
+B : d_xy_f_f 1.6 0 # sky
+C1 : d_xy_f_f 0.4 1.2 # forest
+T : td_d_d_d A B C1 # hidden
+Sides : tl_sides_td T # sky dashed
+Med : td_medial_td T # sun
+[views]
+active 0
+view mode=projective center=0.9,0.7 half_height=1.9 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Tdot(tdot(args, 0).medial()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/t_dot/t_dot.rs#L274" rel="noopener"><code>src/pakoo_forest/geo/t_dot/t_dot.rs:274</code></a></p>
+<pre><code class="language-rust">pub fn medial(&amp;self) -&gt; Tdot {
+    Tdot::new(
+        self.q.mid(&amp;self.r),
+        self.r.mid(&amp;self.p),
+        self.p.mid(&amp;self.q),
+    )
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>重复顶点或无穷远顶点按齐次中点公式退化。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

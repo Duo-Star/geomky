@@ -1,0 +1,67 @@
+---
+title: 叉线中心 · d_center_x
+slug: d_center_x
+category: 构造方法 · 点
+aliases: d_center_x, Center of CrossLine, 交叉直线中心
+tags: 构造方法, 点, 交叉直线中心
+summary: 叉线两条成员直线的交点（自交点）。
+updated: 2026-12-19
+order: 2000
+related: construction-methods, cross-line
+---
+<p><strong>叉线中心</strong>（<code>d_center_x</code>）：叉线两条成员直线的交点（自交点）。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对叉线 \(X=\{l,m\}\)，中心是成员直线交点</p>
+\[
+C(X)=l\times m.
+\]
+<p>叉线的成员无序，交换 \(l,m\) 只会让交点相差非零比例，射影意义下是同一点。两成员直线平行时中心为方向无穷远点；成员重合时为零点。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>d_center_x</code>，输出 <code>点</code>；输入 <code>叉线</code>。</p>
+<pre><code class="language-gmk3">out : d_center_x X</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">O : d_center_x X</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # red
+B : d_xy_f_f 2 1 # red
+C : d_xy_f_f -2 1 # sky
+D : d_xy_f_f 2 -1 # sky
+l : l_join_d_d A B # navy
+m : l_join_d_d C D # forest
+X : x_pair_l_l l m # hidden
+O : d_center_x X # sun
+</code></pre>
+<gmk3-embed title="叉线中心 d_center_x 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # red
+B : d_xy_f_f 2 1 # red
+C : d_xy_f_f -2 1 # sky
+D : d_xy_f_f 2 -1 # sky
+l : l_join_d_d A B # navy
+m : l_join_d_d C D # forest
+X : x_pair_l_l l m # hidden
+O : d_center_x X # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Dot(xline(args, 0).center()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/x_line.rs#L60" rel="noopener"><code>src/pakoo_forest/geo/x_line.rs:60</code></a></p>
+<pre><code class="language-rust">pub fn center(&amp;self) -&gt; Dot {
+    self.lm.meet(self.ln)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>成员直线平行时输出无穷远点；成员直线重合时输出零点。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

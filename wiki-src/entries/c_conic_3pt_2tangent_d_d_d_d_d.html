@@ -1,0 +1,112 @@
+---
+title: 圆锥曲线·三点+两切线点 · c_conic_3pt_2tangent_d_d_d_d_d
+slug: c_conic_3pt_2tangent_d_d_d_d_d
+category: 构造方法 · 圆锥曲线
+aliases: c_conic_3pt_2tangent_d_d_d_d_d, Conic by 3 points & 2 tangent points, 圆锥曲线·三点+两切线点
+tags: 构造方法, 圆锥曲线, 圆锥曲线·三点+两切线点
+summary: 过三点并在两点处分别具有给定切线的圆锥曲线。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods
+---
+<p><strong>圆锥曲线·三点+两切线点</strong>（<code>c_conic_3pt_2tangent_d_d_d_d_d</code>）：过三点并在两点处分别具有给定切线的圆锥曲线。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>设 \(A,B,C\) 在曲线上，\(T_A,T_B\) 分别为 A、B 处切线上的点，令 \(t_A=A\times T_A,\ t_B=B\times T_B\)。双切圆锥铅笔</p>
+\[
+q_1=t_A t_B^{\mathsf T}+t_B t_A^{\mathsf T},\qquad q_2=l_{AB}l_{AB}^{\mathsf T},
+\]
+<p>代入第三点 \(C\)：</p>
+\[
+s_1=l_{AB}\cdot C,\quad s_2=(t_A\cdot C)(t_B\cdot C),\quad
+Q=s_1^2q_1-2s_2q_2.
+\]
+<p>与四点+切线方法共享退化处理：切线与点配置退化时输出退化曲线或零对象。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_conic_3pt_2tangent_d_d_d_d_d</code>，输出 <code>圆锥曲线</code>；输入 <code>点</code>、<code>点</code>、<code>点</code>、<code>点</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : c_conic_3pt_2tangent_d_d_d_d_d P P2 P3 P4 P5</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_conic_3pt_2tangent_d_d_d_d_d A B C1 TA TB</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 2 0 # red
+B : d_xy_f_f -2 0 # sky
+C1 : d_xy_f_f 0 1.5 # red
+TA : d_xy_f_f 2 1 # forest
+TB : d_xy_f_f -2 1 # ube
+C : c_conic_3pt_2tangent_d_d_d_d_d A B C1 TA TB # navy
+</code></pre>
+<gmk3-embed title="圆锥曲线·三点+两切线点 c_conic_3pt_2tangent_d_d_d_d_d 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 2 0 # red
+B : d_xy_f_f -2 0 # sky
+C1 : d_xy_f_f 0 1.5 # red
+TA : d_xy_f_f 2 1 # forest
+TB : d_xy_f_f -2 1 # ube
+C : c_conic_3pt_2tangent_d_d_d_d_d A B C1 TA TB # navy
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Conic(Conic::conic_from_3dots_2tangent_points(
+        dot(args, 0),
+        dot(args, 1),
+        dot(args, 2),
+        dot(args, 3),
+        dot(args, 4),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L383" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:383</code></a></p>
+<pre><code class="language-rust">pub fn conic_from_3dots_2tangent_points(
+    a: Dot,
+    b: Dot,
+    c: Dot,
+    t_a_point: Dot,
+    t_b_point: Dot,
+) -&gt; Conic {
+    Conic::conic_from_3dots_2tangents(a, b, c, a.join(t_a_point), b.join(t_b_point))
+}</code></pre>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L351" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:351</code></a></p>
+<pre><code class="language-rust">pub fn conic_from_3dots_2tangents(
+    a: Dot,
+    b: Dot,
+    c: Dot,
+    t_a: Line,
+    t_b: Line,
+) -&gt; Conic {
+    let a = a.normalize().unwrap_or(a);
+    let b = b.normalize().unwrap_or(b);
+    let c = c.normalize().unwrap_or(c);
+    let t_a = t_a.normalize().unwrap_or(t_a);
+    let t_b = t_b.normalize().unwrap_or(t_b);
+
+    let l_ab = a.join(b);
+    let outer = |u: Line, v: Line| {
+        Mat3C::from_outer(Vec3C::from_array(u.to_array()), v.to_cov3c())
+    };
+    let q1 = outer(t_a, t_b).add(&amp;outer(t_b, t_a));
+    let q2 = outer(l_ab, l_ab);
+
+    let s1 = l_ab.evaluate(&amp;c);
+    let s2 = t_a.evaluate(&amp;c) * t_b.evaluate(&amp;c);
+
+    let q = q1
+        .mul_complex(s1 * s1)
+        .sub(&amp;q2.mul_complex(s2.mul_f64(2.0)));
+    let out = Conic::from_matrix(q);
+    out.normalize().unwrap_or(out)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>\(A=T_A\) 或 \(B=T_B\) 会使对应切线为零直线，结果退化或为零对象。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

@@ -1,0 +1,79 @@
+---
+title: 复生量
+slug: composite-objects
+category: 几何对象
+tags: 复生量, 复合对象, 骈点, 合点, 叉线, 汆点, 汆线, 汆圆
+aliases: 复生量, 复生对象, Composite Objects, DuDot, QuDot, CrossLine, DuCrossLine, TriDot, TriLine, TriCircle
+summary: 复生量是 GMK3 把成对、三元或四元几何结构作为无序整体保存的一等对象体系，覆盖骈点、合点、叉线、骈叉线、汆点、汆线与汆圆。
+updated: 2026-12-19
+order: 5
+related: du-dot, cross-line, qu-dot, du-cross-line, tri-dot, tri-line, tri-circle, construction-methods
+---
+<p><strong>复生量</strong>是 GMK3 对“由多个单点/单线自然组成的整体结构”的一等抽象。它们不是 UI 层的临时分组，而是写进 <code>.gmk3</code>、可命名、可被下游继续引用的几何对象。</p>
+
+<h2 id="why">为什么需要复生量</h2>
+<p>直线与圆锥曲线求交总是得到两个交点；这两个交点没有天然的先后顺序：可能是两个实点、一对共轭虚点、或相切时的重根。若把它们拆成两个独立命名的点：</p>
+<ul>
+  <li>连续拖动穿过相切位置时，两个点的对应关系必然交换或跳变；</li>
+  <li>实交点消失后名字会指向虚对象，下游很多构造失去实几何意义；</li>
+  <li>射影对偶结构（点对 ↔ 线对、四点形 ↔ 四线形）无法自然表达。</li>
+</ul>
+<p>复生量把整组结构作为一个对象保存：几何语义上与内部排列无关，所有构造都是复射影平面上的全函数；虚对象、无穷远对象、退化对象仍然存在，只是绘制/拾取阶段默认跳过。</p>
+
+<h2 id="ladder">2/3/4 元对偶阶梯</h2>
+<div class="wiki-table-wrap">
+<table class="wiki-table">
+  <thead><tr><th>类型码</th><th>类型</th><th>结构</th><th>对偶伙伴</th></tr></thead>
+  <tbody>
+    <tr><td><code>d</code> / <code>l</code></td><td>点 / 直线</td><td>1 个点 / 1 条直线</td><td>点 ↔ 直线</td></tr>
+    <tr><td><code>dd</code> / <code>x</code></td><td><a href="../du-dot/">骈点 DuDot</a> / <a href="../cross-line/">叉线 CrossLine</a></td><td>无序两点 / 无序两线</td><td>骈点 ↔ 叉线</td></tr>
+    <tr><td><code>qd</code> / <code>dx</code></td><td><a href="../qu-dot/">合点 QuDot</a> / <a href="../du-cross-line/">骈叉线 DuCrossLine</a></td><td>两个骈点的配对 / 两条叉线的配对</td><td>合点 ↔ 骈叉线</td></tr>
+    <tr><td><code>td</code> / <code>tl</code></td><td><a href="../tri-dot/">汆点 TriDot</a> / <a href="../tri-line/">汆线 TriLine</a></td><td>无序三点 / 无序三线</td><td>汆点 ↔ 汆线</td></tr>
+    <tr><td><code>tc</code></td><td><a href="../tri-circle/">汆圆 TriCircle</a></td><td>三个（广义）圆的整体</td><td>自对偶的三圆整体</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="representation">存储顺序与几何无序</h2>
+<p>所有复生量在内部为了 O(1) 访问保留分量顺序（例如 <code>Ddot</code> 存 <code>p, q</code>，<code>Tdot</code> 存 <code>p, q, r</code>），但几何语义是无序的：交换分量不改变对象，射影近似相等、对偶变换、绘制展开均按集合处理。解构类多输出方法（如 <code>d_d_dissoc_dd</code>）会按存储顺序输出分量，因此其输出名之间的分支对应没有几何不变性。</p>
+
+<h2 id="pairing">合点的配对约定</h2>
+<p><a href="../qu-dot/">合点</a>比普通“无序四点”多一层分组信息：它把四个点分成两个无序骈点 \(\{p,q\}\) 与 \(\{m,n\}\)。对同四个点有三种分组方式，分别对应完全四点形的三个对角点；因此心点、衍骈点、衍线、骈叉线等导出量依赖该分组约定。规范构造 <code>qd_d4_d_d_d_d(A,B,C,D)</code> 按输入顺序取 \(\{A,B\}\mid\{C,D\}\)；<code>qd_ins_x_x</code> 采用对两条叉线成员交换不变的规范交错配对；<code>qd_ins_x_c</code> 按叉线两条分支分组。交换两骈点或骈点内部两点不改变几何合点。</p>
+
+<h2 id="rules">全函数、绘制与消骈注意</h2>
+<ul>
+  <li>复生量中只要有一个分量是零对象、非射影实或不可见，整个对象默认不绘制/不拾取；但下游仍可引用它进行代数构造。</li>
+  <li>零对象和退化结果会沿构造自然传播：例如两条重合直线的交点是零点，以零点继续构造通常得到零/退化对象。</li>
+  <li><code>d_dissocExcl_dd_d</code> 用欧氏距离排除已知点较近的分点，等距时固定排除第一个分点；它不是射影不变操作，在分支切换处会跳变。</li>
+  <li>绘制复合对象时会展开为图元：骈点/汆点/合点画成点，叉线/骈叉线/汆线画成直线，汆圆画成三条圆锥曲线；复合对象的标签与选中光晕在部分类型上仍按图元绘制。</li>
+</ul>
+
+<h2 id="example">交互示例</h2>
+<p>椭圆与直线相交产生骈点，再把骈点两个分点的极线组成叉线：</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+L1 : d_xy_f_f -2 0.5 # hidden
+L2 : d_xy_f_f 2 0.5 # hidden
+l : l_join_d_d L1 L2 # forest
+DD : dd_ins_c_l C l # sun
+X : x_polar_c_dd C DD # sky
+</code></pre>
+<gmk3-embed title="复生量：骈点与极线叉线" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+L1 : d_xy_f_f -2 0.5 # hidden
+L2 : d_xy_f_f 2 0.5 # hidden
+l : l_join_d_d L1 L2 # forest
+DD : dd_ins_c_l C l # sun
+X : x_polar_c_dd C DD # sky
+</gmk3-embed>
+
+<p class="wiki-note">延伸阅读：<a href="../du-dot/">骈点</a>、<a href="../cross-line/">叉线</a>、<a href="../qu-dot/">合点</a>、<a href="../du-cross-line/">骈叉线</a>、<a href="../tri-dot/">汆点</a>、<a href="../tri-line/">汆线</a>、<a href="../tri-circle/">汆圆</a>、<a href="../construction-methods/">构造方法总览</a>。</p>

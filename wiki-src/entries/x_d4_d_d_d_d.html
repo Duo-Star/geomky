@@ -1,0 +1,71 @@
+---
+title: 叉线·四点 · x_d4_d_d_d_d
+slug: x_d4_d_d_d_d
+category: 构造方法 · 骈点与叉线
+aliases: x_d4_d_d_d_d, CrossLine from four points, 叉线·四点
+tags: 构造方法, 叉线, 叉线·四点, 复生量
+summary: 由两组点各自连线得到叉线：{P0P1, P2P3}。
+updated: 2026-12-19
+order: 2300
+related: cross-line, construction-methods
+---
+<p><strong>叉线·四点</strong>（<code>x_d4_d_d_d_d</code>）：由两组点各自连线得到叉线：{P0P1, P2P3}。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对四个点 \(P_0,P_1,P_2,P_3\)，构造两条直线</p>
+\[
+l=P_0\times P_1,\qquad m=P_2\times P_3,
+\]
+<p>返回叉线 \(\{l,m\}\)。这是给定四点时最直接的叉线构造；交换同组两点不改变直线，交换两组只改变叉线存储成员顺序。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>x_d4_d_d_d_d</code>，输出 <code>叉线</code>；输入 <code>点</code>、<code>点</code>、<code>点</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : x_d4_d_d_d_d P P2 P3 P4</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">X : x_d4_d_d_d_d A B C1 D</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # red
+B : d_xy_f_f 2 1 # red
+C1 : d_xy_f_f -2 1 # sky
+D : d_xy_f_f 2 -1 # sky
+X : x_d4_d_d_d_d A B C1 D # sun
+</code></pre>
+<gmk3-embed title="叉线·四点 x_d4_d_d_d_d 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # red
+B : d_xy_f_f 2 1 # red
+C1 : d_xy_f_f -2 1 # sky
+D : d_xy_f_f 2 -1 # sky
+X : x_d4_d_d_d_d A B C1 D # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::XLine(XLine::from_d4(
+        dot(args, 0),
+        dot(args, 1),
+        dot(args, 2),
+        dot(args, 3),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/x_line.rs#L24" rel="noopener"><code>src/pakoo_forest/geo/x_line.rs:24</code></a></p>
+<pre><code class="language-rust">pub fn from_d4(lm_p1: Dot, lm_p2: Dot, ln_p1: Dot, ln_p2: Dot) -&gt; XLine {
+    XLine {
+        lm: lm_p1.join(lm_p2),
+        ln: ln_p1.join(ln_p2),
+    }
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>同组两点重合时对应成员为零直线，整个叉线绘制为退化/零对象；两直线平行时中心在无穷远。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

@@ -1,0 +1,69 @@
+---
+title: 骈点解构 · d_d_dissoc_dd
+slug: d_d_dissoc_dd
+category: 构造方法 · 点
+aliases: d_d_dissoc_dd, Dissociate DuDot, 骈点解构
+tags: 构造方法, 点, 骈点解构
+summary: 把骈点按存储顺序拆成两个单点。
+updated: 2026-12-19
+order: 2000
+related: construction-methods, du-dot
+---
+<p><strong>骈点解构</strong>（<code>d_d_dissoc_dd</code>）：把骈点按存储顺序拆成两个单点。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>骈点 \(D=\{P,Q\}\) 无序，解构返回存储顺序下的两个分点 \((P,Q)\)。没有几何选择条件时，输出顺序只是代数表示顺序；同一个骈点可由不同分解得到不同存储顺序。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>d_d_dissoc_dd</code>，输出 <code>点</code>、<code>点</code>；输入 <code>骈点</code>。</p>
+<pre><code class="language-gmk3">out1 out2 : d_d_dissoc_dd DD</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">P Q : d_d_dissoc_dd DD</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+L1 : d_xy_f_f -2 0.4 # hidden
+L2 : d_xy_f_f 2 0.4 # hidden
+l : l_join_d_d L1 L2 # forest
+DD : dd_ins_c_l C l # hidden
+P Q : d_d_dissoc_dd DD # sun sky
+</code></pre>
+<gmk3-embed title="骈点解构 d_d_dissoc_dd 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # hidden
+V : d_xy_f_f 0 1.5 # hidden
+C : c_conic_cde_d_d_d O U V # navy
+L1 : d_xy_f_f -2 0.4 # hidden
+L2 : d_xy_f_f 2 0.4 # hidden
+l : l_join_d_d L1 L2 # forest
+DD : dd_ins_c_l C l # hidden
+P Q : d_d_dissoc_dd DD # sun sky
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    let (p, q) = ddot(args, 0).dissoc();
+    vec![GeoObject::Dot(p), GeoObject::Dot(q)]
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/d_dot/d_dot.rs#L99" rel="noopener"><code>src/pakoo_forest/geo/d_dot/d_dot.rs:99</code></a></p>
+<pre><code class="language-rust">pub const fn dissoc(&amp;self) -&gt; (Dot, Dot) {
+    (self.p, self.q)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>两个输出的几何对应关系没有射影/拓扑意义；不要在拖拽场景中假设 P 始终对应同一支交点。</li>
+<li>需要“排除已知点”的确定性选择请用 <code>d_dissocExcl_dd_d</code>。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

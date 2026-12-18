@@ -1,0 +1,99 @@
+---
+title: 合点·两叉线交点 · qd_ins_x_x
+slug: qd_ins_x_x
+category: 构造方法 · 合点与骈叉线
+aliases: qd_ins_x_x, QuDot from CrossLine intersection, 合点·两叉线交点
+tags: 构造方法, 合点, 合点·两叉线交点, 复生量
+summary: 两条叉线的四个两两交点，按交错方式配成两个骈点。
+updated: 2026-12-19
+order: 2400
+related: qu-dot, construction-methods, cross-line
+---
+<p><strong>合点·两叉线交点</strong>（<code>qd_ins_x_x</code>）：两条叉线的四个两两交点，按交错方式配成两个骈点。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>设两条叉线 \(X_a=\{m,n\}\)、\(X_b=\{a,b\}\)，四个交点为</p>
+\[
+p_1=n\cap b,\quad p_2=n\cap a,\quad p_3=m\cap a,\quad p_4=m\cap b.
+\]
+<p>取交错配对</p>
+\[
+Q=\bigl\{\{p_1,p_3\},\ \{p_2,p_4\}\bigr\}.
+\]
+<p>这种配对在交换 \(X_a\) 两成员、交换 \(X_b\) 两成员下保持不变（最多交换两骈点），因此是两条叉线确定的规范配对；每个骈点各含每条叉线一支上的一个点。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>qd_ins_x_x</code>，输出 <code>合点</code>；输入 <code>叉线</code>、<code>叉线</code>。</p>
+<pre><code class="language-gmk3">out : qd_ins_x_x X X2</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">Q : qd_ins_x_x xa xb</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+L1 : d_xy_f_f 0 -2 # hidden
+L2 : d_xy_f_f 0 2 # hidden
+ym : l_join_d_d L1 L2 # hidden
+L3 : d_xy_f_f -2 0 # hidden
+L4 : d_xy_f_f 2 0 # hidden
+xm : l_join_d_d L3 L4 # hidden
+M1 : d_xy_f_f 0 1 # hidden
+M2 : d_xy_f_f 1 0 # hidden
+la : l_join_d_d M1 M2 # hidden
+M3 : d_xy_f_f 1 -1 # hidden
+M4 : d_xy_f_f 3 1 # hidden
+lb : l_join_d_d M3 M4 # hidden
+xa : x_pair_l_l ym xm # navy dashed
+xb : x_pair_l_l la lb # forest dashed
+Q : qd_ins_x_x xa xb # sun
+</code></pre>
+<gmk3-embed title="合点·两叉线交点 qd_ins_x_x 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+L1 : d_xy_f_f 0 -2 # hidden
+L2 : d_xy_f_f 0 2 # hidden
+ym : l_join_d_d L1 L2 # hidden
+L3 : d_xy_f_f -2 0 # hidden
+L4 : d_xy_f_f 2 0 # hidden
+xm : l_join_d_d L3 L4 # hidden
+M1 : d_xy_f_f 0 1 # hidden
+M2 : d_xy_f_f 1 0 # hidden
+la : l_join_d_d M1 M2 # hidden
+M3 : d_xy_f_f 1 -1 # hidden
+M4 : d_xy_f_f 3 1 # hidden
+lb : l_join_d_d M3 M4 # hidden
+xa : x_pair_l_l ym xm # navy dashed
+xb : x_pair_l_l la lb # forest dashed
+Q : qd_ins_x_x xa xb # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Qdot(Qdot::from_x_x_intersect(
+        xline(args, 0),
+        xline(args, 1),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/q_dot.rs#L124" rel="noopener"><code>src/pakoo_forest/geo/q_dot.rs:124</code></a></p>
+<pre><code class="language-rust">pub fn from_x_x_intersect(xa: XLine, xb: XLine) -&gt; Qdot {
+    let m = xa.lm();
+    let n = xa.ln();
+    let a = xb.lm();
+    let b = xb.ln();
+    let p1 = n.meet(b);
+    let p2 = n.meet(a);
+    let p3 = m.meet(a);
+    let p4 = m.meet(b);
+    Qdot::from_ddot2(Ddot::new(p1, p3), Ddot::new(p2, p4))
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>若两叉线共享一条成员直线或四线共点等，交点会重合/退化，配对关系也相应退化。</li>
+<li>输出合点若四点全实则绘制为四点；本演示四条线一般位置，四个交点全为实点。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

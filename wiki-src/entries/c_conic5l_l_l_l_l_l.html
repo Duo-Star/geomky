@@ -1,0 +1,102 @@
+---
+title: 圆锥曲线·五切线 · c_conic5l_l_l_l_l_l
+slug: c_conic5l_l_l_l_l_l
+category: 构造方法 · 圆锥曲线
+aliases: c_conic5l_l_l_l_l_l, Conic tangent to 5 lines, 圆锥曲线·五切线
+tags: 构造方法, 圆锥曲线, 圆锥曲线·五切线
+summary: 与五条给定直线相切的包络圆锥曲线，用对偶五点公式 + 伴随矩阵。
+updated: 2026-12-19
+order: 2200
+related: conic-sections, construction-methods
+---
+<p><strong>圆锥曲线·五切线</strong>（<code>c_conic5l_l_l_l_l_l</code>）：与五条给定直线相切的包络圆锥曲线，用对偶五点公式 + 伴随矩阵。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>把直线 \(\mathbf l_i\) 看作对偶平面上的点，用五点定曲线公式求出过五个“对偶点”的对偶圆锥曲线 \(Q^*\)，再取伴随矩阵回到原平面：</p>
+\[
+Q^* = \operatorname{conic5p}(\mathbf l_0,\dots,\mathbf l_4),\qquad Q=\operatorname{adj}(Q^*).
+\]
+<p>这样 \(\mathbf l_i^{\mathsf T}Q^{-1}\mathbf l_i=0\) 等价于对偶点在对偶曲线上，即原曲线与五条直线相切。与五点构造严格射影对偶，无需解线性方程组。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_conic5l_l_l_l_l_l</code>，输出 <code>圆锥曲线</code>；输入 <code>直线</code>、<code>直线</code>、<code>直线</code>、<code>直线</code>、<code>直线</code>。</p>
+<pre><code class="language-gmk3">out : c_conic5l_l_l_l_l_l l l2 l3 l4 l5</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_conic5l_l_l_l_l_l l1 l2 l3 l4 l5</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A1 : d_xy_f_f 2 -2 # hidden
+A2 : d_xy_f_f 2 2 # hidden
+l1 : l_join_d_d A1 A2 # navy
+B1 : d_xy_f_f -2 -2 # hidden
+B2 : d_xy_f_f -2 2 # hidden
+l2 : l_join_d_d B1 B2 # navy
+C1 : d_xy_f_f -2 1.5 # hidden
+C2 : d_xy_f_f 2 1.5 # hidden
+l3 : l_join_d_d C1 C2 # navy
+D1 : d_xy_f_f -2 -1.5 # hidden
+D2 : d_xy_f_f 2 -1.5 # hidden
+l4 : l_join_d_d D1 D2 # navy
+E1 : d_xy_f_f 0 1.875 # hidden
+E2 : d_xy_f_f 2 0.75 # hidden
+l5 : l_join_d_d E1 E2 # navy
+C : c_conic5l_l_l_l_l_l l1 l2 l3 l4 l5 # sun
+</code></pre>
+<gmk3-embed title="圆锥曲线·五切线 c_conic5l_l_l_l_l_l 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A1 : d_xy_f_f 2 -2 # hidden
+A2 : d_xy_f_f 2 2 # hidden
+l1 : l_join_d_d A1 A2 # navy
+B1 : d_xy_f_f -2 -2 # hidden
+B2 : d_xy_f_f -2 2 # hidden
+l2 : l_join_d_d B1 B2 # navy
+C1 : d_xy_f_f -2 1.5 # hidden
+C2 : d_xy_f_f 2 1.5 # hidden
+l3 : l_join_d_d C1 C2 # navy
+D1 : d_xy_f_f -2 -1.5 # hidden
+D2 : d_xy_f_f 2 -1.5 # hidden
+l4 : l_join_d_d D1 D2 # navy
+E1 : d_xy_f_f 0 1.875 # hidden
+E2 : d_xy_f_f 2 0.75 # hidden
+l5 : l_join_d_d E1 E2 # navy
+C : c_conic5l_l_l_l_l_l l1 l2 l3 l4 l5 # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Conic(Conic::conic_from_5_lines(
+        line(args, 0),
+        line(args, 1),
+        line(args, 2),
+        line(args, 3),
+        line(args, 4),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L457" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:457</code></a></p>
+<pre><code class="language-rust">pub fn conic_from_5_lines(l0: Line, l1: Line, l2: Line, l3: Line, l4: Line) -&gt; Conic {
+    let dual = Conic::conic_from_5_dots(
+        line_to_dot_coords(&amp;l0),
+        line_to_dot_coords(&amp;l1),
+        line_to_dot_coords(&amp;l2),
+        line_to_dot_coords(&amp;l3),
+        line_to_dot_coords(&amp;l4),
+    );
+    let out = Conic {
+        q: dual.q.adjugate(),
+    };
+    out.normalize().unwrap_or(out)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>五条切线存在三点共点/重复等退化时对偶曲线退化，伴随矩阵可能再次退化或为零，由全函数约定自然传播。</li>
+<li>返回的曲线可能为虚圆锥曲线或点圆等退化类型；本方法不限制实数域。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

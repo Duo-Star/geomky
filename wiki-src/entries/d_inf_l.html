@@ -1,0 +1,60 @@
+---
+title: 直线无穷远点 · d_inf_l
+slug: d_inf_l
+category: 构造方法 · 点
+aliases: d_inf_l, Point at infinity of line, 直线无穷远点
+tags: 构造方法, 点, 直线无穷远点
+summary: 取直线方向对应的无穷远点 (b:-a:0)。
+updated: 2026-12-19
+order: 2000
+related: construction-methods
+---
+<p><strong>直线无穷远点</strong>（<code>d_inf_l</code>）：取直线方向对应的无穷远点 (b:-a:0)。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>直线 \(\mathbf l=(a:b:c)\) 的法向量是 \((a,b)\)，方向向量是 \((-b,a)\) 或等价地 \((b,-a)\)，其无穷远点为</p>
+\[
+P_\infty(l)=(b:-a:0).
+\]
+<p>它满足 \(l\cdot P_\infty=ab+(-a)b=0\)，因此位于该直线与无穷远直线 \(z=0\) 的交点处。平行直线共享同一个无穷远点，这是“平行线相交于无穷远”的代数表达。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>d_inf_l</code>，输出 <code>点</code>；输入 <code>直线</code>。</p>
+<pre><code class="language-gmk3">out : d_inf_l l</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">D : d_inf_l l</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # red
+B : d_xy_f_f 2 1 # sky
+l : l_join_d_d A B # navy
+D : d_inf_l l # sun
+</code></pre>
+<gmk3-embed title="直线无穷远点 d_inf_l 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f -2 -1 # red
+B : d_xy_f_f 2 1 # sky
+l : l_join_d_d A B # navy
+D : d_inf_l l # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Dot(line(args, 0).inf_point()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/line/line.rs#L217" rel="noopener"><code>src/pakoo_forest/geo/line/line.rs:217</code></a></p>
+<pre><code class="language-rust">pub fn inf_point(&amp;self) -&gt; Dot {
+    Dot::new(self.y(), -self.x(), Complex::ZERO)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>无穷远点在默认仿射视图中不绘制，可切换到射影透视/压缩视图观察；它仍可被引用和计算。</li>
+<li>零直线的 \(a=b=0\)，输出零向量点。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

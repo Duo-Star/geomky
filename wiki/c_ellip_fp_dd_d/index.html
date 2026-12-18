@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>椭圆·骈焦点+点 · c_ellip_fp_dd_d｜GeoMKY 维基</title>
+  <meta name="description" content="以骈点两分点为焦点、过给定点的椭圆。">
+  <link rel="canonical" href="https://geomky.cloud/wiki/c_ellip_fp_dd_d/">
+  <meta name="theme-color" content="#f6f2e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171510" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="椭圆·骈焦点+点 · c_ellip_fp_dd_d｜GeoMKY 维基">
+  <meta property="og:description" content="以骈点两分点为焦点、过给定点的椭圆。">
+  <meta property="og:url" content="https://geomky.cloud/wiki/c_ellip_fp_dd_d/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="椭圆·骈焦点+点 · c_ellip_fp_dd_d｜GeoMKY 维基">
+  <meta name="twitter:description" content="以骈点两分点为焦点、过给定点的椭圆。">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/wiki.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://geomky.cloud/wiki/c_ellip_fp_dd_d/#article",
+      "headline": "椭圆·骈焦点+点 · c_ellip_fp_dd_d",
+      "description": "以骈点两分点为焦点、过给定点的椭圆。",
+      "url": "https://geomky.cloud/wiki/c_ellip_fp_dd_d/",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-19",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "name": "GeoMKY 维基",
+        "url": "https://geomky.cloud/wiki/"
+      },
+      "keywords": "构造方法, 圆锥曲线, 椭圆·骈焦点+点"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/wiki/c_ellip_fp_dd_d/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://geomky.cloud/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "维基",
+          "item": "https://geomky.cloud/wiki/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "椭圆·骈焦点+点 · c_ellip_fp_dd_d",
+          "item": "https://geomky.cloud/wiki/c_ellip_fp_dd_d/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud 首页">GeoMKY</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../gmk3_doc/">文档</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../">维基</a>
+      <a href="../../history/">历史</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+      <span class="lang-switch" aria-label="语言"><span aria-current="true">中文</span> / <a href="../../en/" hreflang="en" lang="en">EN</a></span>
+    </nav>
+  </header>
+
+  <main id="main" class="wiki-main" data-wiki-root="../">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../">首页</a> / <a href="../">维基</a> / <span aria-current="page">椭圆·骈焦点+点 · c_ellip_fp_dd_d</span>
+    </nav>
+
+    <article class="wiki-article">
+      <header class="wiki-article-head">
+        <p class="wiki-kicker">构造方法 · 圆锥曲线</p>
+        <h1>椭圆·骈焦点+点 · c_ellip_fp_dd_d</h1>
+        <p class="lead">以骈点两分点为焦点、过给定点的椭圆。</p>
+        <p class="wiki-meta">最后更新：2026-12-19</p>
+      </header>
+      <div class="wiki-content">
+<p><strong>椭圆·骈焦点+点</strong>（<code>c_ellip_fp_dd_d</code>）：以骈点两分点为焦点、过给定点的椭圆。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>设焦点为 \(F_1,F_2\)，曲线上一点 \(P\)。椭圆条件为到两焦点距离之和为常数：</p>
+\[
+2a=d_1+d_2,\qquad d_i=\|P-F_i\|.
+\]
+<p>内核用共焦对偶铅笔重建二次曲线：</p>
+\[
+Q^*(\lambda)=-\tfrac12(F_1F_2^{\mathsf T}+F_2F_1^{\mathsf T})+\lambda z_1z_2 C_\infty^*,\qquad
+\lambda=\tfrac14\bigl((d_1+d_2)^2-d_{12}^2\bigr),
+\]
+<p>其中 \(C_\infty^*=\operatorname{diag}(1,1,0)\)，最后取 \(Q=\operatorname{adj}(Q^*)\)。对复焦点与复点同样成立。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>c_ellip_fp_dd_d</code>，输出 <code>圆锥曲线</code>；输入 <code>骈点</code>、<code>点</code>。</p>
+<pre><code class="language-gmk3">out : c_ellip_fp_dd_d DD P</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">C : c_ellip_fp_dd_d FF P</code></pre>
+<p>等价写法：</p>
+<ul>
+<li><code>c_ellip_fp_d_dd</code>（实参类型：点、骈点）与主方法等价，参数顺序相反。</li>
+</ul>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+F1 : d_xy_f_f -1.5 0 # red
+F2 : d_xy_f_f 1.5 0 # red
+FF : dd_pair_d_d F1 F2 # hidden
+P : d_xy_f_f 0 2 # sky
+C : c_ellip_fp_dd_d FF P # navy
+</code></pre>
+<figure class="gmk3-embed" data-display="canvas">
+  <template class="gmk3-source">// gmk3 0.0.5
+[geometry]
+F1 : d_xy_f_f -1.5 0 # red
+F2 : d_xy_f_f 1.5 0 # red
+FF : dd_pair_d_d F1 F2 # hidden
+P : d_xy_f_f 0 2 # sky
+C : c_ellip_fp_dd_d FF P # navy</template>
+  <iframe src="https://gmk3.mduo.cloud/" title="椭圆·骈焦点+点 c_ellip_fp_dd_d 交互示例" loading="lazy" style="height: 480px"></iframe>
+  <p class="gmk3-embed-error" role="alert" hidden></p>
+</figure>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| {
+    one(GeoObject::Conic(Conic::conic_from_foci_point_ellipse(
+        ddot(args, 0),
+        dot(args, 1),
+    )))
+}</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L560" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:560</code></a></p>
+<pre><code class="language-rust">pub fn conic_from_foci_point_ellipse(foci: Ddot, p: Dot) -&gt; Conic {
+    Conic::conic_from_2_foci_point_ellipse(foci.p(), foci.q(), p)
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>P 落在两焦点连线上且不在允许位置时，椭圆退化为线段/退化二次曲线或零对象。</li>
+<li>焦点对可以是共轭复点（由虚对象构造得到），仍返回椭圆；两焦点重合时退化为圆。</li>
+<li>等价变体 <code>c_ellip_fp_d_dd</code> 实参顺序为“点、骈焦点”。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>
+      </div>
+      <footer class="wiki-article-foot">
+        <div class="wiki-tags" aria-label="条目标签"><a class="wiki-tag" href="../search/?q=构造方法">构造方法</a> <a class="wiki-tag" href="../search/?q=圆锥曲线">圆锥曲线</a> <a class="wiki-tag" href="../search/?q=椭圆·骈焦点+点">椭圆·骈焦点+点</a></div>
+      </footer>
+    </article>
+    <section class="wiki-related" aria-labelledby="related">
+      <h2 id="related">相关条目</h2>
+      <div class="wiki-related-grid">
+        <a class="wiki-related-card" href="../conic-sections/"><strong>圆锥曲线</strong><span>圆锥曲线由二次齐次方程定义，在射影平面中统一了椭圆、抛物线、双曲线与退化情形，是 GeoMKY 3 的核心研究对象。</span></a>
+        <a class="wiki-related-card" href="../construction-methods/"><strong>GMK3 构造方法总览</strong><span>按输出类型汇总 GMK3 的全部构造方法及其数学原理、DSL 写法、交互示例与 Rust 源码片段。</span></a>
+        <a class="wiki-related-card" href="../du-dot/"><strong>骈点</strong><span>骈点是一对无序射影点 {P,Q} 的整体，用来无分支地表示直线与圆锥曲线的交点、两圆交点、焦点对等成对结构。</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="页脚导航">
+      <a href="../../">首页</a>
+      <a href="../">维基</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../../gmk3_doc/">GMK3 文档</a>
+      <a href="../../history/">历史与归档</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 在线版</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 源码</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 归档仓库</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 归档仓库</a>
+    </nav>
+    <p>geomky.cloud 是 GeoMKY 系列的官方信息源，由 Duo / Duo-Star 维护。最后更新：2026-12-19。</p>
+    <p>维基内容采用中文编写，遵循 MIT 许可证；具体条款以仓库 <code>LICENSE</code> 为准。</p>
+  </footer>
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <script defer src="../../assets/wiki.js"></script>
+  <script defer src="../../assets/gmk3-embed.js"></script>
+</body>
+</html>

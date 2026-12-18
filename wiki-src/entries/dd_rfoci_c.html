@@ -1,0 +1,67 @@
+---
+title: 圆锥曲线实焦点对 · dd_rfoci_c
+slug: dd_rfoci_c
+category: 构造方法 · 骈点与叉线
+aliases: dd_rfoci_c, Real foci, 实焦骈点
+tags: 构造方法, 骈点, 实焦骈点, 复生量
+summary: 由对偶焦点铅笔得到的主（实）焦点对；抛物线返回有限焦点与轴无穷远点。
+updated: 2026-12-19
+order: 2300
+related: du-dot, construction-methods, conic-sections
+---
+<p><strong>圆锥曲线实焦点对</strong>（<code>dd_rfoci_c</code>）：由对偶焦点铅笔得到的主（实）焦点对；抛物线返回有限焦点与轴无穷远点。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>圆锥曲线的焦点由过虚圆点 \(I,J\) 的四条切线两两交点定义。等价地，在对偶平面求解铅笔</p>
+\[
+\det(Q^*-\lambda\,C_\infty^*)=0,\qquad C_\infty^*=\operatorname{diag}(1,1,0).
+\]
+<p>两个齐次根各给出一个秩 2 对偶二次型，分解为两条直线后在线空间中读出两个“焦点”（直线坐标 ↔ 点坐标）。<code>conic_foci_pair</code> 先按实性排序，本方法取第 \(0\) 个（实焦点对）：</p>
+<ul>
+<li>椭圆/双曲线：两个实焦点 \(\{F_1,F_2\}\)；</li>
+<li>抛物线：\(\{F,\;P_\infty\}\)，其中 \(F\) 为有限焦点，\(P_\infty\) 为与无穷远直线的切点/轴方向无穷远点；</li>
+<li>圆：焦点对缩并为圆心重根对。</li>
+</ul>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>dd_rfoci_c</code>，输出 <code>骈点</code>；输入 <code>圆锥曲线</code>。</p>
+<pre><code class="language-gmk3">out : dd_rfoci_c C</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">FF : dd_rfoci_c C</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # red
+V : d_xy_f_f 0 1.5 # sky
+C : c_conic_cde_d_d_d O U V # navy
+FF : dd_rfoci_c C # sun
+</code></pre>
+<gmk3-embed title="圆锥曲线实焦点对 dd_rfoci_c 交互示例" height="480">
+// gmk3 0.0.5
+[geometry]
+O : d_xy_f_f 0 0 # hidden
+U : d_xy_f_f 2 0 # red
+V : d_xy_f_f 0 1.5 # sky
+C : c_conic_cde_d_d_d O U V # navy
+FF : dd_rfoci_c C # sun
+</gmk3-embed>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Ddot(conic(args, 0).conic_real_foci()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/conic/conic_metric.rs#L803" rel="noopener"><code>src/pakoo_forest/geo/conic/conic_metric.rs:803</code></a></p>
+<pre><code class="language-rust">pub fn conic_real_foci(&amp;self) -&gt; Ddot {
+    self.conic_foci_pair().0
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>抛物线返回的骈点含一个无穷远点，这是统一对偶束的结果而非错误；若只需有限焦点可用轴/顶点等提取配合。</li>
+<li>圆的两个分点缩并到圆心（重根）；复曲线的“实焦点对”按代码中的非实数排序规则返回。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>

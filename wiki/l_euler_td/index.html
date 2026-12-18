@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>汆点欧拉线 · l_euler_td｜GeoMKY 维基</title>
+  <meta name="description" content="三角形外心与垂心的连线，非退化时也过重心与九点圆心。">
+  <link rel="canonical" href="https://geomky.cloud/wiki/l_euler_td/">
+  <meta name="theme-color" content="#f6f2e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171510" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="汆点欧拉线 · l_euler_td｜GeoMKY 维基">
+  <meta property="og:description" content="三角形外心与垂心的连线，非退化时也过重心与九点圆心。">
+  <meta property="og:url" content="https://geomky.cloud/wiki/l_euler_td/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="汆点欧拉线 · l_euler_td｜GeoMKY 维基">
+  <meta name="twitter:description" content="三角形外心与垂心的连线，非退化时也过重心与九点圆心。">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="stylesheet" href="../../assets/wiki.css">
+  <link rel="stylesheet" href="../../assets/katex/katex.min.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://geomky.cloud/wiki/l_euler_td/#article",
+      "headline": "汆点欧拉线 · l_euler_td",
+      "description": "三角形外心与垂心的连线，非退化时也过重心与九点圆心。",
+      "url": "https://geomky.cloud/wiki/l_euler_td/",
+      "inLanguage": "zh-CN",
+      "dateModified": "2026-12-19",
+      "isPartOf": {
+        "@type": "CollectionPage",
+        "name": "GeoMKY 维基",
+        "url": "https://geomky.cloud/wiki/"
+      },
+      "keywords": "构造方法, 直线, 汆点·欧拉线"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/wiki/l_euler_td/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://geomky.cloud/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "维基",
+          "item": "https://geomky.cloud/wiki/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "汆点欧拉线 · l_euler_td",
+          "item": "https://geomky.cloud/wiki/l_euler_td/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud 首页">GeoMKY</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../gmk3_doc/">文档</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../">维基</a>
+      <a href="../../history/">历史</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+      <span class="lang-switch" aria-label="语言"><span aria-current="true">中文</span> / <a href="../../en/" hreflang="en" lang="en">EN</a></span>
+    </nav>
+  </header>
+
+  <main id="main" class="wiki-main" data-wiki-root="../">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../">首页</a> / <a href="../">维基</a> / <span aria-current="page">汆点欧拉线 · l_euler_td</span>
+    </nav>
+
+    <article class="wiki-article">
+      <header class="wiki-article-head">
+        <p class="wiki-kicker">构造方法 · 直线</p>
+        <h1>汆点欧拉线 · l_euler_td</h1>
+        <p class="lead">三角形外心与垂心的连线，非退化时也过重心与九点圆心。</p>
+        <p class="wiki-meta">最后更新：2026-12-19</p>
+      </header>
+      <div class="wiki-content">
+<p><strong>汆点欧拉线</strong>（<code>l_euler_td</code>）：三角形外心与垂心的连线，非退化时也过重心与九点圆心。</p>
+
+<h2 id="principle">数学原理与模型</h2>
+<p>对三角形 \(T=\{P,Q,R\}\)，欧拉线为</p>
+\[
+e=O\cup H,
+\]
+<p>其中 \(O\) 为外心，\(H\) 为垂心。非退化实三角形中重心 \(G\) 与九点圆心 \(N\) 也位于 \(e\) 上，并满足 \(O,G,H\) 成比例分割。</p>
+
+<h2 id="dsl">DSL 写法</h2>
+<p>规范签名：<code>l_euler_td</code>，输出 <code>直线</code>；输入 <code>汆点</code>。</p>
+<pre><code class="language-gmk3">out : l_euler_td TD</code></pre>
+<p>示例中的实际调用行：</p>
+<pre><code class="language-gmk3">e : l_euler_td T</code></pre>
+
+
+<h2 id="example">交互示例</h2>
+<p>下面是一份完整可运行的 <code>.gmk3</code> 文档。下方 iframe 通过 <code>postMessage</code> 接收同一份 DSL，直接显示交互画布；可拖动带颜色的自由点观察构造变化。</p>
+<pre><code class="language-gmk3">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 0 0 # red
+B : d_xy_f_f 2 0 # sky
+C : d_xy_f_f 0.5 1.5 # forest
+T : td_d_d_d A B C # hidden
+O : d_circumcenter_td T # navy
+H : d_orthocenter_td T # ube
+e : l_euler_td T # sun
+[views]
+active 0
+view mode=projective center=0.8,0.6 half_height=2.0 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0
+</code></pre>
+<figure class="gmk3-embed" data-display="canvas">
+  <template class="gmk3-source">// gmk3 0.0.5
+[geometry]
+A : d_xy_f_f 0 0 # red
+B : d_xy_f_f 2 0 # sky
+C : d_xy_f_f 0.5 1.5 # forest
+T : td_d_d_d A B C # hidden
+O : d_circumcenter_td T # navy
+H : d_orthocenter_td T # ube
+e : l_euler_td T # sun
+[views]
+active 0
+view mode=projective center=0.8,0.6 half_height=2.0 proj=1,0,0,0,1,0,0,0,1 grid=full axes=1 ticks=1 horizon=0</template>
+  <iframe src="https://gmk3.mduo.cloud/" title="汆点欧拉线 l_euler_td 交互示例" loading="lazy" style="height: 480px"></iframe>
+  <p class="gmk3-embed-error" role="alert" hidden></p>
+</figure>
+
+<h2 id="rust">Rust 计算源码</h2>
+<p>接口注册（<a href="https://github.com/Duo-Star/gmk3/blob/master/src/monkey/method.rs" rel="noopener"><code>src/monkey/method.rs</code></a>）：</p>
+<pre><code class="language-rust">|args| one(GeoObject::Line(tdot(args, 0).euler_line()))</code></pre>
+<p>几何内核计算片段：</p>
+<p><a href="https://github.com/Duo-Star/gmk3/blob/master/src/pakoo_forest/geo/t_dot/t_dot.rs#L299" rel="noopener"><code>src/pakoo_forest/geo/t_dot/t_dot.rs:299</code></a></p>
+<pre><code class="language-rust">pub fn euler_line(&amp;self) -&gt; Line {
+    self.circumcenter().join(self.orthocenter())
+}</code></pre>
+
+<h2 id="caveats">退化与数值注意</h2>
+<ul>
+<li>等边三角形或某些退化情形中外心与垂心重合，连线叉积为零直线（欧拉线不唯一/未定义）。</li>
+<li>三点共线时外心与垂心都在法向无穷远方向，也可能退化为零直线或无穷远直线。</li>
+</ul>
+<p class="wiki-note">全函数约定：退化、重合、无穷远与复系数输入不会让构造“失败”，而是产生零对象或退化对象；它们不参与绘制/拾取，但可继续作为下游实参。复合对象中只要有一个分量非实，整个对象就默认不绘制。</p>
+      </div>
+      <footer class="wiki-article-foot">
+        <div class="wiki-tags" aria-label="条目标签"><a class="wiki-tag" href="../search/?q=构造方法">构造方法</a> <a class="wiki-tag" href="../search/?q=直线">直线</a> <a class="wiki-tag" href="../search/?q=汆点·欧拉线">汆点·欧拉线</a></div>
+      </footer>
+    </article>
+    <section class="wiki-related" aria-labelledby="related">
+      <h2 id="related">相关条目</h2>
+      <div class="wiki-related-grid">
+        <a class="wiki-related-card" href="../construction-methods/"><strong>GMK3 构造方法总览</strong><span>按输出类型汇总 GMK3 的全部构造方法及其数学原理、DSL 写法、交互示例与 Rust 源码片段。</span></a>
+        <a class="wiki-related-card" href="../tri-dot/"><strong>汆点</strong><span>汆点是三个射影点的无序整体，即三角形的直接抽象，承载四心、内外切圆、旁心、九点圆与欧拉线等经典构造。</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="页脚导航">
+      <a href="../../">首页</a>
+      <a href="../">维基</a>
+      <a href="../../examples/">示例库</a>
+      <a href="../../gmk3_doc/">GMK3 文档</a>
+      <a href="../../history/">历史与归档</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 在线版</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 源码</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 归档仓库</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 归档仓库</a>
+    </nav>
+    <p>geomky.cloud 是 GeoMKY 系列的官方信息源，由 Duo / Duo-Star 维护。最后更新：2026-12-19。</p>
+    <p>维基内容采用中文编写，遵循 MIT 许可证；具体条款以仓库 <code>LICENSE</code> 为准。</p>
+  </footer>
+  <script defer src="../../assets/katex/katex.min.js"></script>
+  <script defer src="../../assets/katex/auto-render.min.js"></script>
+  <script defer src="../../assets/wiki.js"></script>
+  <script defer src="../../assets/gmk3-embed.js"></script>
+</body>
+</html>
