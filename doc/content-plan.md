@@ -209,7 +209,7 @@
 ## 9. 待办与待确认
 
 - [x] 添加 GitHub Pages 自动部署工作流 `.github/workflows/pages.yml` 与 `CNAME`；推送到 `main` 自动发布公开站点文件（排除 `doc/` 等内部目录）。
-- [ ] 首次部署后在 GitHub 仓库 Settings → Pages 确认自定义域名 `geomky.cloud`、HTTPS 与 DNS 生效。
+- [ ] 首次部署前在 GitHub 仓库 Settings → Pages 将 Build and deployment → Source 手动设为 GitHub Actions（工作流无法用默认令牌自动创建 Pages 站点）；之后确认自定义域名 `geomky.cloud`、HTTPS 与 DNS 生效。
 - [ ] 部署后执行 Lighthouse、抓取测试、`site:` 查询与 AI 检索验证。
 - [ ] 当 GMK3 仓库 `examples/` 增删或改名示例时，重新生成示例库总览与详情页，并同步 `sitemap.xml`、`llms.txt`、文档中的数量与分类（当前 19 个）。
 - [ ] 决定 JSON-LD 中 GMK3 版本是否继续使用 `0.1.0` 或改为日期式版本；页面正文当前不展示版本号。
