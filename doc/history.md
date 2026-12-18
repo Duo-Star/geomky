@@ -12,3 +12,4 @@
 - **语法高亮**：参考 `editors/vscode/syntaxes/gmk3.tmLanguage.json` 的 TextMate 作用域，采用预生成静态 `<span>` + CSS 实现 `.gmk3` 语法高亮；配色参考 VS Code Dark+；首先嵌入并验证单示例源码逐字一致。
 - **示例库建设**：将站点从“单个示例”扩展为完整示例库，新增 `/examples/` 总览页与全部 19 个 `/examples/<slug>/` 详情页，覆盖 GMK3 仓库 `examples/` 下现有全部 `.gmk3` 示例（包含 7454 行的 `boring.gmk3` 压力示例）；首页、GMK3 深页、主导航与页脚加入示例库入口；`sitemap.xml` 扩展为 23 个 URL，`llms.txt` 增加 19 个示例索引；新增 CollectionPage + ItemList、SoftwareSourceCode、BreadcrumbList 结构化数据；本地校验 23 页通过（0 错误）。
 - **文档目录整理**：将 `doc/` 调整为只保存开发历史、需求、计划与现状；移除页面文本草稿文件及其引用，页面文本直接由站点 HTML 维护。
+- **GitHub Pages 自动部署**：新增 `.github/workflows/pages.yml` 与 `CNAME`（`geomky.cloud`）；推送 `main` 或手动触发时，仅打包公开站点文件（`index.html`、`gmk3/`、`examples/`、`history/`、`assets/`、`robots.txt`、`sitemap.xml`、`llms.txt`、`CNAME`）并通过官方 Pages Actions 部署，排除 `doc/`、`.github/`、`.winc/` 等内部目录。

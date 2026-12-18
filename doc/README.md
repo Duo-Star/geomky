@@ -30,7 +30,8 @@
   - GMK1：2024、Android + AndroLua/Lua + 原生 Canvas、JSON 构造表、参数索引、GPL 随机模型验证（非形式化证明）、Lua 画布、MathForest、已归档；
   - 许可证：GMK1 Apache-2.0；GMK2、GMK3 MIT。
 - **本地校验**：23 页的 metadata 长度、canonical、站内链接与锚点、CSS 引用、JSON-LD 解析、FAQ 可见文本一致性、sitemap / llms 同步、19 个示例源码与仓库原文逐字一致，均通过（0 错误）。
-- **待办**：部署到 `https://geomky.cloud/`；部署后执行 Lighthouse、抓取测试与搜索引擎 / AI 检索收录验证；后续按维护流程同步内容。
+- **部署配置**：已添加 GitHub Pages 工作流 `.github/workflows/pages.yml` 与 `CNAME`（`geomky.cloud`）；推送到 `main` 或手动触发时，只将公开站点文件打包上传并部署到 GitHub Pages（不包含 `doc/`、`.github/`、`.winc/` 等内部文件）。
+- **待办**：首次推送后在 GitHub 仓库 Settings → Pages 确认自定义域名 `geomky.cloud` 与 DNS 生效；部署后执行 Lighthouse、抓取测试与搜索引擎 / AI 检索收录验证；后续按维护流程同步内容。
 
 ## 4. 本地工作路径
 
@@ -66,5 +67,7 @@ GMK3 仓库内事实来源：`README.md`、`doc/work/README.md`、`doc/work/geom
 ├── robots.txt                 抓取规则 + sitemap 声明
 ├── sitemap.xml                23 个页面 URL + lastmod
 ├── llms.txt                   面向 AI 检索的站点索引
-└── doc/                       开发历史、需求、计划、现状（本目录）
+├── CNAME                      GitHub Pages 自定义域名（geomky.cloud）
+├── .github/workflows/pages.yml 推送到 main 后自动构建并部署 GitHub Pages
+└── doc/                       开发历史、需求、计划、现状（本目录，不发布到站点）
 ```
