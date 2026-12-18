@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoMKY 3（GMK3）能力、架构与开发进展｜复射影几何构造软件</title>
+  <meta name="description" content="了解 GeoMKY 3 的复射影几何内核、145 个构造方法、骈点/汆点等对偶对象、.gmk3 文本 DSL、射影视角与多视图，以及它和 GeoGebra、Desmos、Cinderella、证明工具的定位差异。">
+  <link rel="canonical" href="https://geomky.cloud/gmk3/">
+  <meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111417" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="GeoMKY 3（GMK3）能力、架构与开发进展｜复射影几何构造软件">
+  <meta property="og:description" content="了解 GeoMKY 3 的复射影几何内核、145 个构造方法、骈点/汆点等对偶对象、.gmk3 文本 DSL、射影视角与多视图，以及它和 GeoGebra、Desmos、Cinderella、证明工具的定位差异。">
+  <meta property="og:url" content="https://geomky.cloud/gmk3/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="GeoMKY 3（GMK3）能力、架构与开发进展｜复射影几何构造软件">
+  <meta name="twitter:description" content="复射影几何内核、145 个注册构造方法、对偶对象、.gmk3 文本 DSL、射影视角与多视图，以及 GeoMKY 3 的边界与进展。">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://geomky.cloud/#gmk3",
+        "name": "GeoMKY 3",
+        "alternateName": ["GMK3", "gmk3"],
+        "applicationCategory": ["EducationalApplication", "GeometryApplication"],
+        "operatingSystem": "Web, Windows, Linux, macOS, Android",
+        "url": "https://geomky.cloud/gmk3/",
+        "applicationUrl": "https://gmk3.mduo.cloud/",
+        "sameAs": "https://github.com/Duo-Star/gmk3",
+        "license": "https://github.com/Duo-Star/gmk3/blob/master/LICENSE",
+        "version": "0.1.0",
+        "description": "基于复齐次坐标与射影视角的交互式几何构造与可视化软件，专为圆锥曲线、射影几何与经典几何设计；不是几何定理证明器，当前 AI 页为占位。"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://geomky.cloud/gmk3/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首页",
+            "item": "https://geomky.cloud/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "GeoMKY 3",
+            "item": "https://geomky.cloud/gmk3/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="geomky.cloud 首页">GeoMKY</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="./" aria-current="page">GeoMKY 3</a>
+      <a href="../history/">历史</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../">首页</a> / <span aria-current="page">GeoMKY 3</span>
+    </nav>
+
+    <h1>GeoMKY 3：复射影几何的交互式构造环境</h1>
+    <p class="lead">GeoMKY 3（GMK3，仓库名 <code>gmk3</code>）是一个基于复齐次坐标与射影视角的交互式几何构造和可视化软件，专为圆锥曲线、射影几何与经典几何设计。它目前是 GeoMKY 系列中唯一持续开发的主线版本。</p>
+
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr>
+            <th scope="row">在线体验</th>
+            <td><a href="https://gmk3.mduo.cloud/" rel="noopener">https://gmk3.mduo.cloud/</a></td>
+          </tr>
+          <tr>
+            <th scope="row">源码与开发文档</th>
+            <td><a href="https://github.com/Duo-Star/gmk3" rel="noopener">https://github.com/Duo-Star/gmk3</a></td>
+          </tr>
+          <tr>
+            <th scope="row">当前状态</th>
+            <td>持续开发中；几何推理与形式化探索属于后续 GMK4 方向。不是几何定理证明器。</td>
+          </tr>
+          <tr>
+            <th scope="row">技术栈</th>
+            <td>Rust 2024、egui / eframe / egui-wgpu 0.38、wgpu 30</td>
+          </tr>
+          <tr>
+            <th scope="row">平台</th>
+            <td>Web（wasm / Trunk）、桌面（Linux / Windows / macOS 源码面向）、Android</td>
+          </tr>
+          <tr>
+            <th scope="row">方法规模</th>
+            <td>145 个注册几何构造方法（其中 13 个为操作顺序变体）</td>
+          </tr>
+          <tr>
+            <th scope="row">界面</th>
+            <td>中文 / 英文；四主题（Gruvbox / Atom × 亮暗）</td>
+          </tr>
+          <tr>
+            <th scope="row">图片导出</th>
+            <td>PNG 离屏渲染与编码已用于总览缩略图；PNG / SVG / PDF 文件导出尚未接入保存 / 下载入口</td>
+          </tr>
+          <tr>
+            <th scope="row">许可证</th>
+            <td>MIT，详见仓库 <code>LICENSE</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">以上能力与状态依据 GMK3 仓库开发文档，最后核对：2026-12-18。</p>
+
+    <h2 id="problem">它要解决什么问题</h2>
+    <p>传统动态几何软件往往以欧氏平面为默认世界，再把平行、相切、虚交点、重合、无穷远当成需要额外判断的情况。于是用户会看到一些反复出现的体验问题：</p>
+    <ul>
+      <li>图形移动时，交点名称交换、闪烁，或者消失后再出现；</li>
+      <li>直线与圆锥曲线有没有交点，决定了下游对象是否存在；</li>
+      <li>圆锥曲线的构造方法受限于少数几种直观做法；</li>
+      <li>图形和操作过程难以用文本精确复现，更适合截图传播，而不适合被程序读取和修改。</li>
+    </ul>
+    <p>GMK3 的处理方式不是增加更多分支，而是更换基础模型：<strong>先把几何放进复射影平面，再在这个统一环境中做构造。</strong></p>
+
+    <h2 id="model">几何模型</h2>
+    <p>GMK3 的世界是复射影平面 CP² 上的齐次坐标几何，并加入无穷远直线与两个虚圆点 I、J。</p>
+    <ul>
+      <li>点用三维复齐次向量表示，直线用三维复协变向量表示，圆锥曲线用 3×3 复对称矩阵表示；</li>
+      <li>坐标使用 <code>f64</code> 复数；</li>
+      <li>内置 x 轴、y 轴、无穷远直线以及虚圆点常量 XA、YA、INF、I、J；</li>
+      <li>直线与圆锥曲线的交点不再拆成两个独立“交点 1 / 交点 2”，而是一个整体对象。</li>
+    </ul>
+
+    <p>由此得到的性质包括：</p>
+    <ol>
+      <li><strong>平行线在无穷远相交</strong>，圆统一经过虚圆点；</li>
+      <li><strong>全函数</strong>：构造总有结果；零对象、退化对象、虚对象、无穷远对象是合法成员，默认不绘制或不拾取，但可以被下游继续引用；</li>
+      <li><strong>对偶是结构性的</strong>：点与线、曲线与对偶曲线、骈点与交叉直线、汆点与汆线、合点与骈叉线按同一套线性代数读法相互对应；</li>
+      <li><strong>没有“对象消失”</strong>：隐藏、退化、虚对象仍在 IR 中，只有绘制与拾取阶段会跳过它们。</li>
+    </ol>
+    <p class="note">这里的“全函数”描述的是几何语义上的统一：坐标与矩阵基于 <code>f64</code> 复数，极端退化、接近奇异与容差分类仍需具体判断，并不代表浮点运算没有误差。</p>
+
+    <h3>十类几何对象</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">类型</th>
+            <th scope="col">中文</th>
+            <th scope="col">含义</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Dot</code></td><td>点</td><td>齐次点</td></tr>
+          <tr><td><code>Line</code></td><td>直线</td><td>齐次直线</td></tr>
+          <tr><td><code>Conic</code></td><td>圆锥曲线</td><td>3×3 复对称矩阵表示的二次曲线，也包含退化情况</td></tr>
+          <tr><td><code>Ddot</code></td><td>骈点</td><td>两个点组成的无序整体，如直线与曲线交点、焦点对</td></tr>
+          <tr><td><code>XLine</code></td><td>交叉直线</td><td>两条直线组成的整体，如渐近线、切线对、交点连线</td></tr>
+          <tr><td><code>Tdot</code></td><td>汆点</td><td>三个点组成的整体</td></tr>
+          <tr><td><code>TLine</code></td><td>汆线</td><td>三条直线组成的整体</td></tr>
+          <tr><td><code>Tcir</code></td><td>汆圆</td><td>三个广义圆组成的整体</td></tr>
+          <tr><td><code>Qdot</code></td><td>合点</td><td>四个点组成的完全四点形</td></tr>
+          <tr><td><code>DXLine</code></td><td>骈叉线</td><td>一对交叉直线组成的结构，如准线、合点的骈叉线</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>为什么复合对象重要</h3>
+    <p>以“直线与圆锥曲线相交”为例。两个交点没有天然的第一、第二之分，它们可能重合、变成虚点，或其中一个移到无穷远。如果软件把它们命名为两个独立对象，那么图形连续变化时就必须决定标签如何跟随，这会产生顺序跳变或对象消失的问题。</p>
+    <p>GMK3 直接返回一个骈点，下游构造引用整个骈点。焦点对、两圆交点、切线对等结构也遵循同一思路。骈点与交叉直线对偶，汆点与汆线对偶，合点与骈叉线相连，形成从两个到四个元素的结构阶梯。</p>
+
+    <h2 id="methods">几何构造能力</h2>
+    <p>当前方法注册表包含 <strong>145 个注册方法</strong>。其中 13 个是 UI 操作顺序变体，语义与对应方法相同，只是改变实参顺序，使画布上的操作顺序与命令顺序一致。每个方法在注册时同时声明：</p>
+    <ul>
+      <li>规范名：输出类型码 + 动词 + 参数类型码；</li>
+      <li>输出与输入类型；</li>
+      <li>中文、英文别名；</li>
+      <li>中文、英文构造解释模板；</li>
+      <li>全函数求值实现。</li>
+    </ul>
+
+    <h3>圆锥曲线构造族</h3>
+    <p>方法覆盖多种由几何条件确定圆锥曲线的路线，而不仅是“五点定曲线”或“两焦点加一点”：</p>
+    <ul>
+      <li>五点确定圆锥曲线；</li>
+      <li>四点加一点处切线；</li>
+      <li>三点加两点处切线；</li>
+      <li>中心加曲线上三点；</li>
+      <li>中心、曲线上一点及其切线、另一点；</li>
+      <li>两点与切线交点确定抛物线；</li>
+      <li>两点与两条切线确定抛物线；</li>
+      <li>四切线与一切点（对偶形式）；</li>
+      <li>其他以极线、极点、共轭、焦点、准线、渐近线为工具的构造。</li>
+    </ul>
+    <p>同一个曲线对象可以在椭圆、抛物线、双曲线与退化情况之间连续变化，而不需要换一种对象类型。</p>
+
+    <h3>经典几何与整体结构</h3>
+    <ul>
+      <li><strong>四心</strong>：重心、外心、垂心、内心；</li>
+      <li><strong>圆族</strong>：外接圆、内切圆、三旁切圆、九点圆，以及三圆根心；</li>
+      <li><strong>经典点线</strong>：热尔冈点、奈格尔点、欧拉线、垂足汆点、中点汆点、旁心汆点、旁切点汆点等；</li>
+      <li><strong>变换</strong>：关于点或直线的对称，点、直线、曲线关于圆的反演；</li>
+      <li><strong>切线、极线、极点与对偶结构</strong>：统一用线性代数处理，不按点在曲线内、上、外分叉。</li>
+    </ul>
+
+    <h3>示例</h3>
+    <p>仓库的 <code>examples/</code> 中内置可加载的 .gmk3 文档，包括帕斯卡定理、布利安桑定理（Brianchon，帕斯卡的对偶）、费尔巴哈定理、九点圆锥曲线、西姆松定理、根轴、圆锥曲线作图问题、投掷代数计算器等。示例随构建内嵌，运行时不需要访问文件系统。</p>
+    <p>其中“投掷代数计算器”用点、直线与无穷远结构构造射影加法器、乘法器、调和共轭取负、倒数等部件，展示了在射影关联与调和构造层面实现算术与逻辑结构的方式。</p>
+
+    <h2 id="document">交互、文档与视图</h2>
+
+    <h3>.gmk3 文档</h3>
+    <p>.gmk3 不是软件内部的不可见配置，而是可以直接阅读、编辑和分享的文本文档：</p>
+    <ul>
+      <li>文件头：标题、副标题、注解；</li>
+      <li><code>[document]</code>：当前激活的几何图表；</li>
+      <li><code>[geometry]</code> / <code>[geometry 名字]</code>：一个或多个独立几何图表；</li>
+      <li><code>[views 名字]</code>：每个图表自己的视图列表与活动视图；每个图表至少有一个视图，缺失 <code>[views]</code> 时自动补默认平面视图；</li>
+      <li>每行构造：<code>名字 : 方法 实参... # 属性</code>；</li>
+      <li>注释：<code>//</code>、<code>/* */</code> 与整行 <code>#</code>，随文档保存、导出，并可在对象列表就地编辑。</li>
+    </ul>
+    <p>画布、对象列表、操作栏和代码页共享同一份文档模型。选中、高亮、筛选等表现状态不写入 DSL。代码页支持完整 .gmk3 编辑与自动应用，解析失败时显示带行列的结构化诊断；文档级撤销 / 重做只保存在内存中，不写入 .gmk3。</p>
+
+    <h3>画布与操作栏</h3>
+    <ul>
+      <li><strong>射影画布</strong>：平移、缩放、倾斜、绕鼠标旋转，前视 / 俯视 / 侧视 / 镜像侧视预设；</li>
+      <li><strong>压缩视图</strong>：以半球正交投影圆盘展示射影方向，可平移切点、旋转与缩放；</li>
+      <li><strong>构造操作栏</strong>：按当前对象的类型展示可行构造，支持多步填槽、点击画布或对象列表取点、在直线或曲线上自动建点、数值参数拖动、退回与取消回滚；</li>
+      <li><strong>多步构造</strong>作为一个原子撤销步骤，取消时自动生成的辅助点会按逆序删除；</li>
+      <li><strong>对象列表</strong>展示对象名称、类型、方法别名与实参，可就地编辑注释和数值实参；右键菜单可添加注释或打开构造详情弹窗；</li>
+      <li><strong>属性栏</strong>编辑选中对象的颜色、线型、粗细、显隐、标签开关与可拖动属性，并显示由方法注册表模板生成的构造解释；</li>
+      <li><strong>多几何与多视图</strong>：每个几何图表拥有独立的对象与视图集合；底部图表栏切换图表，顶部视图条管理当前图表的视图，全局标签页提供总览、代码与 AI（占位）。</li>
+    </ul>
+    <p>设计上，GMK3 保持<strong>单选</strong>：构造是“选中一个对象，再依次给出参数”的过程，不引入多选上下文。这是一个有意的取舍，让构造状态更可预测。</p>
+
+    <h2 id="architecture">架构与工程</h2>
+
+    <h3>事实源与数据流</h3>
+    <p><code>Document</code> 持有标题、副标题、注解与若干 <code>Geometry</code>；每个 <code>Geometry</code> 拥有独立的几何 IR（<code>Monkey</code>）与视图集合。数据流为：</p>
+    <pre><code>.gmk3 文本
+  → Document / Geometry
+  → Monkey IR
+  → Monkey::solve
+  → 绘制 / 拾取 / 导出帧</code></pre>
+    <p>解算按语句顺序单遍执行并缓存，结构变化时失效；样式变化不改变几何，不需要重新解算。</p>
+
+    <h3>渲染、拾取与交互</h3>
+    <ul>
+      <li><strong>渲染</strong>：wgpu 批处理绘制点、线、圆锥曲线等图元；复合对象在绘制时展开为图元；</li>
+      <li><strong>拾取</strong>：在投影后的屏幕空间按像素距离判断，点类优先于线类，并支持按类型掩码过滤；</li>
+      <li><strong>撤销 / 重做</strong>：内存文档快照；一次多步构造从开始到提交或取消是一个原子事务，不记录纯导航操作；</li>
+      <li><strong>操作栏布局</strong>：按钮、顺序、分组与槽位绑定由手写布局表决定，核心不自动推导；测试约束每个注册方法都能从界面到达。</li>
+    </ul>
+
+    <h3>平台与边界</h3>
+    <ul>
+      <li><strong>界面与核心分层</strong>：核心文档、会话与导出帧不依赖 egui；界面壳层集中在应用层；</li>
+      <li><strong>Rust / egui / wgpu</strong>：源码面向桌面（Linux / Windows / macOS）、Web（wasm / Trunk）与 Android；</li>
+      <li><strong>示例与字体</strong>：示例通过 <code>build.rs</code> 编译期内嵌；拉丁字体内嵌，中文在桌面与 Android 走系统字体回退；wasm 中文字体覆盖依赖运行环境；</li>
+      <li><strong>图片管线</strong>：PNG 离屏渲染与编码已实现，当前消费方是总览预览矩阵；文件保存、下载与分享入口尚未接入。</li>
+    </ul>
+
+    <h2 id="significance">对教育、科普、AI 协作与几何探索的意义</h2>
+
+    <h3>教育：高观点数学的概念工具</h3>
+    <p>GMK3 适合用来展示圆锥曲线、射影几何与对偶结构的统一性：学生可以直接操作无穷远直线、极线、极点、骈点与交叉直线，而不只是在公式里想象它们。对象在连续变化中保持稳定，也有助于讨论“为什么不应把两个交点强行分开命名”。</p>
+    <p>它更适合教师、竞赛教练、数学教育专业学生和对高观点数学感兴趣的学习者。对于普通中学课堂的大规模日常使用，它的概念门槛偏高，目前也暂无成体系的课程配套。</p>
+
+    <h3>科普：把抽象关系变成可见对象</h3>
+    <p>三个适合讲解的直观现象是：</p>
+    <ol>
+      <li>调整射影视角，直接看到无穷远直线与抛物线的相切关系；</li>
+      <li>拖动构型，看骈点、对偶对象与整体结构在变化中保持稳定；</li>
+      <li>用投掷代数示例说明：仅依靠射影关联与调和构造，也能搭出算术与逻辑结构。</li>
+    </ol>
+    <p>当前不足是：没有用户级时间轴与动画编排，也没有内嵌文档讲解和网页嵌入机制。它目前更适合作为讲者现场使用的探索工具，而离“读者自己打开就会玩的科普网页”还需要发布与叙事层的建设。</p>
+
+    <h3>AI 协作：可执行的文本几何层</h3>
+    <p>GMK3 的架构对程序与 AI 友好，原因在于：</p>
+    <ul>
+      <li>构造语言有固定语法、类型签名与规则；</li>
+      <li>方法注册表包含双语别名、解释与输入输出类型；</li>
+      <li>所有构造都是全函数，结果不会以异常分支消失；</li>
+      <li>解析器一次返回多个带位置的结构化诊断；</li>
+      <li>文本与画面之间是确定、可往返的关系，适合“生成—解析—求解—观察—修正”的闭环。</li>
+    </ul>
+    <p>因此它适合被用作 AI 的几何工作台：让模型写 DSL、解释构造、根据诊断修复、把文本变成可视图。</p>
+    <p class="note"><strong>需要明确的是：软件内的 AI 页目前是占位页，GMK3 没有内置 AI 助手，也没有自动定理证明。</strong>上述能力目前是架构与协作方式的基础，不是已经发布的 AI 产品。几何定理证明不在 GMK3 的目标内，属于 GMK4 的探索方向。</p>
+
+    <h3>几何能力：强在构型与语义，不是通用计算或证明</h3>
+    <p>GMK3 的强项是射影关联、对偶、圆锥曲线构造、复交点、退化情形、动态稳定性和多视角观察。它不提供通用符号计算、函数绘图、3D 几何或自动定理证明。它也不追求成为“给出严格证明”的系统：它做的是把构型表达出来、稳定地算出来、清晰地显示出来，并让构造可被复现和继续引用。</p>
+
+    <h2 id="comparison">与同类软件的定位差异</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">软件 / 类别</th>
+            <th scope="col">主要强项</th>
+            <th scope="col">GeoMKY 3 的差异</th>
+            <th scope="col">选择建议</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>GeoGebra</td>
+            <td>通用数学工具生态，函数、几何、代数、表格、3D、课程资源与社区</td>
+            <td>专注射影与复几何、圆锥曲线深度、复合对偶对象、文本事实源</td>
+            <td>需要通用课堂工具、CAS、3D 或成熟课程库时选 GeoGebra；需要研究射影 / 圆锥曲线构型或文本化几何时考虑 GMK3</td>
+          </tr>
+          <tr>
+            <td>Desmos</td>
+            <td>函数绘图、交互体验、分享与嵌入</td>
+            <td>研究对象是射影构造与圆锥曲线，不是函数图像</td>
+            <td>画函数图、做互动图表时选 Desmos</td>
+          </tr>
+          <tr>
+            <td>Cinderella</td>
+            <td>动态几何与射影几何方向的前辈，数学深度高</td>
+            <td>强化了圆锥曲线优先的方法族、骈点 / 汆点等独立对偶类型、多视图与跨平台、类型化 DSL</td>
+            <td>两者在“几何深度”上最接近；GMK3 是面向当前平台与文本工作流的重新实现</td>
+          </tr>
+          <tr>
+            <td>定理证明工具（如 Lean / Coq、GCLC 等）</td>
+            <td>形式化证明或自动定理证明</td>
+            <td>不做严格证明，强在构造探索与可视化</td>
+            <td>需要机器可检验的证明时使用证明工具；GMK3 可作为构造与猜想的探索环境，GMK4 才探索推理衔接</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>GMK3 不追求“功能数量上全面超过 GeoGebra”。它选择的是一条更窄的路线：把射影几何与圆锥曲线做成统一、稳定、可文本复现、可被程序读取的交互环境。</p>
+
+    <h2 id="roadmap">开发进展与路线图</h2>
+    <p class="muted">以下状态依据 GMK3 仓库开发文档，最后核对：2026-12-18。</p>
+
+    <h3>已落地</h3>
+    <ul>
+      <li>复射影几何内核、10 类对象、145 个注册构造方法（含 13 个操作顺序变体）；</li>
+      <li>全函数构造与虚对象 / 退化对象处理；</li>
+      <li>射影视角画布、压缩视图；</li>
+      <li>多几何图表、多视图标签页、总览；</li>
+      <li>.gmk3 解析、结构化诊断、序列化、注释往返；</li>
+      <li>代码页编辑、对象列表注释 / 数值编辑、属性栏与构造解释、操作栏、自动建点、取消回滚、待定条；</li>
+      <li>四主题、中英双语、内存撤销 / 重做；</li>
+      <li>示例编译期内嵌；PNG 离屏渲染、编码与总览缩略图，视图导出预设（<code>image=WxH@scale</code>、<code>export_theme=...</code>）可随 .gmk3 往返；</li>
+      <li>桌面、Web、Android 的构建配置与平台适配层；</li>
+      <li>覆盖解析 / 序列化 / 诊断、方法注册表、解算 / 绘制 / 拾取、几何构造性质与操作栏布局的自动化测试。</li>
+    </ul>
+
+    <h3>当前边界与待办</h3>
+    <ul>
+      <li>直线 / 曲线标签绘制尚未完成（目前画布只绘制点标签）；</li>
+      <li>内嵌 Markdown 文档面板尚未实现；</li>
+      <li>右键菜单“构造详情”弹窗仍为占位，构造解释显示在属性栏；</li>
+      <li>用户级动画、时间轴与几何滑块未带入 GMK3；</li>
+      <li>内置 AI 助手未实现（AI 页为占位）；</li>
+      <li>自动定理证明不在 GMK3 范围，属于后续 GMK4 探索方向；</li>
+      <li>PNG / SVG / PDF 文件导出与保存 / 下载 / 分享入口尚未落地；SVG、PDF 导出仍在路线图；</li>
+      <li>数值基于 <code>f64</code>，极端退化与容差情形仍需具体判断。</li>
+    </ul>
+
+    <h3>后续方向</h3>
+    <ul>
+      <li>图片文件导出（PNG、SVG、PDF 等）与保存 / 分享流程；</li>
+      <li>文档面板与更完整的构造讲解能力；</li>
+      <li>标签与图形展示完善；</li>
+      <li>以可校验 DSL 闭环为基础的 AI 辅助构造与解释探索；</li>
+      <li>GMK4 的几何推理与形式化探索。</li>
+    </ul>
+    <p class="muted">以上为方向说明，不代表已经发布的承诺或时间表。</p>
+
+    <h2 id="audience">适合谁，不适合谁</h2>
+    <h3>适合</h3>
+    <ul>
+      <li>想从射影 / 高观点理解圆锥曲线的教师、竞赛教练与高年级学生；</li>
+      <li>几何爱好者与探索者；</li>
+      <li>数学教育、几何软件或 AI for Math 方向的研究者与开发者；</li>
+      <li>喜欢文本化、可复现构造流程的人。</li>
+    </ul>
+    <h3>可能不适合</h3>
+    <ul>
+      <li>只想画一条函数图像或做统计图的人；</li>
+      <li>需要 3D 几何、CAS、表格或完整课堂课件库的人；</li>
+      <li>期待一键自动证明或一键生成完整解答的人；</li>
+      <li>不愿接触文本构造记录或射影几何概念、只希望使用低门槛画图工具的人。</li>
+    </ul>
+
+    <h2 id="start">开始使用</h2>
+    <ul>
+      <li><a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验 GeoMKY 3</a></li>
+      <li><a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub 仓库</a></li>
+      <li><a href="../history/">查看 GMK1 → GMK3 的历史</a></li>
+      <li><a href="../">返回首页</a></li>
+    </ul>
+    <p>仓库内的 <code>doc/work/</code> 提供架构、几何模型、UI、操作栏、注释、导出与设计决策文档；<code>examples/</code> 提供可加载示例。</p>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="页脚导航">
+      <a href="../">首页</a>
+      <a href="./">GMK3 深页</a>
+      <a href="../history/">历史与归档</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 在线版</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 源码</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 归档仓库</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 归档仓库</a>
+    </nav>
+    <p>geomky.cloud 是 GeoMKY 系列的官方信息源，由 Duo / Duo-Star 维护。最后更新：2026-12-18。</p>
+    <p>许可证：GMK1 为 Apache-2.0；GMK2、GMK3 为 MIT。具体条款以各仓库 <code>LICENSE</code> 文件为准。</p>
+  </footer>
+</body>
+</html>

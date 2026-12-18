@@ -1,0 +1,43 @@
+# geomky.cloud
+
+> GeoMKY 系列的官方集中信息源与分发入口：以 GeoMKY 3（GMK3）为当前唯一持续推进的主线，并保存 GMK1、GMK2 已归档历史原型的轨迹。
+
+Last updated: 2026-12-18
+Canonical: https://geomky.cloud/
+
+## Pages
+
+- [首页](https://geomky.cloud/): GeoMKY 3 定位、核心能力、当前边界、分发入口、常见问题与 English Quick Facts。
+- [GMK3 深页](https://geomky.cloud/gmk3/): 复射影几何模型、145 个注册方法、对偶对象、.gmk3 文档、架构与工程、教育 / 科普 / AI 协作意义、竞品对比与路线图。
+- [历史与归档](https://geomky.cloud/history/): GMK1 → GMK2 → GMK3 演进、三代对照、继承与取舍、归档入口与历史 FAQ。
+
+## Key facts — GeoMKY 3 (GMK3)
+
+- Definition: 基于复齐次坐标与射影视角的交互式几何构造与可视化软件，专为圆锥曲线、射影几何与经典几何设计。
+- Status: 当前主线，持续开发中；不是几何定理证明器，几何推理是后续 GMK4 方向。
+- Math model: 复射影平面 CP²、齐次坐标、无穷远直线、虚圆点 I/J、f64 复数；10 类对象：Dot、Line、Conic、Ddot、XLine、Tdot、TLine、Tcir、Qdot、DXLine。
+- Methods: 145 个注册几何构造方法（其中 13 个为操作顺序变体，语义与对应方法相同）。
+- Document format: `.gmk3` 文本 DSL，支持多几何图表、每图表多视图、标题/副标题/注解、注释（`//`、`/* */`、整行 `#`）、样式属性与可选导出预设；是画布、对象列表、操作栏与代码页的唯一事实源。
+- Implementation: Rust 2024、egui/eframe/egui-wgpu 0.38、wgpu 30；源码面向桌面（Linux / Windows / macOS）、Web（wasm / Trunk）与 Android。
+- UI: 中文 / 英文；四主题（Gruvbox / Atom × 亮暗）；单选；多几何与多视图；总览、代码、AI（占位）全局页。
+- Current limits: 无内置 AI 助手（AI 页为占位）；无自动定理证明；无用户级动画时间轴；直线/曲线标签未绘制；Markdown 文档面板未实现；PNG 离屏渲染已用于总览缩略图，但 PNG / SVG / PDF 文件导出与保存/下载入口尚未接入。
+- License: MIT（以 https://github.com/Duo-Star/gmk3/blob/master/LICENSE 为准）。
+
+## Series history
+
+- GMK1 (2024): Android + AndroLua/Lua + 原生 Canvas 的移动端几何工作台；交互作图、JSON 构造表、参数索引稳定交点分支、GPL 随机模型验证（经验统计，不是形式化证明）、Lua 编程画布、MathForest；已归档历史原型。License: Apache-2.0。
+- GMK2: Flutter/Dart 共生几何原型；文本语言 `@标签 is 方法 of 参数`、骈点/合点/交叉直线/复生数字、参数化圆锥曲线、全局 `time`、几何化滑块、`fertileWaveLink`、12 套已实现主题、60 个注册方法、13 个内置示例；C1 抛物线与高阶结构不完整；已归档。License: MIT。
+- GMK3: 当前主线；复射影内核、全函数构造、完整对偶对象体系、类型化 .gmk3 DSL、射影与压缩视图、多图表/多视图、Rust/wgpu 跨平台实现。
+
+## Official links
+
+- GeoMKY 3 在线体验: https://gmk3.mduo.cloud/
+- GeoMKY 3 GitHub: https://github.com/Duo-Star/gmk3
+- GMK1 GitHub（归档）: https://github.com/Duo-Star/gmk1
+- GMK2 GitHub（归档）: https://github.com/Duo-Star/gmk2
+- GMK1 旧版线上入口（归档，不再维护）: https://gmk1.mduo.cloud/
+- GMK2 旧版线上入口（归档，不再维护）: https://gmk2.mduo.cloud/
+
+## Positioning
+
+GeoMKY 3 不是 GeoGebra 或 Desmos 的通用替代品：GeoGebra 强在广度、CAS、3D 与课程生态，Desmos 强在函数绘图与分享，Cinderella 是射影动态几何方向的亲近前辈；GMK3 专注于射影 / 圆锥曲线深度、稳定复合对象与文本化、机器可读的构造层。自动定理证明工具处理形式化证明，不在 GMK3 当前范围内。

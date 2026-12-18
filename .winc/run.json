@@ -1,0 +1,12 @@
+{
+  // 每项需要 name 和 command；args、cwd、env 为可选项。
+  "configurations": [
+    {
+      "name": "npx serve .",
+      "command": "npx serve .",
+      "args": [],
+      "cwd": ".",
+      "env": {}
+    }
+  ]
+}

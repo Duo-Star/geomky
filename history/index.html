@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoMKY 历史轨迹：从 GMK1、GMK2 到 GMK3（GMK3 为当前主线）</title>
+  <meta name="description" content="GeoMKY 系列三代演进：GMK1 的移动端作图、GPL 随机验证与 Lua 编程；GMK2 的共生几何、文本语言与时间动画原型；GMK3 的复射影内核与工程化。了解每代的贡献、局限与归档状态。">
+  <link rel="canonical" href="https://geomky.cloud/history/">
+  <meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111417" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="GeoMKY 历史轨迹：从 GMK1、GMK2 到 GMK3（GMK3 为当前主线）">
+  <meta property="og:description" content="GeoMKY 系列三代演进：GMK1 的移动端作图、GPL 随机验证与 Lua 编程；GMK2 的共生几何、文本语言与时间动画原型；GMK3 的复射影内核与工程化。了解每代的贡献、局限与归档状态。">
+  <meta property="og:url" content="https://geomky.cloud/history/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="GeoMKY 历史轨迹：从 GMK1、GMK2 到 GMK3（GMK3 为当前主线）">
+  <meta name="twitter:description" content="GMK1 的移动端作图与 Lua 编程、GMK2 的共生几何与时间动画原型，以及作为当前主线的 GMK3 的复射影内核与工程化。">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://geomky.cloud/history/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "首页",
+            "item": "https://geomky.cloud/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "历史",
+            "item": "https://geomky.cloud/history/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://geomky.cloud/history/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "GMK1 和 GMK2 现在还能用吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "源码仍保留在 GitHub，但两者都已归档、不再维护。旧版线上原型入口保留作历史展示，不再更新；不建议新用户从旧版本开始。请使用当前主线 GeoMKY 3。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么 GMK1 的 GPL 不算形式化证明？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GPL 通过随机生成满足前提的模型来统计结论成立的比例，可以提示命题可能不成立或遗漏条件，依赖样本数、随机源与浮点容差，属于经验验证，也不输出形式化证明。形式化证明要求从公理和规则出发、每一步可机器检验，二者不是一回事。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么 GMK3 暂未带回来动画与随机验证？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "GMK3 这一阶段优先建立复射影内核、对偶对象、全函数语义、文本事实源与跨平台工程基础。动态表达和验证都需要在新的架构上重新设计，不能直接照搬原型实现。它们是值得继续探索的方向，但不在“GMK3 已具备”的清单里。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="geomky.cloud 首页">GeoMKY</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../gmk3/">GeoMKY 3</a>
+      <a href="./" aria-current="page">历史</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../">首页</a> / <span aria-current="page">历史</span>
+    </nav>
+
+    <h1>从 GMK1 到 GMK3：三代 GeoMKY 的轨迹</h1>
+    <p class="lead">GeoMKY 系列已经历三代。它们不是功能简单叠加的版本号，而是围绕“如何让几何可计算、可观察、可传播”做出的三次不同取舍。</p>
+    <p><strong>当前唯一持续开发的主线是 GeoMKY 3（GMK3）。</strong>GMK1 与 GMK2 是历史原型，已归档，不再维护；本文保留它们的设计贡献、局限与源码入口。如果你现在想使用 GeoMKY，请直接前往 <a href="../gmk3/">GeoMKY 3</a>，或<a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a>。</p>
+
+    <h2 id="timeline">时间线</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">版本</th>
+            <th scope="col">时间与形态</th>
+            <th scope="col">技术栈</th>
+            <th scope="col">一句话</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>GMK1</td>
+            <td>2024，Android 移动端一体化工具</td>
+            <td>AndroLua / Lua + Android 原生 Canvas</td>
+            <td>把交互作图、随机命题验证与 Lua 可编程画布放进同一台手机</td>
+          </tr>
+          <tr>
+            <td>GMK2</td>
+            <td>Flutter 原型展品，已归档</td>
+            <td>Flutter / Dart + CustomPainter</td>
+            <td>让“共生几何”以文本、时间动画和主题化画布活起来</td>
+          </tr>
+          <tr>
+            <td>GMK3</td>
+            <td>当前主线，持续开发中</td>
+            <td>Rust + egui / wgpu，Web / 桌面 / Android</td>
+            <td>把同一组想法推进到复射影内核、对偶对象与类型化 DSL</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">说明：GMK1 的本地仓库目录位于 Dart 项目路径下，但它本身是 Android + AndroLua/Lua 项目。GMK2 才是 Flutter / Dart 项目。</p>
+
+    <h2 id="overview">三代一览</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">维度</th>
+            <th scope="col">GMK1</th>
+            <th scope="col">GMK2</th>
+            <th scope="col">GMK3</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>几何基础</td>
+            <td>实数平面解析几何</td>
+            <td>实平面构造向量，加入共生量与参数化圆锥曲线</td>
+            <td>复射影平面、齐次坐标、无穷远线、虚圆点</td>
+          </tr>
+          <tr>
+            <td>表达方式</td>
+            <td>触屏工具 + JSON 构造表 + GPL + Lua</td>
+            <td><code>@标签 is 方法 of 参数</code> 文本语言</td>
+            <td>.gmk3 分区文档 + 类型码 DSL</td>
+          </tr>
+          <tr>
+            <td>核心抽象</td>
+            <td>参数索引稳定交点分支</td>
+            <td>骈点、合点、交叉直线、复生数字（另有基础 TPoint 类型）</td>
+            <td>完整对偶阶梯：骈点 / 交叉直线、汆点 / 汆线 / 汆圆、合点 / 骈叉线</td>
+          </tr>
+          <tr>
+            <td>方法 / 指令规模</td>
+            <td>覆盖基础作图、MathForest、Lua 绘图</td>
+            <td>60 个注册方法，13 个内置示例</td>
+            <td>145 个注册方法（其中 13 个为操作顺序变体）</td>
+          </tr>
+          <tr>
+            <td>动态能力</td>
+            <td>Lua 动画、滑块与物理质点</td>
+            <td>全局 <code>time</code>、几何化滑块、波动连接</td>
+            <td>交互构造强，但无用户级动画时间轴（仅局部镜头动效）</td>
+          </tr>
+          <tr>
+            <td>验证能力</td>
+            <td>GPL 随机模型验证（统计成立比例，非形式化证明）</td>
+            <td>无</td>
+            <td>无；几何推理是 GMK4 方向</td>
+          </tr>
+          <tr>
+            <td>工程状态</td>
+            <td>原型，工具完整度不均</td>
+            <td>原型展品，已归档</td>
+            <td>测试与跨平台构建约束下的持续主线</td>
+          </tr>
+          <tr>
+            <td>定位</td>
+            <td>移动端几何实验室</td>
+            <td>共生几何可视化现场</td>
+            <td>高观点圆锥曲线与射影几何工作台</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="gmk1">GMK1：可编程、可验证的移动几何实验室（2024）</h2>
+    <p>GMK1 是系列的起点。它不只是一个画图板，而是由文件管理器组织起来的移动端工作台：</p>
+    <ul>
+      <li><strong>.gmk 图形</strong>：触屏作图、对象属性、JSON 构造表与依赖重算；</li>
+      <li><strong>.gp 命题</strong>：GPL 语言用 <code>$ @ ! ?</code> 描述对象、约束、排除条件与待验证结论，随机生成大量模型并统计结论成立比例；</li>
+      <li><strong>.lua 程序</strong>：内置 Lua 编辑器与绘图库，支持函数、曲线、圆锥曲线、动画、滑块、物理质点；</li>
+      <li><strong>Sun 科学计算器与 MathForest</strong>：向量、直线、圆、圆锥曲线、复数、方程、物理、统计等自研库。</li>
+    </ul>
+
+    <h3>代表性贡献</h3>
+    <ul>
+      <li><strong>参数索引稳定交点分支</strong>：圆上的点用 θ、直线上的点用 λ 参数表示；求交后按参数排序，交点保存 <code>{obj1, obj2, index}</code>，在实交点连续变化时减少标签互相跳变。这是后来“把一对交点视为整体”的思想前身；相切、无实交点或参数跨周期边界仍是原型期的数值限制。</li>
+      <li><strong>GPL 随机模型验证</strong>：把几何题写成约束，让程序随机生成模型并统计结论成立比例与不成立比例。它做的是经验验证，可提示命题可能不成立或遗漏条件；不输出形式化证明，也不是具体反例生成器。</li>
+      <li><strong>移动端三合一</strong>：把作图、验证、编程放进同一个 Android App，共享同一套 MathForest 数学引擎。</li>
+    </ul>
+
+    <h3>局限</h3>
+    <ul>
+      <li>以实数平面解析几何为主，没有虚交点、无穷远与退化的统一射影处理；</li>
+      <li>部分工具入口未接通，工具完整度不均（例如中垂线仅保留入口，切线工具主要面向圆）；</li>
+      <li>工程上属于探索期原型，主要面向 Android；</li>
+      <li>随机验证依赖样本数量、随机源与容差设置，不能替代证明。</li>
+    </ul>
+
+    <p><strong>状态：历史原型，已归档，不再维护。</strong></p>
+    <ul>
+      <li>源码：<a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 归档仓库</a></li>
+      <li>旧版线上入口（归档，不再维护）：<a href="https://gmk1.mduo.cloud/" rel="noopener">https://gmk1.mduo.cloud/</a></li>
+    </ul>
+
+    <h2 id="gmk2">GMK2：共生几何的动态可视化原型（Flutter / Dart）</h2>
+    <p>GMK2 是 GMK1 之后用 Flutter / Dart 重写的原型。它没有走到完整产品，却系统地把“共生几何”做成了可运行、可观看的界面。</p>
+
+    <h3>代表性贡献</h3>
+    <ul>
+      <li><strong>文本构造语言</strong>：用 <code>@标签 is 方法 of 参数</code> 逐行书写构造；参数用 <code>&lt;标签&gt;</code> 引用已有对象，支持 <code>//</code>、<code>/* */</code> 与双反引号 <code>``...``</code> 注释、<code>&gt;name</code> 等元信息、<code>#标签</code> 样式指令与标准化导出。</li>
+      <li><strong>复生对象</strong>：<code>DPoint</code>（骈点）、<code>QPoint</code>（合点）、<code>XLine</code>（交叉直线）以及 <code>DNum / TNum / QNum</code> 复生数字，让“一对 / 一组几何结果”作为整体流动；配套求交、切线、索引与调和构造。另有基础 <code>TPoint</code>（汆点）类型与创建指令。</li>
+      <li><strong>参数化圆锥曲线</strong>：<code>Conic0 = p + cosθ·u + sinθ·v</code>、<code>Conic2 = p + t·u + (1/t)·v</code>，用中心与共轭 / 渐近方向直接构造椭圆型与双曲型曲线。</li>
+      <li><strong>动态表达</strong>：运行时全局 <code>time</code>、画布里的几何化滑块、拖动索引点、随帧求值。滑块本身就是可被引用、被样式化的几何对象。</li>
+      <li><strong>视觉语言</strong>：12 套已实现的内置主题（<code>banana</code>、<code>forest</code>、<code>castle</code>、<code>autumn</code>、<code>polar</code>、<code>moon</code>、<code>volcano</code>、<code>deep-ocean</code>、<code>universe</code>、<code>observatory</code>、<code>pakoo-night</code>、<code>ruins</code>）、18 种命名色、选中高亮，以及 <code>fertileWaveLink</code> 波动连接——用随时间起伏的波形连接骈点的两个分点，选中骈点时也会自动显示这条联系波，把“它们属于同一个整体”直接画出来。</li>
+    </ul>
+
+    <h3>局限</h3>
+    <ul>
+      <li>数学基础仍主要是实平面构造向量，尚未达到 GMK3 的复射影统一；</li>
+      <li><code>C1</code> 抛物线实现仍不完整，直线与抛物线求交仍是占位实现；</li>
+      <li>汆点仅有基础类型，汆线、汆圆及其派生构造没有系统展开；</li>
+      <li>复杂曲线的拾取与数值鲁棒性有限；</li>
+      <li>部分工具栏入口未接通；项目作为原型展品归档，不再维护。</li>
+    </ul>
+
+    <p><strong>状态：历史原型 / 原型展品，已归档，不再维护。</strong></p>
+    <ul>
+      <li>源码：<a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 归档仓库</a></li>
+      <li>旧版线上入口（归档，不再维护）：<a href="https://gmk2.mduo.cloud/" rel="noopener">https://gmk2.mduo.cloud/</a></li>
+    </ul>
+
+    <h2 id="gmk3">GMK3：当前主线</h2>
+    <p>GMK3 用 Rust 重写，把前两代的核心问题带到了更彻底的基础之上：</p>
+    <ul>
+      <li>从“实平面 + 稳定索引 / 共生对象”推进到<strong>复射影平面 + 齐次坐标 + 全函数构造</strong>；</li>
+      <li>注册方法达到 145 个（其中 13 个为操作顺序变体），形成圆锥曲线、极线极点、四心、内外接圆、反演、对称等完整方法族；</li>
+      <li>把骈点 / 交叉直线、汆点 / 汆线 / 汆圆、合点 / 骈叉线的对偶关系做成<strong>一等对象体系</strong>；</li>
+      <li>把构造语言升级为带分区、注释、多图表、多视图的 <strong>.gmk3 文档</strong>；</li>
+      <li>用 <strong>egui + wgpu</strong> 实现射影视角、压缩视图、多视图与跨平台运行。</li>
+    </ul>
+    <p>GMK3 是当前唯一持续推进的版本。完整能力、架构与边界见 <a href="../gmk3/">GeoMKY 3 深页</a>。</p>
+
+    <h2 id="continuity">变与不变：能力并不是单调累加</h2>
+    <p>GMK3 增强了数学严谨性、构型深度与工程质量，但并没有把前两代的所有能力原样带入。诚实理解这些取舍，有助于看清三代各自的定位。</p>
+
+    <h3>继承并升级的</h3>
+    <ul>
+      <li>文本描述几何构造、可复现与可分享；</li>
+      <li>把成对 / 成组结果作为整体对象；</li>
+      <li>交点分支与对象命名的稳定性；</li>
+      <li>圆锥曲线作为核心对象；</li>
+      <li>主题化画布、跨平台运行与示例引导。</li>
+    </ul>
+
+    <h3>GMK3 当前没有继承或主动取舍的</h3>
+    <ul>
+      <li><strong>GMK2 的原生时间动画与几何化滑块</strong>：GMK3 保留相机视角切换等局部动效，但没有用户级时间轴和全局 <code>time</code> 驱动；这使它在动态科普演示上反而不如 GMK2 直接。</li>
+      <li><strong>GMK1 的 GPL 随机模型验证</strong>：GMK3 不做命题随机检验；推理与形式化探索被放到 GMK4 的方向中。</li>
+      <li><strong>GMK1 的 Lua 全功能可编程性</strong>：GMK3 的扩展方式是方法注册表，不开放通用脚本；这对稳定性和性能有利，但扩展门槛与自由度不同。</li>
+      <li><strong>GMK1 的移动优先低门槛工具流，以及 GMK2 的 12 套主题与波动连接</strong>：GMK3 更偏桌面工作流，界面与视觉更克制，面向的是理解射影概念的进阶用户。</li>
+    </ul>
+
+    <p>换句话说：<strong>GMK1 证明了几何可以被计算、验证和编程；GMK2 证明了共生对象可以被文本构造、被时间驱动、被可视化；GMK3 则先把数学语义、正确性、性能与工程基础做扎实。</strong>动态表达与验证并不是被否定，而是尚未在 GMK3 的新基础上重新长出来。</p>
+
+    <h2 id="archive">归档入口与当前主线</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">版本</th>
+            <th scope="col">状态</th>
+            <th scope="col">入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>GeoMKY 3</td>
+            <td>当前主线，持续开发中</td>
+            <td><a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a> · <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a></td>
+          </tr>
+          <tr>
+            <td>GMK2</td>
+            <td>已归档原型展品，不再维护</td>
+            <td><a href="https://github.com/Duo-Star/gmk2" rel="noopener">GitHub 归档仓库</a> · <a href="https://gmk2.mduo.cloud/" rel="noopener">旧版原型入口（归档）</a></td>
+          </tr>
+          <tr>
+            <td>GMK1</td>
+            <td>已归档历史原型，不再维护</td>
+            <td><a href="https://github.com/Duo-Star/gmk1" rel="noopener">GitHub 归档仓库</a> · <a href="https://gmk1.mduo.cloud/" rel="noopener">旧版原型入口（归档）</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="faq">历史页常见问题</h2>
+
+    <article class="faq-item">
+      <h3>GMK1 和 GMK2 现在还能用吗？</h3>
+      <p>源码仍保留在 GitHub，但两者都已归档、不再维护。旧版线上原型入口保留作历史展示，不再更新；不建议新用户从旧版本开始。请使用当前主线 <a href="https://gmk3.mduo.cloud/" rel="noopener">GeoMKY 3</a>。</p>
+    </article>
+
+    <article class="faq-item">
+      <h3>为什么 GMK1 的 GPL 不算形式化证明？</h3>
+      <p>GPL 通过随机生成满足前提的模型来统计结论成立的比例，可以提示命题可能不成立或遗漏条件，依赖样本数、随机源与浮点容差，属于经验验证，也不输出形式化证明。形式化证明要求从公理和规则出发、每一步可机器检验，二者不是一回事。</p>
+    </article>
+
+    <article class="faq-item">
+      <h3>为什么 GMK3 暂未带回来动画与随机验证？</h3>
+      <p>GMK3 这一阶段优先建立复射影内核、对偶对象、全函数语义、文本事实源与跨平台工程基础。动态表达和验证都需要在新的架构上重新设计，不能直接照搬原型实现。它们是值得继续探索的方向，但不在“GMK3 已具备”的清单里。</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="页脚导航">
+      <a href="../">首页</a>
+      <a href="../gmk3/">GMK3 深页</a>
+      <a href="./">历史与归档</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 在线版</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 源码</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 归档仓库</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 归档仓库</a>
+    </nav>
+    <p>geomky.cloud 是 GeoMKY 系列的官方信息源，由 Duo / Duo-Star 维护。最后更新：2026-12-18。</p>
+    <p>许可证：GMK1 为 Apache-2.0；GMK2、GMK3 为 MIT。具体条款以各仓库 <code>LICENSE</code> 文件为准。</p>
+  </footer>
+</body>
+</html>
