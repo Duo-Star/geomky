@@ -8,7 +8,7 @@ Canonical: https://geomky.cloud/
 ## Pages
 
 - [首页](https://geomky.cloud/): GeoMKY 3 定位、示例图书馆显著入口与截图流水线橱窗、核心能力、当前边界、分发入口、常见问题与 English Quick Facts。
-- [GMK3 深页](https://geomky.cloud/gmk3/): 复射影几何模型、145 个注册方法、对偶对象、.gmk3 文档、架构与工程、教育 / 科普 / AI 协作意义、竞品对比与路线图。
+- [GMK3 文档](https://geomky.cloud/gmk3_doc/): 复射影几何模型、145 个注册方法、对偶对象、.gmk3 文档、架构与工程、教育 / 科普 / AI 协作意义、竞品对比与路线图。
 - [示例库](https://geomky.cloud/examples/): GMK3 仓库 `examples/` 中现有全部 19 个 `.gmk3` 示例的总览；每个示例有独立页面、完整源码、静态语法高亮与结构统计。
 - [历史与归档](https://geomky.cloud/history/): GMK1 → GMK2 → GMK3 演进、三代对照、继承与取舍、归档入口与历史 FAQ。
 

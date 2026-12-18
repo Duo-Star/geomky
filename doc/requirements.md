@@ -45,7 +45,7 @@ GeoMKY 系列已经历三代：
 
 ```
 /                       首页：定位、速览、核心能力、进展与边界、历史入口、示例库入口、分发入口、FAQ、English Quick Facts
-/gmk3/                  GMK3 深页：能力、架构精神、教育/科普/AI/几何意义、对比、边界、路线图、示例库入口
+/gmk3_doc/                  GMK3 深页：能力、架构精神、教育/科普/AI/几何意义、对比、边界、路线图、示例库入口
 /examples/              示例库总览：GMK3 仓库 examples/ 下现有全部 .gmk3 示例（当前 19 个）
 /examples/<slug>/       19 个示例详情页：说明、结构统计、所用方法、完整高亮源码、前后导航
 /history/               历史页：GMK1 → GMK2 → GMK3，三代对照、继承与取舍、归档仓库与旧版归档入口
@@ -53,7 +53,7 @@ GeoMKY 系列已经历三代：
 
 - **顶部导航**：`GeoMKY 3` / `示例库` / `历史` / `在线体验`（外链 GMK3） / `GitHub`（外链 GMK3 仓库）。
 - **面包屑**：内页为 `首页 / 当前页` 或 `首页 / 示例库 / 示例标题`，其中“首页”链接回 `/`；正文也包含回首页链接。
-- **正文内链**：首页链接到 `/gmk3/`、`/examples/` 与 `/history/`；GMK3 深页与首页链接到示例库；示例详情页提供返回示例库、上一个/下一个示例与 GitHub 原文件链接。
+- **正文内链**：首页链接到 `/gmk3_doc/`、`/examples/` 与 `/history/`；GMK3 深页与首页链接到示例库；示例详情页提供返回示例库、上一个/下一个示例与 GitHub 原文件链接。
 - **页脚**：维护者署名 Duo / Duo-Star、首页 / 示例库 / GMK3 深页 / 历史页导航、GMK3 在线入口、三个 GitHub 仓库、最后更新日期、许可证说明（GMK1 Apache-2.0；GMK2、GMK3 MIT，指向仓库 LICENSE）。
 - 历史页承担旧版本分发，但旧版入口必须与 GMK3 主 CTA 区分并标注归档状态。
 
@@ -114,7 +114,7 @@ GeoMKY 系列已经历三代：
 - 源码必须与仓库原文件逐字一致；大文件（如 `boring.gmk3`）需给出规模提示。
 - 每个示例详情页嵌入 GMK3 在线版预览窗口（`https://gmk3.mduo.cloud/?ex=<slug>.gmk3`），并提供在新窗口打开的链接；预览使用原生 `<iframe>`，不引入站点 JavaScript。
 - 语法高亮作用域参考 `editors/vscode/syntaxes/gmk3.tmLanguage.json` 的 TextMate 语法，使用预生成静态 HTML `<span>` + CSS，无 JavaScript；关闭 CSS 后仍显示完整原始文本。
-- 首页、GMK3 深页、主导航与页脚均需有示例库入口；首页首屏需有显著的示例图书馆按钮与 CSS 流水线截图橱窗（悬停/聚焦暂停，`prefers-reduced-motion` 下静止展示，无 JavaScript）。
+- 首页、GMK3 深页、主导航与页脚均需有示例库入口；首页首屏需有显著的示例图书馆按钮与 CSS 流水线截图橱窗（悬停/聚焦暂停，`prefers-reduced-motion` 下静止展示，无 JavaScript）；首页需有指向作者个人网站 `https://www.mduo.cloud/` 的头像入口卡片。
 
 ## 6. 搜索引擎与 AI 检索要求
 
@@ -122,7 +122,7 @@ GeoMKY 系列已经历三代：
 
 - **内容在初始 HTML 中**：不依赖客户端渲染、滚动加载或点击展开。
 - **语义化 HTML**：每页一个 `h1`，标题层级连续；使用 `header` / `main` / `section` / `article` / `footer` / `nav`；关键信息不放在图片里。
-- **每页聚焦一个主题**：首页讲定位与入口；`/gmk3/` 讲能力与架构；`/examples/` 与详情页讲真实示例；`/history/` 讲演进。
+- **每页聚焦一个主题**：首页讲定位与入口；`/gmk3_doc/` 讲能力与架构；`/examples/` 与详情页讲真实示例；`/history/` 讲演进。
 - **可见内容与结构化数据一致**：JSON-LD 与页面可见正文、FAQ 文本一致。
 
 ### 6.2 单页要求（已实现）
@@ -136,7 +136,7 @@ GeoMKY 系列已经历三代：
 ### 6.3 站点级要求（已实现）
 
 - `robots.txt`：允许所有搜索与 AI 抓取器访问公开内容（显式允许常见 AI 抓取器并保留通配允许），不使用 `noai`；声明 sitemap 地址。
-- `sitemap.xml`：覆盖全部 23 个页面（`/`、`/gmk3/`、`/examples/`、19 个 `/examples/<slug>/`、`/history/`），带 `lastmod`。
+- `sitemap.xml`：覆盖全部 23 个页面（`/`、`/gmk3_doc/`、`/examples/`、19 个 `/examples/<slug>/`、`/history/`），带 `lastmod`。
 - JSON-LD：
   - `WebSite`：站点名、URL、描述；
   - `SoftwareApplication`（GMK3）：名称、类别、操作系统、URL、`applicationUrl`、GitHub `sameAs`、MIT 许可证、版本；
@@ -158,9 +158,9 @@ GeoMKY 系列已经历三代：
 
 - 纯静态站点，规范域名为 `https://geomky.cloud/`；支持 GitHub Pages 与 Vercel 两种静态托管，两者均只发布公开站点文件；不依赖数据库、服务端或运行时框架。
 - 语义化 HTML + 极少 CSS；无 JavaScript；关闭 CSS 后仍可读、可导航、链接可用；语法高亮依赖静态 `<span>`，关闭 CSS 后仍显示完整原始 `.gmk3` 文本；亮 / 暗主题采用 Gruvbox 风格，配色参考 GMK3 内部 Gruvbox 主题与代码编辑器。
-- 系统字体；除首页示例橱窗的本地压缩截图外无图片/字体等额外资源请求；响应式流式排版，宽表格可横向滚动，320–400px 宽度可读。
+- 英文非代码字体使用本地 Jost 可变字体（`assets/fonts/Jost-Variable.ttf`，`font-display: swap`，附 `OFL-Jost.txt` 许可证）；中文回退系统字体，代码保持系统等宽字体；除首页示例橱窗的本地压缩截图外无其他图片资源请求；响应式流式排版，宽表格可横向滚动，320–400px 宽度可读。
 - 基本可访问性：颜色对比、可见焦点、跳到正文链接、语义标签、`lang`、标题层级；可横向滚动代码块支持键盘聚焦。
-- 性能目标：首屏纯文本为主，无渲染阻塞脚本/字体/大图；大示例页（`boring.gmk3`）仅在其自身页面加载。
+- 性能目标：首屏纯文本为主，本地 Jost 字体使用 `font-display: swap`，无脚本、无远程字体与大图；大示例页（`boring.gmk3`）仅在其自身页面加载。
 - 站内相对路径 + 绝对外链；目录页统一尾斜杠；canonical 与 sitemap 一致。
 - 不引入 Cookie 弹窗；首版不装分析工具。
 
