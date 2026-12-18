@@ -32,6 +32,7 @@
   - 许可证：GMK1 Apache-2.0；GMK2、GMK3 MIT。
 - **本地校验**：23 页的 metadata 长度、canonical、站内链接与锚点、CSS 引用、JSON-LD 解析、FAQ 可见文本一致性、sitemap / llms 同步、19 个示例源码与仓库原文逐字一致，均通过（0 错误）。
 - **部署配置**：已添加 GitHub Pages 工作流 `.github/workflows/pages.yml` 与 `CNAME`（`geomky.cloud`）；推送到 `main` 或手动触发时，只将公开站点文件打包上传并部署到 GitHub Pages（不包含 `doc/`、`.github/`、`.winc/` 等内部文件）。工作流使用标准 Pages Actions，不调用 `enablement` 自动创建 Pages 站点。
+- **Vercel 部署（待配置 secrets）**：已添加 `.github/workflows/vercel.yml` 与 `vercel.json`（`cleanUrls` + `trailingSlash`）；推送到 `main` 或手动触发时只将公开站点文件复制到 `dist/`，通过 Vercel CLI 部署到 production（不包含 `doc/`、`.github/`、`.winc/` 等内部文件）。需在 GitHub 仓库配置 `VERCEL_TOKEN`、`VERCEL_ORG_ID`、`VERCEL_PROJECT_ID` 三个 secrets 后生效；`.vercel/` 已加入 `.gitignore`。
 - **待办**：首次使用需在 GitHub 仓库 Settings → Pages 将 Build and deployment → Source 手动设为 GitHub Actions（`GITHUB_TOKEN` 无权限自动创建 Pages 站点）；之后确认自定义域名 `geomky.cloud`、HTTPS 与 DNS 生效；部署后执行 Lighthouse、抓取测试与搜索引擎 / AI 检索收录验证；后续按维护流程同步内容。
 
 ## 4. 本地工作路径

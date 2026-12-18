@@ -17,3 +17,4 @@
 - **示例在线预览**：19 个示例详情页均加入“在线预览”区块，以原生 `<iframe>` 嵌入 `https://gmk3.mduo.cloud/?ex=<slug>.gmk3` 直接启动对应示例，并附新窗口打开链接；新增 `.example-embed` 响应式样式，保持无站点 JavaScript。
 - **首页示例入口强化**：首屏操作区新增“浏览示例图书馆（19 个）”按钮，并在其下加入示例图书馆橱窗卡片；从 GMK3 `doc/res/` 选取 6 张示例截图压缩为本地 `assets/examples/*.jpg`，用纯 CSS 横向流水线循环展示并链接到对应示例详情页，支持悬停/聚焦暂停与 `prefers-reduced-motion` 降级；同步更新文档中的资源约束表述。
 - **Gruvbox 视觉主题**：全站亮 / 暗色改为 Gruvbox 风格，底色、面板、边框、正文、弱化文字、强调色与链接色取自 GMK3 的 `gruvbox.rs`、`components/colors.rs`、`monkey/theme.rs`；`theme-color` 与代码高亮同步改为 Gruvbox 夜间配色（`#282828` / `#ebdbb2` 等）。
+- **Vercel 部署准备**：新增 `.github/workflows/vercel.yml`、`vercel.json` 与 `.gitignore`；工作流仅在 `main` 推送或手动触发时打包公开站点到 `dist/` 并调用 Vercel CLI 部署 production，等待仓库配置 `VERCEL_TOKEN`、`VERCEL_ORG_ID`、`VERCEL_PROJECT_ID` secrets 后生效；与现有 GitHub Pages 工作流并存。
