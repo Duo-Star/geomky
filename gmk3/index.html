@@ -65,6 +65,7 @@
     <a class="brand" href="../" aria-label="geomky.cloud 首页">GeoMKY</a>
     <nav class="site-nav" aria-label="主导航">
       <a href="./" aria-current="page">GeoMKY 3</a>
+      <a href="../examples/">示例库</a>
       <a href="../history/">历史</a>
       <a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a>
       <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
@@ -231,6 +232,25 @@
       <li>注释：<code>//</code>、<code>/* */</code> 与整行 <code>#</code>，随文档保存、导出，并可在对象列表就地编辑。</li>
     </ul>
     <p>画布、对象列表、操作栏和代码页共享同一份文档模型。选中、高亮、筛选等表现状态不写入 DSL。代码页支持完整 .gmk3 编辑与自动应用，解析失败时显示带行列的结构化诊断；文档级撤销 / 重做只保存在内存中，不写入 .gmk3。</p>
+
+    <h3 id="example-dsl">示例库：19 个真实 .gmk3 示例</h3>
+    <p>GMK3 仓库 <code>examples/</code> 中现有的全部 <strong>19 个 .gmk3 示例</strong>都已收录到<a href="../examples/">示例库</a>：每个示例都有独立页面，保留完整源码与静态语法高亮，作用域参考仓库 <code>editors/vscode/syntaxes/gmk3.tmLanguage.json</code> 的 VS Code TextMate 语法；纯 HTML / CSS，不依赖 JavaScript，文本可直接复制。</p>
+    <p>从经典定理到圆锥曲线构造与射影计算：</p>
+    <div class="grid">
+      <article class="card">
+        <p><strong><a href="../examples/feuerbach_theorem/">费尔巴哈定理</a></strong></p>
+        <p>由三角形汆点构造内切圆、三旁切圆、九点圆与费尔巴哈点。</p>
+      </article>
+      <article class="card">
+        <p><strong><a href="../examples/pascal_theorem/">帕斯卡定理</a></strong></p>
+        <p>包含帕斯卡定理、帕普斯定理与平行退化三个图表。</p>
+      </article>
+      <article class="card">
+        <p><strong><a href="../examples/calculate/">投掷代数计算器</a></strong></p>
+        <p>只用点、直线与无穷远结构构造与非与六种算术运算。</p>
+      </article>
+    </div>
+    <p><a class="btn" href="../examples/">浏览全部 19 个示例</a></p>
 
     <h3>画布与操作栏</h3>
     <ul>
@@ -411,6 +431,7 @@
     <nav aria-label="页脚导航">
       <a href="../">首页</a>
       <a href="./">GMK3 深页</a>
+      <a href="../examples/">示例库</a>
       <a href="../history/">历史与归档</a>
       <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 在线版</a>
       <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 源码</a>

@@ -250,6 +250,35 @@ li {
   background: var(--accent-soft);
 }
 
+.category-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 18px 0 0;
+  font-size: 0.93rem;
+}
+
+.example-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.example-card p:last-child {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 20px;
+  margin: 34px 0 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 0.95rem;
+}
+
 .note > :last-child {
   margin-bottom: 0;
 }
@@ -309,6 +338,84 @@ blockquote {
   border-left: 3px solid var(--border);
   color: var(--muted);
 }
+
+/* .gmk3 syntax highlighting — scopes mirror gmk3/editors/vscode/syntaxes/gmk3.tmLanguage.json (VS Code Dark+ palette) */
+.code-card {
+  margin: 20px 0;
+  overflow: hidden;
+  border: 1px solid #2a3038;
+  border-radius: 10px;
+  background: #161b22;
+  color: #d4d4d4;
+}
+
+.code-card figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 9px 15px;
+  border-bottom: 1px solid #2a3038;
+  background: #1c232b;
+  color: #9da7b3;
+  font-size: 0.82rem;
+}
+
+.code-card figcaption code {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e6edf3;
+}
+
+.code-card figcaption a {
+  color: #8ab4f8;
+}
+
+.dsl-highlight {
+  margin: 0;
+  padding: 15px 18px;
+  overflow-x: auto;
+  border: 0;
+  border-radius: 0;
+  background: #161b22;
+  color: #d4d4d4;
+  tab-size: 2;
+}
+
+.dsl-highlight:focus-visible {
+  outline-offset: -3px;
+}
+
+.dsl-highlight code {
+  display: block;
+  min-width: max-content;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  white-space: pre;
+}
+
+/* TextMate scope mapping */
+.c-comment { color: #6a9955; font-style: italic; }
+.c-punct-section { color: #808080; }
+.c-keyword-section { color: #c586c0; }
+.c-section-name { color: #4ec9b0; }
+.c-punct-attr { color: #808080; }
+.c-attr-color { color: #e5c07b; }
+.c-attr-linestyle { color: #4ec9b0; }
+.c-attr-style { color: #c586c0; }
+.c-string { color: #ce9178; }
+.c-string-escape { color: #d7ba7d; }
+.c-property { color: #9cdcfe; }
+.c-operator { color: #d4d4d4; }
+.c-function { color: #dcdcaa; }
+.c-keyword { color: #c586c0; }
+.c-constant { color: #569cd6; }
+.c-number { color: #b5cea8; }
+.c-punct { color: #d4d4d4; }
+.c-identifier { color: #9cdcfe; }
 
 .faq-item {
   margin: 22px 0;

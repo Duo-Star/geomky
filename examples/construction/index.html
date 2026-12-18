@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>圆锥曲线作图问题｜GeoMKY 3（GMK3）示例库 .gmk3 源码与语法高亮</title>
+  <meta name="description" content="四个作图问题：由圆锥曲线上的点构造中心、按给定轴与切线作抛物线、按中心/过点/切线作椭圆，以及求椭圆上对给定方向的近点与远点。 查看 GMK3 官方示例库中的完整 .gmk3 源码、静态语法高亮、几何图表与构造方法统计。">
+  <link rel="canonical" href="https://geomky.cloud/examples/construction/">
+  <meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111417" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="圆锥曲线作图问题｜GeoMKY 3（GMK3）示例库 .gmk3 源码与语法高亮">
+  <meta property="og:description" content="四个作图问题：由圆锥曲线上的点构造中心、按给定轴与切线作抛物线、按中心/过点/切线作椭圆，以及求椭圆上对给定方向的近点与远点。 查看 GMK3 官方示例库中的完整 .gmk3 源码、静态语法高亮、几何图表与构造方法统计。">
+  <meta property="og:url" content="https://geomky.cloud/examples/construction/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="圆锥曲线作图问题｜GeoMKY 3（GMK3）示例库 .gmk3 源码与语法高亮">
+  <meta name="twitter:description" content="四个作图问题：由圆锥曲线上的点构造中心、按给定轴与切线作抛物线、按中心/过点/切线作椭圆，以及求椭圆上对给定方向的近点与远点。 查看 GMK3 官方示例库中的完整 .gmk3 源码、静态语法高亮、几何图表与构造方法统计。">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://geomky.cloud/examples/construction/#source",
+      "name": "圆锥曲线作图问题",
+      "description": "四个作图问题：由圆锥曲线上的点构造中心、按给定轴与切线作抛物线、按中心/过点/切线作椭圆，以及求椭圆上对给定方向的近点与远点。",
+      "url": "https://geomky.cloud/examples/construction/",
+      "codeRepository": "https://github.com/Duo-Star/gmk3",
+      "programmingLanguage": "GMK3 DSL (.gmk3)",
+      "encodingFormat": "text/plain",
+      "inLanguage": "zh-CN",
+      "license": "https://github.com/Duo-Star/gmk3/blob/master/LICENSE",
+      "isPartOf": {
+        "@type": "SoftwareApplication",
+        "name": "GeoMKY 3",
+        "url": "https://geomky.cloud/gmk3/"
+      },
+      "sameAs": "https://github.com/Duo-Star/gmk3/blob/master/examples/construction.gmk3"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/examples/construction/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://geomky.cloud/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "示例库",
+          "item": "https://geomky.cloud/examples/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "圆锥曲线作图问题",
+          "item": "https://geomky.cloud/examples/construction/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud 首页">GeoMKY</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../gmk3/">GeoMKY 3</a>
+      <a href="../" aria-current="page">示例库</a>
+      <a href="../../history/">历史</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../">首页</a> / <a href="../">示例库</a> / <span aria-current="page">圆锥曲线作图问题</span>
+    </nav>
+
+    <h1>圆锥曲线作图问题</h1>
+    <p class="lead">四个作图问题：由圆锥曲线上的点构造中心、按给定轴与切线作抛物线、按中心/过点/切线作椭圆，以及求椭圆上对给定方向的近点与远点。</p>
+
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th scope="row">源文件</th><td><code>examples/construction.gmk3</code> · <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/construction.gmk3" rel="noopener">在 GitHub 查看原文</a></td></tr>
+          <tr><th scope="row">几何图表</th><td>4 个：作图_二次曲线中心、相切作图_抛物线、相切作图_椭圆、椭圆上对给定方向的近点与远点</td></tr>
+          <tr><th scope="row">构造语句</th><td>73 条，使用 20 个注册方法；共 6 个视图定义</td></tr>
+          <tr><th scope="row">源码规模</th><td>102 行 · 4.1 KB</td></tr>
+          <tr><th scope="row">所属版本</th><td>GeoMKY 3（GMK3）当前主线 · <a href="../../gmk3/">能力与架构</a></td></tr>
+          <tr><th scope="row">许可证</th><td>MIT（GMK3 仓库 <code>LICENSE</code>）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>如何使用这个示例</h2>
+    <p>在 GMK3 中通过“文件 → 加载示例”选择 <code>construction.gmk3</code> 打开；也可以复制下方的完整 .gmk3 源码，保存为文本文件后导入，或在<a href="https://gmk3.mduo.cloud/" rel="noopener">在线版</a>中查看同类构造。</p>
+
+    <h2>使用的构造方法（20 个）</h2>
+    <p><code>d_xy_f_f</code>、<code>c_conic5d_d_d_d_d_d</code>、<code>d_param_c_f</code>、<code>l_join_d_d</code>、<code>l_par_d_l</code>、<code>dd_ins_c_l</code>、<code>d_center_dd</code>、<code>d_mid_d_d</code>、<code>d_meet_l_l</code>、<code>d_onl_l_f</code>、<code>d_symm_d_l</code>、<code>d_symm_d_d</code>、<code>dd_rfoci_c</code>、<code>c_ellip_f2p_d_d_d</code>、<code>d_dissocExcl_dd_d</code>、<code>c_circle_cp_d_d</code>、<code>l_perp_d_l</code>、<code>dd_mid_d_dd</code>、<code>x_perp_dd_l</code>、<code>dd_polar_x_c</code></p>
+
+    <h2 id="source">完整 .gmk3 源码</h2>
+    <figure class="code-card">
+      <figcaption>
+        <span><code>.gmk3</code> · examples/construction.gmk3</span>
+        <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/construction.gmk3" rel="noopener">在 GitHub 查看原始文件</a>
+      </figcaption>
+      <pre class="dsl-highlight" tabindex="0" aria-label="GMK3 .gmk3 示例：圆锥曲线作图问题"><code><span class="c-comment">// gmk3 0.0.5</span>
+<span class="c-comment">// 圆锥曲线作图问题</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">作图_二次曲线中心</span><span class="c-punct-section">]</span>
+<span class="c-identifier">d1</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">4.225845956362974</span> <span class="c-number">5.41660153027624</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">d2</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">1.3006674294259908</span> <span class="c-number">3.795531577430666</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">d3</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2.6925543513305494</span> <span class="c-number">3.001094928942621</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">d4</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">5.732363477179801</span> <span class="c-number">1.8616716777905826</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">d5</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">4.386307903062527</span> <span class="c-number">3.356614015065134</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">c1</span> <span class="c-punct">:</span> <span class="c-function">c_conic5d_d_d_d_d_d</span> <span class="c-identifier">d1</span> <span class="c-identifier">d2</span> <span class="c-identifier">d3</span> <span class="c-identifier">d4</span> <span class="c-identifier">d5</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">d6</span> <span class="c-punct">:</span> <span class="c-function">d_param_c_f</span> <span class="c-identifier">c1</span> <span class="c-number">1.1459975870529575</span>
+<span class="c-identifier">d7</span> <span class="c-punct">:</span> <span class="c-function">d_param_c_f</span> <span class="c-identifier">c1</span> <span class="c-number">-2.8352273584075247</span>
+<span class="c-identifier">l1</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d6</span> <span class="c-identifier">d7</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">forest</span>
+<span class="c-identifier">d8</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">5.250511463040853</span> <span class="c-number">-1.4260157305819487</span>
+<span class="c-identifier">l2</span> <span class="c-punct">:</span> <span class="c-function">l_par_d_l</span> <span class="c-identifier">d8</span> <span class="c-identifier">l1</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">forest</span>
+<span class="c-identifier">dd1</span> <span class="c-punct">:</span> <span class="c-function">dd_ins_c_l</span> <span class="c-identifier">c1</span> <span class="c-identifier">l2</span>
+<span class="c-identifier">d9</span> <span class="c-punct">:</span> <span class="c-function">d_center_dd</span> <span class="c-identifier">dd1</span>
+<span class="c-identifier">d10</span> <span class="c-punct">:</span> <span class="c-function">d_mid_d_d</span> <span class="c-identifier">d6</span> <span class="c-identifier">d7</span>
+<span class="c-identifier">l3</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d9</span> <span class="c-identifier">d10</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">forest</span> <span class="c-comment">// ^一条直径</span>
+<span class="c-identifier">d11</span> <span class="c-punct">:</span> <span class="c-function">d_param_c_f</span> <span class="c-identifier">c1</span> <span class="c-number">1.0571380233771406</span>
+<span class="c-identifier">d12</span> <span class="c-punct">:</span> <span class="c-function">d_param_c_f</span> <span class="c-identifier">c1</span> <span class="c-number">-0.658141474968299</span>
+<span class="c-identifier">l4</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d11</span> <span class="c-identifier">d12</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-identifier">d13</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">5.768913981509265</span> <span class="c-number">6.191720070550219</span>
+<span class="c-identifier">l5</span> <span class="c-punct">:</span> <span class="c-function">l_par_d_l</span> <span class="c-identifier">d13</span> <span class="c-identifier">l4</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-identifier">dd2</span> <span class="c-punct">:</span> <span class="c-function">dd_ins_c_l</span> <span class="c-identifier">c1</span> <span class="c-identifier">l5</span>
+<span class="c-identifier">d14</span> <span class="c-punct">:</span> <span class="c-function">d_center_dd</span> <span class="c-identifier">dd2</span>
+<span class="c-identifier">d15</span> <span class="c-punct">:</span> <span class="c-function">d_mid_d_d</span> <span class="c-identifier">d11</span> <span class="c-identifier">d12</span>
+<span class="c-identifier">l6</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d14</span> <span class="c-identifier">d15</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span> <span class="c-comment">// ^另一条直径</span>
+<span class="c-comment">// 中心：</span>
+<span class="c-identifier">d16</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">l3</span> <span class="c-identifier">l6</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">作图_二次曲线中心</span><span class="c-punct-section">]</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">4.836681316948072</span><span class="c-punct">,</span><span class="c-number">2.2963144066174097</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">4.694043564545843</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">off</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">相切作图_抛物线</span><span class="c-punct-section">]</span>
+<span class="c-comment">// 作一抛物线，其轴为 l2，且与 l1 在 d5 处相切</span>
+<span class="c-identifier">d1</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">-1.175583824012838</span> <span class="c-number">5.741886289619003</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-identifier">d2</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">9.909846584633023</span> <span class="c-number">3.4164403665276124</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-identifier">l1</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d1</span> <span class="c-identifier">d2</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-identifier">d3</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">-2.1798513011079965</span> <span class="c-number">8.258596451704548</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sky</span>
+<span class="c-identifier">d4</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">-3.0867083764224272</span> <span class="c-number">9.196332182178608</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sky</span>
+<span class="c-identifier">l2</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d3</span> <span class="c-identifier">d4</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sky</span>
+<span class="c-identifier">d5</span> <span class="c-punct">:</span> <span class="c-function">d_onl_l_f</span> <span class="c-identifier">l1</span> <span class="c-number">33.93138577000336</span>
+<span class="c-identifier">l3</span> <span class="c-punct">:</span> <span class="c-function">l_par_d_l</span> <span class="c-identifier">d5</span> <span class="c-identifier">l2</span>
+<span class="c-identifier">d6</span> <span class="c-punct">:</span> <span class="c-function">d_symm_d_l</span> <span class="c-identifier">d5</span> <span class="c-identifier">l2</span>
+<span class="c-identifier">l4</span> <span class="c-punct">:</span> <span class="c-function">l_par_d_l</span> <span class="c-identifier">d6</span> <span class="c-identifier">l1</span>
+<span class="c-identifier">d7</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">l3</span> <span class="c-identifier">l4</span>
+<span class="c-identifier">d8</span> <span class="c-punct">:</span> <span class="c-function">d_symm_d_d</span> <span class="c-identifier">d6</span> <span class="c-identifier">d7</span>
+<span class="c-identifier">d9</span> <span class="c-punct">:</span> <span class="c-function">d_symm_d_l</span> <span class="c-identifier">d8</span> <span class="c-identifier">l2</span>
+<span class="c-identifier">l5</span> <span class="c-punct">:</span> <span class="c-function">l_par_d_l</span> <span class="c-identifier">d9</span> <span class="c-identifier">l1</span>
+<span class="c-identifier">d10</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">l3</span> <span class="c-identifier">l5</span>
+<span class="c-identifier">d11</span> <span class="c-punct">:</span> <span class="c-function">d_symm_d_d</span> <span class="c-identifier">d9</span> <span class="c-identifier">d10</span>
+<span class="c-identifier">c1</span> <span class="c-punct">:</span> <span class="c-function">c_conic5d_d_d_d_d_d</span> <span class="c-identifier">d9</span> <span class="c-identifier">d6</span> <span class="c-identifier">d5</span> <span class="c-identifier">d8</span> <span class="c-identifier">d11</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">dd1</span> <span class="c-punct">:</span> <span class="c-function">dd_rfoci_c</span> <span class="c-identifier">c1</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">相切作图_抛物线</span><span class="c-punct-section">]</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">17.62114481001206</span><span class="c-punct">,</span><span class="c-number">-5.429550689818689</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">19.812129859363058</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">compact</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">9.143466362633301</span><span class="c-punct">,</span><span class="c-number">-1.807910709490948</span> <span class="c-property">radius</span><span class="c-operator">=</span><span class="c-number">12.259416797096208</span> <span class="c-property">n</span><span class="c-operator">=</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">-1</span> <span class="c-property">e1</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">old_inf</span><span class="c-operator">=</span><span class="c-number">1</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">相切作图_椭圆</span><span class="c-punct-section">]</span>
+<span class="c-comment">// 作一椭圆，中心为 d3 ，过 d4 ，且与 l1 切于d5</span>
+<span class="c-identifier">d1</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2.456228266977303</span> <span class="c-number">5.6440116856247196</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">d2</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">5.633870311110025</span> <span class="c-number">6.379242846742273</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">l1</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d1</span> <span class="c-identifier">d2</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-identifier">d3</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">3.450935882013822</span> <span class="c-number">4.130637684836985</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">witch</span>
+<span class="c-identifier">d4</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">1.0412952569995009</span> <span class="c-number">4.201887482777239</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">witch</span>
+<span class="c-identifier">d5</span> <span class="c-punct">:</span> <span class="c-function">d_onl_l_f</span> <span class="c-identifier">l1</span> <span class="c-number">16.860749750207425</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">witch</span>
+<span class="c-identifier">d6</span> <span class="c-punct">:</span> <span class="c-function">d_symm_d_d</span> <span class="c-identifier">d5</span> <span class="c-identifier">d3</span>
+<span class="c-identifier">d7</span> <span class="c-punct">:</span> <span class="c-function">d_symm_d_d</span> <span class="c-identifier">d4</span> <span class="c-identifier">d3</span>
+<span class="c-identifier">l2</span> <span class="c-punct">:</span> <span class="c-function">l_par_d_l</span> <span class="c-identifier">d4</span> <span class="c-identifier">l1</span>
+<span class="c-identifier">l3</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d5</span> <span class="c-identifier">d6</span>
+<span class="c-identifier">l4</span> <span class="c-punct">:</span> <span class="c-function">l_par_d_l</span> <span class="c-identifier">d7</span> <span class="c-identifier">l3</span>
+<span class="c-identifier">d8</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">l2</span> <span class="c-identifier">l4</span>
+<span class="c-identifier">c1</span> <span class="c-punct">:</span> <span class="c-function">c_conic5d_d_d_d_d_d</span> <span class="c-identifier">d8</span> <span class="c-identifier">d7</span> <span class="c-identifier">d6</span> <span class="c-identifier">d4</span> <span class="c-identifier">d5</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">相切作图_椭圆</span><span class="c-punct-section">]</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">4.903196083256066</span><span class="c-punct">,</span><span class="c-number">4.140103764696498</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">5.508511102982093</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">椭圆上对给定方向的近点与远点</span><span class="c-punct-section">]</span>
+<span class="c-comment">/* 作图：椭圆上对给定方向的近点与远点
+作 c1 上距离 l2 最近点和最远点 */</span>
+<span class="c-identifier">d1</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">4.547168315549804</span> <span class="c-number">4.472881211672675</span>
+<span class="c-identifier">d2</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2.3513527735878106</span> <span class="c-number">3.869738216511905</span>
+<span class="c-identifier">d3</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">5.1898435131448295</span> <span class="c-number">3.342590774087311</span>
+<span class="c-identifier">c1</span> <span class="c-punct">:</span> <span class="c-function">c_ellip_f2p_d_d_d</span> <span class="c-identifier">d1</span> <span class="c-identifier">d2</span> <span class="c-identifier">d3</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-identifier">l1</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d1</span> <span class="c-identifier">d2</span>
+<span class="c-identifier">dd1</span> <span class="c-punct">:</span> <span class="c-function">dd_ins_c_l</span> <span class="c-identifier">c1</span> <span class="c-identifier">l1</span>
+<span class="c-identifier">d4</span> <span class="c-punct">:</span> <span class="c-function">d_dissocExcl_dd_d</span> <span class="c-identifier">dd1</span> <span class="c-identifier">d1</span>
+<span class="c-identifier">d5</span> <span class="c-punct">:</span> <span class="c-function">d_symm_d_d</span> <span class="c-identifier">d2</span> <span class="c-identifier">d4</span>
+<span class="c-identifier">c2</span> <span class="c-punct">:</span> <span class="c-function">c_circle_cp_d_d</span> <span class="c-identifier">d1</span> <span class="c-identifier">d5</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">d6</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">10.275561191212532</span> <span class="c-number">-2.3810799726329486</span>
+<span class="c-identifier">d7</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">11.12813105543567</span> <span class="c-number">-2.5758529125831906</span>
+<span class="c-identifier">l2</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d6</span> <span class="c-identifier">d7</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sky</span>
+<span class="c-identifier">l3</span> <span class="c-punct">:</span> <span class="c-function">l_perp_d_l</span> <span class="c-identifier">d2</span> <span class="c-identifier">l2</span>
+<span class="c-identifier">dd2</span> <span class="c-punct">:</span> <span class="c-function">dd_ins_c_l</span> <span class="c-identifier">c2</span> <span class="c-identifier">l3</span>
+<span class="c-identifier">dd3</span> <span class="c-punct">:</span> <span class="c-function">dd_mid_d_dd</span> <span class="c-identifier">d2</span> <span class="c-identifier">dd2</span>
+<span class="c-identifier">x1</span> <span class="c-punct">:</span> <span class="c-function">x_perp_dd_l</span> <span class="c-identifier">dd3</span> <span class="c-identifier">l3</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">cyan</span>
+<span class="c-identifier">dd4</span> <span class="c-punct">:</span> <span class="c-function">dd_polar_x_c</span> <span class="c-identifier">x1</span> <span class="c-identifier">c1</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">witch</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">椭圆上对给定方向的近点与远点</span><span class="c-punct-section">]</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">7.2339477163944155</span><span class="c-punct">,</span><span class="c-number">2.395798643338945</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">8.217732871474656</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">compact</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">4.899915827724725</span><span class="c-punct">,</span><span class="c-number">2.8023818200457145</span> <span class="c-property">radius</span><span class="c-operator">=</span><span class="c-number">8.217732802655629</span> <span class="c-property">n</span><span class="c-operator">=</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">-1</span> <span class="c-property">e1</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">old_inf</span><span class="c-operator">=</span><span class="c-number">1</span>
+</code></pre>
+    </figure>
+    <p class="muted">高亮作用域参考仓库 <code>editors/vscode/syntaxes/gmk3.tmLanguage.json</code> 的 TextMate 语法，由静态 HTML 与 CSS 呈现，不依赖 JavaScript。</p>
+
+    <nav class="pager" aria-label="示例导航">
+      <a href="../conic_birthday/">← 上一个：圆锥曲线构造相关</a>
+      <a href="../about_hyperbola/">下一个：关于双曲线 →</a>
+    </nav>
+    <p><a href="../">返回示例库</a> · <a href="../../gmk3/">了解 GeoMKY 3 的能力与架构</a> · <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/construction.gmk3" rel="noopener">在 GitHub 查看原始文件</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="页脚导航">
+      <a href="../../">首页</a>
+      <a href="../">示例库</a>
+      <a href="../../gmk3/">GMK3 深页</a>
+      <a href="../../history/">历史与归档</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 在线版</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 源码</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 归档仓库</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 归档仓库</a>
+    </nav>
+    <p>geomky.cloud 是 GeoMKY 系列的官方信息源，由 Duo / Duo-Star 维护。最后更新：2026-12-18。</p>
+    <p>示例源码来自 GMK3 仓库 <code>examples/</code>，遵循 MIT 许可证；具体条款以仓库 <code>LICENSE</code> 为准。</p>
+  </footer>
+</body>
+</html>

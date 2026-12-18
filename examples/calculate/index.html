@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>投掷代数计算器｜GeoMKY 3（GMK3）示例库 .gmk3 源码与语法高亮</title>
+  <meta name="description" content="投掷代数计算器：七个图表分别实现与非、加法、取负、减法、乘法、倒数、除法，只使用点、直线与无穷远结构以及射影关联与调和构造。 查看 GMK3 官方示例库中的完整 .gmk3 源码、静态语法高亮、几何图表与构造方法统计。">
+  <link rel="canonical" href="https://geomky.cloud/examples/calculate/">
+  <meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111417" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="投掷代数计算器｜GeoMKY 3（GMK3）示例库 .gmk3 源码与语法高亮">
+  <meta property="og:description" content="投掷代数计算器：七个图表分别实现与非、加法、取负、减法、乘法、倒数、除法，只使用点、直线与无穷远结构以及射影关联与调和构造。 查看 GMK3 官方示例库中的完整 .gmk3 源码、静态语法高亮、几何图表与构造方法统计。">
+  <meta property="og:url" content="https://geomky.cloud/examples/calculate/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="投掷代数计算器｜GeoMKY 3（GMK3）示例库 .gmk3 源码与语法高亮">
+  <meta name="twitter:description" content="投掷代数计算器：七个图表分别实现与非、加法、取负、减法、乘法、倒数、除法，只使用点、直线与无穷远结构以及射影关联与调和构造。 查看 GMK3 官方示例库中的完整 .gmk3 源码、静态语法高亮、几何图表与构造方法统计。">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://geomky.cloud/examples/calculate/#source",
+      "name": "投掷代数计算器",
+      "description": "投掷代数计算器：七个图表分别实现与非、加法、取负、减法、乘法、倒数、除法，只使用点、直线与无穷远结构以及射影关联与调和构造。",
+      "url": "https://geomky.cloud/examples/calculate/",
+      "codeRepository": "https://github.com/Duo-Star/gmk3",
+      "programmingLanguage": "GMK3 DSL (.gmk3)",
+      "encodingFormat": "text/plain",
+      "inLanguage": "zh-CN",
+      "license": "https://github.com/Duo-Star/gmk3/blob/master/LICENSE",
+      "isPartOf": {
+        "@type": "SoftwareApplication",
+        "name": "GeoMKY 3",
+        "url": "https://geomky.cloud/gmk3/"
+      },
+      "sameAs": "https://github.com/Duo-Star/gmk3/blob/master/examples/calculate.gmk3"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/examples/calculate/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://geomky.cloud/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "示例库",
+          "item": "https://geomky.cloud/examples/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "投掷代数计算器",
+          "item": "https://geomky.cloud/examples/calculate/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud 首页">GeoMKY</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../gmk3/">GeoMKY 3</a>
+      <a href="../" aria-current="page">示例库</a>
+      <a href="../../history/">历史</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../">首页</a> / <a href="../">示例库</a> / <span aria-current="page">投掷代数计算器</span>
+    </nav>
+
+    <h1>投掷代数计算器</h1>
+    <p class="lead">投掷代数计算器：七个图表分别实现与非、加法、取负、减法、乘法、倒数、除法，只使用点、直线与无穷远结构以及射影关联与调和构造。</p>
+
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th scope="row">源文件</th><td><code>examples/calculate.gmk3</code> · <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/calculate.gmk3" rel="noopener">在 GitHub 查看原文</a></td></tr>
+          <tr><th scope="row">几何图表</th><td>7 个：与非、加法、取负、减法、乘法、倒数、除法</td></tr>
+          <tr><th scope="row">构造语句</th><td>170 条，使用 5 个注册方法；共 7 个视图定义</td></tr>
+          <tr><th scope="row">源码规模</th><td>235 行 · 7.5 KB</td></tr>
+          <tr><th scope="row">所属版本</th><td>GeoMKY 3（GMK3）当前主线 · <a href="../../gmk3/">能力与架构</a></td></tr>
+          <tr><th scope="row">许可证</th><td>MIT（GMK3 仓库 <code>LICENSE</code>）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>如何使用这个示例</h2>
+    <p>在 GMK3 中通过“文件 → 加载示例”选择 <code>calculate.gmk3</code> 打开；也可以复制下方的完整 .gmk3 源码，保存为文本文件后导入，或在<a href="https://gmk3.mduo.cloud/" rel="noopener">在线版</a>中查看同类构造。</p>
+
+    <h2>使用的构造方法（5 个）</h2>
+    <p><code>d_xy_f_f</code>、<code>l_join_d_d</code>、<code>d_inf_l</code>、<code>d_onl_l_f</code>、<code>d_meet_l_l</code></p>
+
+    <h2 id="source">完整 .gmk3 源码</h2>
+    <figure class="code-card">
+      <figcaption>
+        <span><code>.gmk3</code> · examples/calculate.gmk3</span>
+        <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/calculate.gmk3" rel="noopener">在 GitHub 查看原始文件</a>
+      </figcaption>
+      <pre class="dsl-highlight" tabindex="0" aria-label="GMK3 .gmk3 示例：投掷代数计算器"><code><span class="c-comment">// gmk3 0.0.5</span>
+<span class="c-comment">// 投掷代数计算器</span>
+<span class="c-comment">// 与非，加法，取负，减法，乘法，倒数，除法</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">与非</span><span class="c-punct-section">]</span>
+<span class="c-comment">// 基准数轴：o=0，e=1</span>
+<span class="c-identifier">o</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">0</span> <span class="c-number">0</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">label_hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">e</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">1</span> <span class="c-number">0</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">label_hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">ey</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">0</span> <span class="c-number">1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">lx</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">o</span> <span class="c-identifier">e</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">ly</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">o</span> <span class="c-identifier">ey</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">ix</span> <span class="c-punct">:</span> <span class="c-function">d_inf_l</span> <span class="c-identifier">lx</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">iy</span> <span class="c-punct">:</span> <span class="c-function">d_inf_l</span> <span class="c-identifier">ly</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">linf</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">ix</span> <span class="c-identifier">iy</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-comment">// 输入（初始 0.6、0.5，输出 0.7）</span>
+<span class="c-identifier">a</span> <span class="c-punct">:</span> <span class="c-function">d_onl_l_f</span> <span class="c-identifier">lx</span> <span class="c-number">0.6</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sky</span>
+<span class="c-identifier">b</span> <span class="c-punct">:</span> <span class="c-function">d_onl_l_f</span> <span class="c-identifier">lx</span> <span class="c-number">0.5</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-comment">// 把 b 从 x 轴射影到 y 轴，得到 B_y = (0, b)</span>
+<span class="c-identifier">u</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">-2</span> <span class="c-number">1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">v</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2</span> <span class="c-number">-1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">w</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2</span> <span class="c-number">1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">m</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">e</span> <span class="c-identifier">w</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">ub</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">u</span> <span class="c-identifier">b</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">n1</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">ub</span> <span class="c-identifier">m</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">vn1</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">v</span> <span class="c-identifier">n1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">by</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">vn1</span> <span class="c-identifier">ly</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-comment">// 双轴射影乘法器：c = a·b</span>
+<span class="c-identifier">l1</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">e</span> <span class="c-identifier">by</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">d1</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">l1</span> <span class="c-identifier">linf</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">l2</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">a</span> <span class="c-identifier">d1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">cy</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">l2</span> <span class="c-identifier">ly</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">vn2</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">v</span> <span class="c-identifier">cy</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">n2</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">vn2</span> <span class="c-identifier">m</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">un2</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">u</span> <span class="c-identifier">n2</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">c</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">un2</span> <span class="c-identifier">lx</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">ube</span>
+<span class="c-comment">// 调和共轭求负：neg = -c</span>
+<span class="c-identifier">q</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">0</span> <span class="c-number">2</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">h</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">ey</span> <span class="c-identifier">ix</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">qc</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">q</span> <span class="c-identifier">c</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">r</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">qc</span> <span class="c-identifier">h</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">orr</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">o</span> <span class="c-identifier">r</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">qi</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">q</span> <span class="c-identifier">ix</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">s</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">orr</span> <span class="c-identifier">qi</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">es</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">ey</span> <span class="c-identifier">s</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">neg</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">es</span> <span class="c-identifier">lx</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-comment">// 射影加法器：out = 1 + neg = 1 − c</span>
+<span class="c-identifier">aw</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">e</span> <span class="c-identifier">w</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">m2</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">aw</span> <span class="c-identifier">ly</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">nu</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">neg</span> <span class="c-identifier">ey</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">m2i</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">m2</span> <span class="c-identifier">ix</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">n3</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">nu</span> <span class="c-identifier">m2i</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">wn3</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">w</span> <span class="c-identifier">n3</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">out</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">wn3</span> <span class="c-identifier">lx</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">与非</span><span class="c-punct-section">]</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">0.4101887377521436</span><span class="c-punct">,</span><span class="c-number">0.02256071219765967</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">0.783104972629711</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">major</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">加法</span><span class="c-punct-section">]</span>
+<span class="c-comment">// 基准数轴：o=0，e=1</span>
+<span class="c-identifier">o</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">0</span> <span class="c-number">0</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">label_hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">e</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">1</span> <span class="c-number">0</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">label_hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">ey</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">0</span> <span class="c-number">1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">lx</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">o</span> <span class="c-identifier">e</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">ly</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">o</span> <span class="c-identifier">ey</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">ix</span> <span class="c-punct">:</span> <span class="c-function">d_inf_l</span> <span class="c-identifier">lx</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-comment">// 输入（初始 0.6、0.5，输出 1.1）</span>
+<span class="c-identifier">a</span> <span class="c-punct">:</span> <span class="c-function">d_onl_l_f</span> <span class="c-identifier">lx</span> <span class="c-number">0.6</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sky</span>
+<span class="c-identifier">b</span> <span class="c-punct">:</span> <span class="c-function">d_onl_l_f</span> <span class="c-identifier">lx</span> <span class="c-number">0.5</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-comment">// 射影加法器：out = a + b</span>
+<span class="c-identifier">w</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2</span> <span class="c-number">1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">aw</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">a</span> <span class="c-identifier">w</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">m</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">aw</span> <span class="c-identifier">ly</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">bu</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">b</span> <span class="c-identifier">ey</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">mi</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">m</span> <span class="c-identifier">ix</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">n</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">bu</span> <span class="c-identifier">mi</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">wn</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">w</span> <span class="c-identifier">n</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">out</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">wn</span> <span class="c-identifier">lx</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">加法</span><span class="c-punct-section">]</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">0.7027243290027755</span><span class="c-punct">,</span><span class="c-number">0.15717481953626564</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">0.9189821699706184</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">major</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">取负</span><span class="c-punct-section">]</span>
+<span class="c-comment">// 基准数轴：o=0，e=1</span>
+<span class="c-identifier">o</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">0</span> <span class="c-number">0</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">label_hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">e</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">1</span> <span class="c-number">0</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">label_hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">ey</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">0</span> <span class="c-number">1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">lx</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">o</span> <span class="c-identifier">e</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">ix</span> <span class="c-punct">:</span> <span class="c-function">d_inf_l</span> <span class="c-identifier">lx</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-comment">// 输入（初始 0.6，输出 -0.6）</span>
+<span class="c-identifier">a</span> <span class="c-punct">:</span> <span class="c-function">d_onl_l_f</span> <span class="c-identifier">lx</span> <span class="c-number">0.6</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sky</span>
+<span class="c-comment">// 调和共轭求负：out = -a</span>
+<span class="c-identifier">q</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">0</span> <span class="c-number">2</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">h</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">ey</span> <span class="c-identifier">ix</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">qa</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">q</span> <span class="c-identifier">a</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">r</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">qa</span> <span class="c-identifier">h</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">orl</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">o</span> <span class="c-identifier">r</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">qi</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">q</span> <span class="c-identifier">ix</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">s</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">orl</span> <span class="c-identifier">qi</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">es</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">ey</span> <span class="c-identifier">s</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">out</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">es</span> <span class="c-identifier">lx</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">取负</span><span class="c-punct-section">]</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">0.16421469271165068</span><span class="c-punct">,</span><span class="c-number">0.0523661562509702</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">2.0452324297520437</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">major</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">减法</span><span class="c-punct-section">]</span>
+<span class="c-comment">// 基准数轴：o=0，e=1</span>
+<span class="c-identifier">o</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">0</span> <span class="c-number">0</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">label_hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">e</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">1</span> <span class="c-number">0</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">label_hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">ey</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">0</span> <span class="c-number">1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">lx</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">o</span> <span class="c-identifier">e</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">ly</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">o</span> <span class="c-identifier">ey</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">ix</span> <span class="c-punct">:</span> <span class="c-function">d_inf_l</span> <span class="c-identifier">lx</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-comment">// 输入（初始 0.6、0.5，输出 0.1）</span>
+<span class="c-identifier">a</span> <span class="c-punct">:</span> <span class="c-function">d_onl_l_f</span> <span class="c-identifier">lx</span> <span class="c-number">0.6</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sky</span>
+<span class="c-identifier">b</span> <span class="c-punct">:</span> <span class="c-function">d_onl_l_f</span> <span class="c-identifier">lx</span> <span class="c-number">0.5</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-comment">// 先取负：negb = -b</span>
+<span class="c-identifier">q</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">0</span> <span class="c-number">2</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">h</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">ey</span> <span class="c-identifier">ix</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">qb</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">q</span> <span class="c-identifier">b</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">r</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">qb</span> <span class="c-identifier">h</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">orl</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">o</span> <span class="c-identifier">r</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">qi</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">q</span> <span class="c-identifier">ix</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">s</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">orl</span> <span class="c-identifier">qi</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">es</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">ey</span> <span class="c-identifier">s</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">negb</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">es</span> <span class="c-identifier">lx</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-comment">// 再做加法：out = a + (-b)</span>
+<span class="c-identifier">w</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2</span> <span class="c-number">1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">aw</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">a</span> <span class="c-identifier">w</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">m</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">aw</span> <span class="c-identifier">ly</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">nu</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">negb</span> <span class="c-identifier">ey</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">mi</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">m</span> <span class="c-identifier">ix</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">n</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">nu</span> <span class="c-identifier">mi</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">wn</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">w</span> <span class="c-identifier">n</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">out</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">wn</span> <span class="c-identifier">lx</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">减法</span><span class="c-punct-section">]</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">0.4498261938183202</span><span class="c-punct">,</span><span class="c-number">-0.0510314067073117</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">1.0784355636870153</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">major</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">乘法</span><span class="c-punct-section">]</span>
+<span class="c-comment">// 基准数轴：o=0，e=1</span>
+<span class="c-identifier">o</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">0</span> <span class="c-number">0</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">label_hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">e</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">1</span> <span class="c-number">0</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">label_hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">ey</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">0</span> <span class="c-number">1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">lx</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">o</span> <span class="c-identifier">e</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">ly</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">o</span> <span class="c-identifier">ey</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">ix</span> <span class="c-punct">:</span> <span class="c-function">d_inf_l</span> <span class="c-identifier">lx</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">iy</span> <span class="c-punct">:</span> <span class="c-function">d_inf_l</span> <span class="c-identifier">ly</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">linf</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">ix</span> <span class="c-identifier">iy</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-comment">// 输入（初始 0.6、0.5，输出 0.3）</span>
+<span class="c-identifier">a</span> <span class="c-punct">:</span> <span class="c-function">d_onl_l_f</span> <span class="c-identifier">lx</span> <span class="c-number">0.6</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sky</span>
+<span class="c-identifier">b</span> <span class="c-punct">:</span> <span class="c-function">d_onl_l_f</span> <span class="c-identifier">lx</span> <span class="c-number">0.5</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-comment">// 把 b 从 x 轴射影到 y 轴，得到 B_y = (0, b)</span>
+<span class="c-identifier">u</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">-2</span> <span class="c-number">1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">v</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2</span> <span class="c-number">-1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">w</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2</span> <span class="c-number">1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">m</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">e</span> <span class="c-identifier">w</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">ub</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">u</span> <span class="c-identifier">b</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">n1</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">ub</span> <span class="c-identifier">m</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">vn1</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">v</span> <span class="c-identifier">n1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">by</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">vn1</span> <span class="c-identifier">ly</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-comment">// 双轴射影乘法器：out = a·b</span>
+<span class="c-identifier">l1</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">e</span> <span class="c-identifier">by</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">d1</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">l1</span> <span class="c-identifier">linf</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">l2</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">a</span> <span class="c-identifier">d1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">cy</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">l2</span> <span class="c-identifier">ly</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">vn2</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">v</span> <span class="c-identifier">cy</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">n2</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">vn2</span> <span class="c-identifier">m</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">un2</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">u</span> <span class="c-identifier">n2</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">out</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">un2</span> <span class="c-identifier">lx</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">乘法</span><span class="c-punct-section">]</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">0.4642987801655736</span><span class="c-punct">,</span><span class="c-number">-0.06818041479413764</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">0.9955215335008332</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">major</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">倒数</span><span class="c-punct-section">]</span>
+<span class="c-comment">// 基准数轴：o=0，e=1</span>
+<span class="c-identifier">o</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">0</span> <span class="c-number">0</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">label_hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">e</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">1</span> <span class="c-number">0</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">label_hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">lx</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">o</span> <span class="c-identifier">e</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-comment">// 输入（初始 0.5，输出 2）</span>
+<span class="c-identifier">a</span> <span class="c-punct">:</span> <span class="c-function">d_onl_l_f</span> <span class="c-identifier">lx</span> <span class="c-number">0.5</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sky</span>
+<span class="c-comment">// 射影变换 x ↦ 1/x（a=0 时落到无穷远点 ix）</span>
+<span class="c-identifier">p</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">1</span> <span class="c-number">1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">u</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">-1</span> <span class="c-number">-3</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">v</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">-1</span> <span class="c-number">3</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">m</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">e</span> <span class="c-identifier">p</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">ua</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">u</span> <span class="c-identifier">a</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">n</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">ua</span> <span class="c-identifier">m</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">vn</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">v</span> <span class="c-identifier">n</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">out</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">vn</span> <span class="c-identifier">lx</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">倒数</span><span class="c-punct-section">]</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">0.9529391969958046</span><span class="c-punct">,</span><span class="c-number">-0.27077004653401676</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">2.6</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">major</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">除法</span><span class="c-punct-section">]</span>
+<span class="c-comment">// 基准数轴：o=0，e=1</span>
+<span class="c-identifier">o</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">0</span> <span class="c-number">0</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">label_hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">e</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">1</span> <span class="c-number">0</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">label_hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">ey</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">0</span> <span class="c-number">1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">lx</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">o</span> <span class="c-identifier">e</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">ly</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">o</span> <span class="c-identifier">ey</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">ix</span> <span class="c-punct">:</span> <span class="c-function">d_inf_l</span> <span class="c-identifier">lx</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">iy</span> <span class="c-punct">:</span> <span class="c-function">d_inf_l</span> <span class="c-identifier">ly</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">linf</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">ix</span> <span class="c-identifier">iy</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-comment">// 输入（初始 0.6、0.5，输出 1.2）</span>
+<span class="c-identifier">a</span> <span class="c-punct">:</span> <span class="c-function">d_onl_l_f</span> <span class="c-identifier">lx</span> <span class="c-number">0.6</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sky</span>
+<span class="c-identifier">b</span> <span class="c-punct">:</span> <span class="c-function">d_onl_l_f</span> <span class="c-identifier">lx</span> <span class="c-number">0.5</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-comment">// 先取倒数：invb = 1/b</span>
+<span class="c-identifier">p</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">1</span> <span class="c-number">1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">ur</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">-1</span> <span class="c-number">-3</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">vr</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">-1</span> <span class="c-number">3</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">mrec</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">e</span> <span class="c-identifier">p</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-function">ur_b</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">ur</span> <span class="c-identifier">b</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">nrec</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-function">ur_b</span> <span class="c-identifier">mrec</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-function">vr_n</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">vr</span> <span class="c-identifier">nrec</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">invb</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-function">vr_n</span> <span class="c-identifier">lx</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-comment">// 再乘 a：out = a·(1/b)</span>
+<span class="c-identifier">u</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">-2</span> <span class="c-number">1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">v</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2</span> <span class="c-number">-1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">w</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2</span> <span class="c-number">1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span> <span class="c-attr-style">fixed</span>
+<span class="c-identifier">m</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">e</span> <span class="c-identifier">w</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-function">u_inv</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">u</span> <span class="c-identifier">invb</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">n1</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-function">u_inv</span> <span class="c-identifier">m</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-function">v_n1</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">v</span> <span class="c-identifier">n1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-function">invb_y</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-function">v_n1</span> <span class="c-identifier">ly</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">l1</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">e</span> <span class="c-function">invb_y</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">d1</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">l1</span> <span class="c-identifier">linf</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">l2</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">a</span> <span class="c-identifier">d1</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">cy</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">l2</span> <span class="c-identifier">ly</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-function">v_cy</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">v</span> <span class="c-identifier">cy</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">n2</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-function">v_cy</span> <span class="c-identifier">m</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-function">u_n2</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">u</span> <span class="c-identifier">n2</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">out</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-function">u_n2</span> <span class="c-identifier">lx</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">除法</span><span class="c-punct-section">]</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">0.7031493982591055</span><span class="c-punct">,</span><span class="c-number">-0.044811922287138484</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">1.608836860314026</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">major</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+</code></pre>
+    </figure>
+    <p class="muted">高亮作用域参考仓库 <code>editors/vscode/syntaxes/gmk3.tmLanguage.json</code> 的 TextMate 语法，由静态 HTML 与 CSS 呈现，不依赖 JavaScript。</p>
+
+    <nav class="pager" aria-label="示例导航">
+      <a href="../triangle/">← 上一个：三角形</a>
+      <a href="../boring/">下一个：无聊：大规模构图压力示例 →</a>
+    </nav>
+    <p><a href="../">返回示例库</a> · <a href="../../gmk3/">了解 GeoMKY 3 的能力与架构</a> · <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/calculate.gmk3" rel="noopener">在 GitHub 查看原始文件</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="页脚导航">
+      <a href="../../">首页</a>
+      <a href="../">示例库</a>
+      <a href="../../gmk3/">GMK3 深页</a>
+      <a href="../../history/">历史与归档</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 在线版</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 源码</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 归档仓库</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 归档仓库</a>
+    </nav>
+    <p>geomky.cloud 是 GeoMKY 系列的官方信息源，由 Duo / Duo-Star 维护。最后更新：2026-12-18。</p>
+    <p>示例源码来自 GMK3 仓库 <code>examples/</code>，遵循 MIT 许可证；具体条款以仓库 <code>LICENSE</code> 为准。</p>
+  </footer>
+</body>
+</html>

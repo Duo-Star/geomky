@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>费尔巴哈定理｜GeoMKY 3（GMK3）示例库 .gmk3 源码与语法高亮</title>
+  <meta name="description" content="由三角形汆点构造内切圆、三旁切圆、九点圆与费尔巴哈点，展示九点圆与内切圆、旁切圆的相切关系。 查看 GMK3 官方示例库中的完整 .gmk3 源码、静态语法高亮、几何图表与构造方法统计。">
+  <link rel="canonical" href="https://geomky.cloud/examples/feuerbach_theorem/">
+  <meta name="theme-color" content="#fdfdfc" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111417" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="费尔巴哈定理｜GeoMKY 3（GMK3）示例库 .gmk3 源码与语法高亮">
+  <meta property="og:description" content="由三角形汆点构造内切圆、三旁切圆、九点圆与费尔巴哈点，展示九点圆与内切圆、旁切圆的相切关系。 查看 GMK3 官方示例库中的完整 .gmk3 源码、静态语法高亮、几何图表与构造方法统计。">
+  <meta property="og:url" content="https://geomky.cloud/examples/feuerbach_theorem/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="费尔巴哈定理｜GeoMKY 3（GMK3）示例库 .gmk3 源码与语法高亮">
+  <meta name="twitter:description" content="由三角形汆点构造内切圆、三旁切圆、九点圆与费尔巴哈点，展示九点圆与内切圆、旁切圆的相切关系。 查看 GMK3 官方示例库中的完整 .gmk3 源码、静态语法高亮、几何图表与构造方法统计。">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://geomky.cloud/examples/feuerbach_theorem/#source",
+      "name": "费尔巴哈定理",
+      "description": "由三角形汆点构造内切圆、三旁切圆、九点圆与费尔巴哈点，展示九点圆与内切圆、旁切圆的相切关系。",
+      "url": "https://geomky.cloud/examples/feuerbach_theorem/",
+      "codeRepository": "https://github.com/Duo-Star/gmk3",
+      "programmingLanguage": "GMK3 DSL (.gmk3)",
+      "encodingFormat": "text/plain",
+      "inLanguage": "zh-CN",
+      "license": "https://github.com/Duo-Star/gmk3/blob/master/LICENSE",
+      "isPartOf": {
+        "@type": "SoftwareApplication",
+        "name": "GeoMKY 3",
+        "url": "https://geomky.cloud/gmk3/"
+      },
+      "sameAs": "https://github.com/Duo-Star/gmk3/blob/master/examples/feuerbach_theorem.gmk3"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/examples/feuerbach_theorem/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "首页",
+          "item": "https://geomky.cloud/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "示例库",
+          "item": "https://geomky.cloud/examples/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "费尔巴哈定理",
+          "item": "https://geomky.cloud/examples/feuerbach_theorem/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud 首页">GeoMKY</a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../../gmk3/">GeoMKY 3</a>
+      <a href="../" aria-current="page">示例库</a>
+      <a href="../../history/">历史</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">在线体验</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="面包屑">
+      <a href="../../">首页</a> / <a href="../">示例库</a> / <span aria-current="page">费尔巴哈定理</span>
+    </nav>
+
+    <h1>费尔巴哈定理</h1>
+    <p class="lead">由三角形汆点构造内切圆、三旁切圆、九点圆与费尔巴哈点，展示九点圆与内切圆、旁切圆的相切关系。</p>
+
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th scope="row">源文件</th><td><code>examples/feuerbach_theorem.gmk3</code> · <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/feuerbach_theorem.gmk3" rel="noopener">在 GitHub 查看原文</a></td></tr>
+          <tr><th scope="row">几何图表</th><td>1 个：main（默认）</td></tr>
+          <tr><th scope="row">构造语句</th><td>13 条，使用 11 个注册方法；共 2 个视图定义</td></tr>
+          <tr><th scope="row">源码规模</th><td>30 行 · 1.1 KB</td></tr>
+          <tr><th scope="row">所属版本</th><td>GeoMKY 3（GMK3）当前主线 · <a href="../../gmk3/">能力与架构</a></td></tr>
+          <tr><th scope="row">许可证</th><td>MIT（GMK3 仓库 <code>LICENSE</code>）</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>如何使用这个示例</h2>
+    <p>在 GMK3 中通过“文件 → 加载示例”选择 <code>feuerbach_theorem.gmk3</code> 打开；也可以复制下方的完整 .gmk3 源码，保存为文本文件后导入，或在<a href="https://gmk3.mduo.cloud/" rel="noopener">在线版</a>中查看同类构造。</p>
+
+    <h2>使用的构造方法（11 个）</h2>
+    <p><code>d_xy_f_f</code>、<code>td_d_d_d</code>、<code>tl_sides_td</code>、<code>c_incircle_td</code>、<code>d_incenter_td</code>、<code>tc_excircles_td</code>、<code>td_excenters_td</code>、<code>c_ninepoint_td</code>、<code>d_ninecenter_td</code>、<code>l_join_d_d</code>、<code>dd_ins_c_l</code></p>
+
+    <h2 id="source">完整 .gmk3 源码</h2>
+    <figure class="code-card">
+      <figcaption>
+        <span><code>.gmk3</code> · examples/feuerbach_theorem.gmk3</span>
+        <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/feuerbach_theorem.gmk3" rel="noopener">在 GitHub 查看原始文件</a>
+      </figcaption>
+      <pre class="dsl-highlight" tabindex="0" aria-label="GMK3 .gmk3 示例：费尔巴哈定理"><code><span class="c-comment">// gmk3 0.0.5</span>
+<span class="c-comment">// 费尔巴哈定理</span>
+<span class="c-comment">// 三角形的九点圆与该三角形的内切圆及三个旁切圆均相切</span>
+<span class="c-comment">// 九点圆与内切圆的切点称为费尔巴哈点（Feuerbach point）</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span><span class="c-punct-section">]</span>
+<span class="c-comment">// 顶点 A, B, C</span>
+<span class="c-identifier">A</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">4.0</span> <span class="c-number">6.8</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">navy</span>
+<span class="c-identifier">B</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">1.5</span> <span class="c-number">2.5</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">navy</span>
+<span class="c-identifier">C</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">7.2</span> <span class="c-number">2.5</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">navy</span>
+<span class="c-comment">// 构造三角形汆点与三边</span>
+<span class="c-function">td_abc</span> <span class="c-punct">:</span> <span class="c-function">td_d_d_d</span> <span class="c-identifier">A</span> <span class="c-identifier">B</span> <span class="c-identifier">C</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">witch</span>
+<span class="c-function">tl_sides</span> <span class="c-punct">:</span> <span class="c-function">tl_sides_td</span> <span class="c-function">td_abc</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-comment">// 内切圆与内心</span>
+<span class="c-function">c_in</span> <span class="c-punct">:</span> <span class="c-function">c_incircle_td</span> <span class="c-function">td_abc</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sky</span>
+<span class="c-identifier">incenter</span> <span class="c-punct">:</span> <span class="c-function">d_incenter_td</span> <span class="c-function">td_abc</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sky</span>
+<span class="c-comment">// 三旁切圆与三旁心</span>
+<span class="c-function">tc_ex</span> <span class="c-punct">:</span> <span class="c-function">tc_excircles_td</span> <span class="c-function">td_abc</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-function">td_ex</span> <span class="c-punct">:</span> <span class="c-function">td_excenters_td</span> <span class="c-function">td_abc</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-comment">// 九点圆与九点圆心</span>
+<span class="c-function">c_np</span> <span class="c-punct">:</span> <span class="c-function">c_ninepoint_td</span> <span class="c-function">td_abc</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">atom</span>
+<span class="c-identifier">N</span> <span class="c-punct">:</span> <span class="c-function">d_ninecenter_td</span> <span class="c-function">td_abc</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">atom</span>
+<span class="c-comment">// 费尔巴哈点：内切圆与九点圆的公切点（内心与九点圆心连线与九点圆的交点）</span>
+<span class="c-function">l_feuer</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">incenter</span> <span class="c-identifier">N</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sky</span> <span class="c-attr-linestyle">dashed</span>
+<span class="c-function">dd_feuer</span> <span class="c-punct">:</span> <span class="c-function">dd_ins_c_l</span> <span class="c-function">c_np</span> <span class="c-function">l_feuer</span>
+
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span><span class="c-punct-section">]</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">4.35</span><span class="c-punct">,</span><span class="c-number">4.2</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">4.8</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">compact</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">4.35</span><span class="c-punct">,</span><span class="c-number">4.2</span> <span class="c-property">radius</span><span class="c-operator">=</span><span class="c-number">4.5</span> <span class="c-property">n</span><span class="c-operator">=</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">-1</span> <span class="c-property">e1</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">old_inf</span><span class="c-operator">=</span><span class="c-number">1</span>
+</code></pre>
+    </figure>
+    <p class="muted">高亮作用域参考仓库 <code>editors/vscode/syntaxes/gmk3.tmLanguage.json</code> 的 TextMate 语法，由静态 HTML 与 CSS 呈现，不依赖 JavaScript。</p>
+
+    <nav class="pager" aria-label="示例导航">
+      <a href="../simson_theorem/">← 上一个：西姆松定理</a>
+      <a href="../radical_axis/">下一个：根轴演示 →</a>
+    </nav>
+    <p><a href="../">返回示例库</a> · <a href="../../gmk3/">了解 GeoMKY 3 的能力与架构</a> · <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/feuerbach_theorem.gmk3" rel="noopener">在 GitHub 查看原始文件</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="页脚导航">
+      <a href="../../">首页</a>
+      <a href="../">示例库</a>
+      <a href="../../gmk3/">GMK3 深页</a>
+      <a href="../../history/">历史与归档</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 在线版</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 源码</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 归档仓库</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 归档仓库</a>
+    </nav>
+    <p>geomky.cloud 是 GeoMKY 系列的官方信息源，由 Duo / Duo-Star 维护。最后更新：2026-12-18。</p>
+    <p>示例源码来自 GMK3 仓库 <code>examples/</code>，遵循 MIT 许可证；具体条款以仓库 <code>LICENSE</code> 为准。</p>
+  </footer>
+</body>
+</html>
