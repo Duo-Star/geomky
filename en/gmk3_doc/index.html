@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeoMKY 3 Docs | Capabilities, Architecture &amp; Roadmap</title>
+  <meta name="description" content="Explore GeoMKY 3&#x27;s complex projective kernel, 145 construction methods, dual objects, .gmk3 DSL and views, with comparisons and roadmap.">
+  <link rel="canonical" href="https://geomky.cloud/en/gmk3_doc/">
+  <link rel="alternate" hreflang="zh-CN" href="https://geomky.cloud/gmk3_doc/">
+  <link rel="alternate" hreflang="en" href="https://geomky.cloud/en/gmk3_doc/">
+  <link rel="alternate" hreflang="x-default" href="https://geomky.cloud/gmk3_doc/">
+  <meta name="theme-color" content="#f6f2e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171510" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="GeoMKY 3 Docs | Capabilities, Architecture &amp; Roadmap">
+  <meta property="og:description" content="Explore GeoMKY 3&#x27;s complex projective kernel, 145 construction methods, dual objects, .gmk3 DSL and views, with comparisons and roadmap.">
+  <meta property="og:url" content="https://geomky.cloud/en/gmk3_doc/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="GeoMKY 3 Docs | Capabilities, Architecture &amp; Roadmap">
+  <meta name="twitter:description" content="Complex projective geometry kernel, 145 registered construction methods, dual objects, the .gmk3 text DSL, projective views and multi-views, plus GeoMKY 3 boundaries and progress.">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://geomky.cloud/en/#gmk3",
+      "name": "GeoMKY 3",
+      "alternateName": [
+        "GMK3",
+        "gmk3"
+      ],
+      "applicationCategory": [
+        "EducationalApplication",
+        "GeometryApplication"
+      ],
+      "operatingSystem": "Web, Windows, Linux, macOS, Android",
+      "url": "https://geomky.cloud/en/gmk3_doc/",
+      "applicationUrl": "https://gmk3.mduo.cloud/",
+      "sameAs": "https://github.com/Duo-Star/gmk3",
+      "license": "https://github.com/Duo-Star/gmk3/blob/master/LICENSE",
+      "version": "0.1.0",
+      "inLanguage": "en",
+      "description": "Interactive geometry construction and visualization software built on complex homogeneous coordinates and projective views, designed for conics, projective geometry and classical geometry; not a theorem prover, and the AI tab is currently a placeholder."
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/en/gmk3_doc/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://geomky.cloud/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Docs",
+          "item": "https://geomky.cloud/en/gmk3_doc/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="../" aria-label="geomky.cloud home">GeoMKY</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="./" aria-current="page">Docs</a>
+      <a href="../examples/">Examples</a>
+      <a href="../history/">History</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">Try Online</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+      <span class="lang-switch" aria-label="Language"><a href="../../gmk3_doc/" hreflang="zh-CN" lang="zh-CN">中文</a> / <span aria-current="true">EN</span></span>
+    </nav>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../">Home</a> / <span aria-current="page">Docs</span>
+    </nav>
+
+    <h1>GeoMKY 3: An Interactive Construction Environment for Projective Geometry</h1>
+    <p class="lead">GeoMKY 3 (GMK3, repository <code>gmk3</code>) is an interactive geometry construction and visualization tool built on complex homogeneous coordinates and projective views, designed for conics, projective geometry and classical geometry. It is currently the only actively developed mainline of the GeoMKY series.</p>
+
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr>
+            <th scope="row">Online app</th>
+            <td><a href="https://gmk3.mduo.cloud/" rel="noopener">https://gmk3.mduo.cloud/</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Source &amp; developer docs</th>
+            <td><a href="https://github.com/Duo-Star/gmk3" rel="noopener">https://github.com/Duo-Star/gmk3</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Current status</th>
+            <td>Actively developed; geometric reasoning and formalization exploration belong to the future GMK4 direction. Not a geometric theorem prover.</td>
+          </tr>
+          <tr>
+            <th scope="row">Tech stack</th>
+            <td>Rust 2024, egui / eframe / egui-wgpu 0.38, wgpu 30</td>
+          </tr>
+          <tr>
+            <th scope="row">Platforms</th>
+            <td>Web (wasm / Trunk), desktop (Linux / Windows / macOS source targets), Android</td>
+          </tr>
+          <tr>
+            <th scope="row">Method scale</th>
+            <td>145 registered geometric construction methods (including 13 argument-order UI variants)</td>
+          </tr>
+          <tr>
+            <th scope="row">Interface</th>
+            <td>Chinese / English; four themes (Gruvbox / Atom × light/dark)</td>
+          </tr>
+          <tr>
+            <th scope="row">Image export</th>
+            <td>PNG offscreen rendering and encoding are used for overview thumbnails; PNG / SVG / PDF file export is not yet wired into save / download flows</td>
+          </tr>
+          <tr>
+            <th scope="row">License</th>
+            <td>MIT; see <code>LICENSE</code> in the repository</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted">Capabilities and status above are based on the GMK3 repository documentation; last verified: 2026-12-19.</p>
+
+    <h2 id="problem">What Problem It Solves</h2>
+    <p>Traditional dynamic geometry software often takes the Euclidean plane as its default world, then treats parallelism, tangency, complex intersections, coincidences and objects at infinity as cases requiring extra checks. This leads to recurring user-facing issues:</p>
+    <ul>
+      <li>When a figure moves, intersection labels swap, flicker, or disappear and reappear;</li>
+      <li>Whether a line meets a conic determines whether downstream objects even exist;</li>
+      <li>Conic construction methods are limited to a few intuitive approaches;</li>
+      <li>Figures and construction processes are hard to reproduce precisely in text, better suited to screenshots than to being read and edited by programs.</li>
+    </ul>
+    <p>GMK3 does not solve this by adding more branches; it changes the underlying model: <strong>put geometry in the complex projective plane first, then construct within that unified environment.</strong></p>
+
+    <h2 id="model">Geometric Model</h2>
+    <p>GMK3's world is homogeneous-coordinate geometry on the complex projective plane CP², with the line at infinity and the two circular points I and J added.</p>
+    <ul>
+      <li>Points are 3D complex homogeneous vectors, lines are 3D complex covectors, and conics are 3×3 complex symmetric matrices;</li>
+      <li>Coordinates use <code>f64</code> complex numbers;</li>
+      <li>Built-in constants include the x-axis, y-axis, line at infinity, and the circular points XA, YA, INF, I, J;</li>
+      <li>A line–conic intersection is not split into two separate “intersection 1 / intersection 2” objects, but represented as one composite object.</li>
+    </ul>
+
+    <p>The resulting properties include:</p>
+    <ol>
+      <li><strong>Parallel lines meet at infinity</strong>, and all circles pass through the circular points;</li>
+      <li><strong>Total constructions</strong>: every construction has a result; zero, degenerate, complex and infinite objects are legitimate members, not drawn or picked by default, but still referenceable downstream;</li>
+      <li><strong>Duality is structural</strong>: points and lines, curves and dual curves, DuDots and CrossLines, TriDots and TriLines, QuDots and DuCrossLines correspond through the same linear-algebra reading;</li>
+      <li><strong>No “object disappearance”</strong>: hidden, degenerate and complex objects remain in the IR; only the drawing and picking stages skip them.</li>
+    </ol>
+    <p class="note">Here “total” describes the geometric semantic model: coordinates and matrices use <code>f64</code> complex numbers, and extreme degeneracy, near-singularity and tolerance classification still require concrete judgment. It does not mean floating-point arithmetic is error-free.</p>
+
+    <h3>Ten Geometric Object Types</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Type</th>
+            <th scope="col">Name</th>
+            <th scope="col">Meaning</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Dot</code></td><td>Point</td><td>Homogeneous point</td></tr>
+          <tr><td><code>Line</code></td><td>Line</td><td>Homogeneous line</td></tr>
+          <tr><td><code>Conic</code></td><td>Conic</td><td>Quadratic curve represented by a 3×3 complex symmetric matrix, including degenerate cases</td></tr>
+          <tr><td><code>Ddot</code></td><td>DuDot</td><td>Unordered pair of points, such as a line–conic intersection or a focus pair</td></tr>
+          <tr><td><code>XLine</code></td><td>CrossLine</td><td>Pair of lines, such as asymptotes, a tangent pair, or the line joining two intersection points</td></tr>
+          <tr><td><code>Tdot</code></td><td>TriDot</td><td>Triple of points</td></tr>
+          <tr><td><code>TLine</code></td><td>TriLine</td><td>Triple of lines</td></tr>
+          <tr><td><code>Tcir</code></td><td>TriCircle</td><td>Triple of generalized circles</td></tr>
+          <tr><td><code>Qdot</code></td><td>QuDot</td><td>Complete quadrangle of four points</td></tr>
+          <tr><td><code>DXLine</code></td><td>DuCrossLine</td><td>Structure consisting of a pair of CrossLines, such as a directrix or the DuCrossLine of a QuDot</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Why Composite Objects Matter</h3>
+    <p>Consider “a line intersecting a conic”. The two intersections have no natural first and second identity; they may coincide, become complex, or one may move to infinity. If software names them as two independent objects, it must decide how labels follow during continuous motion, which creates order jumps or disappearing objects.</p>
+    <p>GMK3 directly returns a DuDot, and downstream constructions reference the whole DuDot. Focus pairs, circle–circle intersections, tangent pairs and similar structures follow the same pattern. DuDots are dual to CrossLines, TriDots to TriLines, QuDots connect to DuCrossLines, forming a hierarchy from two to four elements.</p>
+
+    <h2 id="methods">Geometric Construction Capabilities</h2>
+    <p>The current method registry contains <strong>145 registered methods</strong>. Of these, 13 are UI argument-order variants with the same semantics as their corresponding methods, only changing argument order so that the order of operations on the canvas matches the order of the command. Each method declares at registration:</p>
+    <ul>
+      <li>Canonical name: output type code + verb + argument type codes;</li>
+      <li>Output and input types;</li>
+      <li>Chinese and English aliases;</li>
+      <li>Chinese and English construction explanation templates;</li>
+      <li>A total-evaluation implementation.</li>
+    </ul>
+
+    <h3>Conic Construction Family</h3>
+    <p>Methods cover many routes for determining a conic from geometric conditions, not just “five points” or “two foci plus one point”:</p>
+    <ul>
+      <li>Five points determine a conic;</li>
+      <li>Four points plus a tangent at one point;</li>
+      <li>Three points plus tangents at two points;</li>
+      <li>Center plus three points on the curve;</li>
+      <li>Center, a point on the curve with its tangent, and another point;</li>
+      <li>A parabola from two points and the intersection of their tangents;</li>
+      <li>A parabola from two points and two tangents;</li>
+      <li>Four tangents and a tangency point (dual form);</li>
+      <li>Other constructions using polars, poles, conjugacy, foci, directrices and asymptotes.</li>
+    </ul>
+    <p>The same curve object can vary continuously among ellipse, parabola, hyperbola and degenerate cases without switching object types.</p>
+
+    <h3>Classical Geometry and Global Structures</h3>
+    <ul>
+      <li><strong>Four centers</strong>: centroid, circumcenter, orthocenter, incenter;</li>
+      <li><strong>Circle family</strong>: circumcircle, incircle, three excircles, nine-point circle, and radical center of three circles;</li>
+      <li><strong>Classical points and lines</strong>: Gergonne point, Nagel point, Euler line, pedal TriDot, midpoint TriDot, excentral TriDot, contact TriDot and more;</li>
+      <li><strong>Transformations</strong>: reflection in a point or line; inversion of points, lines and curves in a circle;</li>
+      <li><strong>Tangents, polars, poles and dual structures</strong>: handled uniformly with linear algebra, without branching on whether a point is inside, on, or outside a curve.</li>
+    </ul>
+
+    <h3>Examples</h3>
+    <p>The repository's <code>examples/</code> contains loadable .gmk3 documents including Pascal's theorem, Brianchon's theorem (the dual of Pascal), Feuerbach's theorem, the nine-point conic, Simson's theorem, radical axes, conic construction problems and the projective algebra calculator. Examples are embedded into the build and need no filesystem access at runtime.</p>
+    <p>Among them, the “Projective Algebra Calculator” builds projective adders, multipliers, harmonic-conjugate negation and reciprocals from points, lines and the structure at infinity, demonstrating how arithmetic and logic can be realized through projective incidence and harmonic constructions.</p>
+
+    <h2 id="document">Interaction, Documents and Views</h2>
+
+    <h3>The .gmk3 Document</h3>
+    <p>.gmk3 is not invisible internal configuration, but a text document that can be read, edited and shared directly:</p>
+    <ul>
+      <li>File header: title, subtitle, annotations;</li>
+      <li><code>[document]</code>: the currently active geometry sheet;</li>
+      <li><code>[geometry]</code> / <code>[geometry name]</code>: one or more independent geometry sheets;</li>
+      <li><code>[views name]</code>: each sheet's own view list and active view; every sheet has at least one view, and a missing <code>[views]</code> gets a default planar view automatically;</li>
+      <li>Construction lines: <code>name : method args... # attributes</code>;</li>
+      <li>Comments: <code>//</code>, <code>/* */</code> and full-line <code>#</code>, saved and exported with the document, and editable in place in the object list.</li>
+    </ul>
+    <p>The canvas, object list, action bar and code page share one document model. Presentation state such as selection, highlight and filtering is not written into the DSL. The code page supports full .gmk3 editing and automatic apply, showing structured line/column diagnostics on parse failure; document-level undo / redo lives in memory only and is not written into .gmk3.</p>
+
+    <h3 id="example-dsl">Example Library: 19 Real .gmk3 Examples</h3>
+    <p>All <strong>19 .gmk3 examples</strong> currently in the GMK3 repository <code>examples/</code> are collected in the <a href="../examples/">Example Library</a>: each has its own page with the complete source and static syntax highlighting, with scopes following the VS Code TextMate grammar in <code>editors/vscode/syntaxes/gmk3.tmLanguage.json</code>; pure HTML / CSS, no JavaScript, and the text can be copied directly.</p>
+    <p>From classic theorems to conic constructions and projective computation:</p>
+    <div class="grid">
+      <article class="card">
+        <p><strong><a href="../examples/feuerbach_theorem/">Feuerbach's Theorem</a></strong></p>
+        <p>Construct the incircle, three excircles, nine-point circle and Feuerbach point from a triangle TriDot.</p>
+      </article>
+      <article class="card">
+        <p><strong><a href="../examples/pascal_theorem/">Pascal's Theorem</a></strong></p>
+        <p>Three figures: Pascal's theorem, Pappus's theorem and parallel degeneration.</p>
+      </article>
+      <article class="card">
+        <p><strong><a href="../examples/calculate/">Projective Algebra Calculator</a></strong></p>
+        <p>Build NAND and six arithmetic operations using only points, lines and the structure at infinity.</p>
+      </article>
+    </div>
+    <p><a class="btn" href="../examples/">Browse all 19 examples</a></p>
+
+    <h3>Canvas and Action Bar</h3>
+    <ul>
+      <li><strong>Projective canvas</strong>: pan, zoom, tilt and rotate around the cursor; front / top / side / mirrored-side presets;</li>
+      <li><strong>Compact view</strong>: displays projective directions on an orthographic hemisphere-projection disk, with pan, rotation and zoom;</li>
+      <li><strong>Construction action bar</strong>: shows valid constructions by current object type, with multi-step slot filling, picking points on the canvas or object list, automatic point creation on lines or curves, dragging numeric parameters, step-back and cancel/rollback;</li>
+      <li><strong>Multi-step construction</strong> is one atomic undo step; on cancel, automatically created auxiliary points are deleted in reverse order;</li>
+      <li><strong>Object list</strong> shows object names, types, method aliases and arguments, with in-place editing of comments and numeric arguments; the context menu can add comments or open the construction-details popup;</li>
+      <li><strong>Properties panel</strong> edits the selected object's color, line style, thickness, visibility, label toggle and draggable properties, and displays construction explanations generated from method-registry templates;</li>
+      <li><strong>Multiple geometry sheets and views</strong>: each sheet has independent objects and views; the bottom sheet bar switches sheets, the top view bar manages the current sheet's views, and global tabs provide Overview, Code and AI (placeholder).</li>
+    </ul>
+    <p>By design, GMK3 stays <strong>single-selection</strong>: construction is “select one object, then provide arguments in sequence”, without a multi-selection context. This is a deliberate trade-off that makes construction state more predictable.</p>
+
+    <h2 id="architecture">Architecture and Engineering</h2>
+
+    <h3>Source of Truth and Dataflow</h3>
+    <p><code>Document</code> holds the title, subtitle, annotations and several <code>Geometry</code> sheets; each <code>Geometry</code> owns an independent geometry IR (<code>Monkey</code>) and view collection. The dataflow is:</p>
+    <pre><code>.gmk3 text
+  → Document / Geometry
+  → Monkey IR
+  → Monkey::solve
+  → draw / pick / export frame</code></pre>
+    <p>Solving executes statements once in order and caches results, invalidated when structure changes; style changes do not alter geometry and need no re-solving.</p>
+
+    <h3>Rendering, Picking and Interaction</h3>
+    <ul>
+      <li><strong>Rendering</strong>: wgpu batches points, lines, conics and other primitives; composite objects expand into primitives when drawn;</li>
+      <li><strong>Picking</strong>: uses pixel distance in projected screen space, prioritizing point-like objects over line-like ones, with type-mask filtering;</li>
+      <li><strong>Undo / redo</strong>: in-memory document snapshots; one multi-step construction from start to commit or cancel is an atomic transaction, and pure navigation is not recorded;</li>
+      <li><strong>Action-bar layout</strong>: buttons, order, groups and slot bindings are defined by hand-written layout tables rather than derived automatically; tests ensure every registered method is reachable from the UI.</li>
+    </ul>
+
+    <h3>Platforms and Boundaries</h3>
+    <ul>
+      <li><strong>UI/core layering</strong>: the core document, session and export frames do not depend on egui; the UI shell stays in the application layer;</li>
+      <li><strong>Rust / egui / wgpu</strong>: source targets desktop (Linux / Windows / macOS), Web (wasm / Trunk) and Android;</li>
+      <li><strong>Examples and fonts</strong>: examples are embedded at compile time via <code>build.rs</code>; the Latin font is embedded, while Chinese uses system font fallback on desktop and Android; wasm Chinese font coverage depends on the runtime environment;</li>
+      <li><strong>Image pipeline</strong>: PNG offscreen rendering and encoding are implemented and currently consumed by the overview preview matrix; file save, download and share flows are not yet wired up.</li>
+    </ul>
+
+    <h2 id="significance">Significance for Education, Outreach, AI Collaboration and Geometry Exploration</h2>
+
+    <h3>Education: A Conceptual Tool for High-Viewpoint Mathematics</h3>
+    <p>GMK3 is well suited to demonstrating the unity of conics, projective geometry and duality: students can directly manipulate the line at infinity, polars, poles, DuDots and CrossLines rather than only imagining them in formulas. Stable objects during continuous variation also help discuss “why two intersections should not be forced into separate names”.</p>
+    <p>It is best suited to teachers, competition coaches, mathematics education students and learners interested in high-viewpoint mathematics. For large-scale everyday use in ordinary secondary classrooms, the conceptual barrier is relatively high, and there is not yet a systematic curriculum package.</p>
+
+    <h3>Outreach: Making Abstract Relations Visible</h3>
+    <p>Three intuitive phenomena suitable for explanation:</p>
+    <ol>
+      <li>Adjust the projective viewpoint to directly see the tangency between a parabola and the line at infinity;</li>
+      <li>Drag a configuration and watch DuDots, dual objects and global structures remain stable through change;</li>
+      <li>Use the projective algebra example to show that arithmetic and logic can be built from projective incidence and harmonic constructions alone.</li>
+    </ol>
+    <p>Current gaps: there is no user-level timeline or animation sequencing, nor embedded explanatory documents or web-embedding mechanisms. It is currently better suited as a live exploration tool for a presenter; becoming a “science outreach webpage readers can open and play with” still needs publishing and narrative layers.</p>
+
+    <h3>AI Collaboration: An Executable Text Geometry Layer</h3>
+    <p>GMK3's architecture is friendly to programs and AI because:</p>
+    <ul>
+      <li>The construction language has fixed syntax, type signatures and rules;</li>
+      <li>The method registry includes bilingual aliases, explanations and input/output types;</li>
+      <li>All constructions are total; results never disappear through exception branches;</li>
+      <li>The parser returns multiple structured diagnostics with positions in one pass;</li>
+      <li>Text and visuals have a deterministic round-tripping relationship, suitable for a “generate — parse — solve — observe — revise” loop.</li>
+    </ul>
+    <p>It is therefore suitable as a geometric workbench for AI: let models write DSL, explain constructions, repair from diagnostics, and turn text into visual figures.</p>
+    <p class="note"><strong>To be clear: the AI page in the software is currently a placeholder; GMK3 has no built-in AI assistant and no automated theorem proving.</strong> The capabilities above are foundations of the architecture and collaboration model, not a shipped AI product. Geometric theorem proving is outside GMK3's scope and belongs to GMK4 exploration.</p>
+
+    <h3>Geometric Capabilities: Strong in Configuration and Semantics, Not General Computation or Proof</h3>
+    <p>GMK3's strengths are projective incidence, duality, conic constructions, complex intersections, degenerations, dynamic stability and multi-viewpoint observation. It does not provide general symbolic computation, function plotting, 3D geometry or automated theorem proving. It also does not aim to be a system that “gives rigorous proofs”: it expresses configurations, solves them stably, displays them clearly, and makes constructions reproducible and referenceable.</p>
+
+    <h2 id="comparison">Positioning Relative to Similar Software</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Software / Category</th>
+            <th scope="col">Main Strengths</th>
+            <th scope="col">How GeoMKY 3 Differs</th>
+            <th scope="col">When to Choose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>GeoGebra</td>
+            <td>General math ecosystem: functions, geometry, algebra, spreadsheets, 3D, curriculum resources and community</td>
+            <td>Focuses on projective and complex geometry, conic depth, composite dual objects and a text source of truth</td>
+            <td>Choose GeoGebra for a general classroom tool, CAS, 3D or a mature courseware library; consider GMK3 for projective / conic configurations or text-based geometry</td>
+          </tr>
+          <tr>
+            <td>Desmos</td>
+            <td>Function plotting, interactive experience, sharing and embedding</td>
+            <td>The subject is projective constructions and conics, not function graphs</td>
+            <td>Choose Desmos for function graphs and interactive charts</td>
+          </tr>
+          <tr>
+            <td>Cinderella</td>
+            <td>A forerunner in dynamic and projective geometry with high mathematical depth</td>
+            <td>Strengthens conic-first method families, first-class dual types such as DuDot / TriDot, multi-views, cross-platform support and a typed DSL</td>
+            <td>The closest in “geometric depth”; GMK3 is a reimplementation for current platforms and text workflows</td>
+          </tr>
+          <tr>
+            <td>Proof assistants (e.g. Lean / Coq, GCLC, etc.)</td>
+            <td>Formal proof or automated theorem proving</td>
+            <td>Does not do rigorous proof; strong in construction exploration and visualization</td>
+            <td>Use proof tools when machine-checkable proofs are needed; GMK3 serves as an exploration environment for constructions and conjectures, with GMK4 exploring reasoning connections</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>GMK3 does not aim to “surpass GeoGebra in every feature count”. It chooses a narrower route: making projective geometry and conics a unified, stable, text-reproducible, program-readable interactive environment.</p>
+
+    <h2 id="roadmap">Development Progress and Roadmap</h2>
+    <p class="muted">The status below is based on GMK3 repository documentation; last verified: 2026-12-19.</p>
+
+    <h3>Already in Place</h3>
+    <ul>
+      <li>Complex projective geometry kernel, 10 object types, 145 registered construction methods (including 13 argument-order UI variants);</li>
+      <li>Total constructions and handling of complex / degenerate objects;</li>
+      <li>Projective-view canvas and compact view;</li>
+      <li>Multiple geometry sheets, multi-view tabs and overview;</li>
+      <li>.gmk3 parsing, structured diagnostics, serialization and comment round-tripping;</li>
+      <li>Code page editing, in-place comment / numeric editing in the object list, properties panel and construction explanations, action bar, automatic point creation, cancel/rollback and pending bar;</li>
+      <li>Four themes, Chinese/English UI, in-memory undo / redo;</li>
+      <li>Compile-time embedded examples; PNG offscreen rendering, encoding and overview thumbnails; view export presets (<code>image=WxH@scale</code>, <code>export_theme=...</code>) round-trip in .gmk3;</li>
+      <li>Build configuration and platform adaptation layers for desktop, Web and Android;</li>
+      <li>Automated tests covering parsing / serialization / diagnostics, method registry, solving / drawing / picking, geometric construction properties and action-bar layout.</li>
+    </ul>
+
+    <h3>Current Boundaries and TODO</h3>
+    <ul>
+      <li>Drawing labels for lines / curves is not complete yet (currently only point labels are drawn);</li>
+      <li>An embedded Markdown documentation panel is not implemented;</li>
+      <li>The context-menu “Construction Details” popup is still a placeholder; construction explanations appear in the properties panel;</li>
+      <li>User-level animation, timelines and geometric sliders were not carried into GMK3;</li>
+      <li>No built-in AI assistant (the AI page is a placeholder);</li>
+      <li>Automated theorem proving is outside GMK3 scope and belongs to future GMK4 exploration;</li>
+      <li>PNG / SVG / PDF file export and save / download / share flows are not in place yet; SVG and PDF export remain on the roadmap;</li>
+      <li>Numbers use <code>f64</code>; extreme degeneracy and tolerance cases still require concrete judgment.</li>
+    </ul>
+
+    <h3>Future Directions</h3>
+    <ul>
+      <li>Image file export (PNG, SVG, PDF, etc.) and save / share flows;</li>
+      <li>Documentation panel and more complete construction explanations;</li>
+      <li>Labels and display refinements;</li>
+      <li>AI-assisted construction and explanation exploration based on a verifiable DSL loop;</li>
+      <li>Geometric reasoning and formalization exploration for GMK4.</li>
+    </ul>
+    <p class="muted">These are directions, not promises or a release schedule.</p>
+
+    <h2 id="audience">Who It Is For — and Who It Is Not For</h2>
+    <h3>Good Fit</h3>
+    <ul>
+      <li>Teachers, competition coaches and advanced students who want to understand conics from a projective / high-viewpoint perspective;</li>
+      <li>Geometry enthusiasts and explorers;</li>
+      <li>Researchers and developers in mathematics education, geometry software or AI for Math;</li>
+      <li>People who like text-based, reproducible construction workflows.</li>
+    </ul>
+    <h3>May Not Be a Good Fit</h3>
+    <ul>
+      <li>People who only want to plot a function or make a statistical chart;</li>
+      <li>People who need 3D geometry, a CAS, spreadsheets or a complete classroom courseware library;</li>
+      <li>People expecting one-click automated proofs or fully generated solutions;</li>
+      <li>People unwilling to touch text construction records or projective geometry concepts who only want a low-barrier drawing tool.</li>
+    </ul>
+
+    <h2 id="start">Getting Started</h2>
+    <ul>
+      <li><a href="https://gmk3.mduo.cloud/" rel="noopener">Try GeoMKY 3 Online</a></li>
+      <li><a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub Repository</a></li>
+      <li><a href="../history/">See the GMK1 → GMK3 history</a></li>
+      <li><a href="../">Back to Home</a></li>
+    </ul>
+    <p><code>doc/work/</code> in the repository provides architecture, geometric model, UI, action bar, comments, export and design-decision documents; <code>examples/</code> provides loadable examples.</p>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer navigation">
+      <a href="../">Home</a>
+      <a href="./">GMK3 Docs</a>
+      <a href="../examples/">Examples</a>
+      <a href="../history/">History &amp; Archive</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 Online</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 Source</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 Archive</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 Archive</a>
+    </nav>
+    <p>geomky.cloud is the official information source for the GeoMKY series, maintained by Duo / Duo-Star. Last updated: 2026-12-19.</p>
+    <p>License: GMK1 is Apache-2.0; GMK2 and GMK3 are MIT. See each repository's <code>LICENSE</code> file for the exact terms.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Brianchon's Theorem (Dual of Pascal) — GeoMKY 3 Example</title>
+  <meta name="description" content="Brianchon&#x27;s Theorem (Dual of Pascal): complete .gmk3 source, live preview and syntax highlighting in the GeoMKY 3 (GMK3) example library.">
+  <link rel="canonical" href="https://geomky.cloud/en/examples/brianchon/">
+  <link rel="alternate" hreflang="zh-CN" href="https://geomky.cloud/examples/brianchon/">
+  <link rel="alternate" hreflang="en" href="https://geomky.cloud/en/examples/brianchon/">
+  <link rel="alternate" hreflang="x-default" href="https://geomky.cloud/examples/brianchon/">
+  <meta name="theme-color" content="#f6f2e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171510" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="Brianchon&#x27;s Theorem (Dual of Pascal) — GeoMKY 3 Example">
+  <meta property="og:description" content="Brianchon&#x27;s Theorem (Dual of Pascal): complete .gmk3 source, live preview and syntax highlighting in the GeoMKY 3 (GMK3) example library.">
+  <meta property="og:url" content="https://geomky.cloud/en/examples/brianchon/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Brianchon&#x27;s Theorem (Dual of Pascal) — GeoMKY 3 Example">
+  <meta name="twitter:description" content="Brianchon&#x27;s Theorem (Dual of Pascal): complete .gmk3 source, live preview and syntax highlighting in the GeoMKY 3 (GMK3) example library.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://geomky.cloud/en/examples/brianchon/#source",
+      "name": "Brianchon's Theorem (Dual of Pascal)",
+      "description": "Six lines tangent to the same conic; the main diagonals of the hexagon are joined to show three lines concurring. The title notes that this is the dual of Pascal's theorem.",
+      "url": "https://geomky.cloud/en/examples/brianchon/",
+      "codeRepository": "https://github.com/Duo-Star/gmk3",
+      "programmingLanguage": "GMK3 DSL (.gmk3)",
+      "encodingFormat": "text/plain",
+      "inLanguage": "en",
+      "license": "https://github.com/Duo-Star/gmk3/blob/master/LICENSE",
+      "isPartOf": {
+        "@type": "SoftwareApplication",
+        "name": "GeoMKY 3",
+        "url": "https://geomky.cloud/en/gmk3_doc/"
+      },
+      "sameAs": "https://github.com/Duo-Star/gmk3/blob/master/examples/brianchon.gmk3"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/en/examples/brianchon/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://geomky.cloud/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Examples",
+          "item": "https://geomky.cloud/en/examples/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Brianchon's Theorem (Dual of Pascal)",
+          "item": "https://geomky.cloud/en/examples/brianchon/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud home">GeoMKY</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../gmk3_doc/">Docs</a>
+      <a href="../../examples/" aria-current="page">Examples</a>
+      <a href="../../history/">History</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">Try Online</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+      <span class="lang-switch" aria-label="Language"><a href="../../../examples/brianchon/" hreflang="zh-CN" lang="zh-CN">中文</a> / <span aria-current="true">EN</span></span>
+    </nav>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">Home</a> / <a href="../">Examples</a> / <span aria-current="page">Brianchon's Theorem (Dual of Pascal)</span>
+    </nav>
+
+    <h1>Brianchon's Theorem (Dual of Pascal)</h1>
+    <p class="lead">Six lines tangent to the same conic; the main diagonals of the hexagon are joined to show three lines concurring. The title notes that this is the dual of Pascal's theorem.</p>
+
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th scope="row">Source file</th><td><code>examples/brianchon.gmk3</code> · <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/brianchon.gmk3" rel="noopener">View original on GitHub</a></td></tr>
+          <tr><th scope="row">Geometry figures</th><td>1 figure: main (default)</td></tr>
+          <tr><th scope="row">Construction statements</th><td>28 statements · 6 registered methods · 2 view definitions</td></tr>
+          <tr><th scope="row">Source size</th><td>38 lines · 1.6 KB</td></tr>
+          <tr><th scope="row">Part of</th><td>GeoMKY 3 (GMK3) current mainline · <a href="../../gmk3_doc/">Capabilities &amp; architecture</a></td></tr>
+          <tr><th scope="row">License</th><td>MIT (GMK3 repository <code>LICENSE</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="preview">Online Preview</h2>
+    <p>The GMK3 online version is embedded below with <code>brianchon.gmk3</code> loaded. If the window does not appear or you need a larger canvas, <a href="https://gmk3.mduo.cloud/?ex=brianchon.gmk3" rel="noopener">open it in a new window</a>.</p>
+    <div class="example-embed">
+      <iframe src="https://gmk3.mduo.cloud/?ex=brianchon.gmk3" title="GMK3 online preview: Brianchon&#x27;s Theorem (Dual of Pascal)" loading="lazy" allowfullscreen></iframe>
+    </div>
+
+    <h2>How to Use This Example</h2>
+    <p>Open <code>brianchon.gmk3</code> in GMK3 via “File → Load Example”; you can also copy the complete .gmk3 source below, save it as a text file and import it, or view similar constructions in the <a href="https://gmk3.mduo.cloud/" rel="noopener">online version</a>.</p>
+
+    <h2>Construction Methods Used (6)</h2>
+    <p><code>d_xy_f_f</code>、<code>l_join_d_d</code>、<code>c_conic5l_l_l_l_l_l</code>、<code>d_param_c_f</code>、<code>l_polar_d_c</code>、<code>d_meet_l_l</code></p>
+
+    <h2 id="source">Complete .gmk3 Source</h2>
+    <figure class="code-card">
+      <figcaption>
+        <span><code>.gmk3</code> · examples/brianchon.gmk3</span>
+        <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/brianchon.gmk3" rel="noopener">View original file on GitHub</a>
+      </figcaption>
+      <pre class="dsl-highlight" tabindex="0" aria-label="GMK3 .gmk3 example: Brianchon&#x27;s Theorem (Dual of Pascal)"><code><span class="c-comment">// gmk3 0.0.5</span>
+<span class="c-comment">// 布利安桑定理 -- 帕斯卡定理的对偶定理</span>
+<span class="c-comment">// 若一个六线形的六线都与同一个非退化圆锥曲线相切，那么这个六线形的三条主对角线必相交于同一点</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span><span class="c-punct-section">]</span>
+<span class="c-identifier">d1</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">3.364784292472392</span> <span class="c-number">7.2896985752010774</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">d2</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">9.779712134739691</span> <span class="c-number">7.464636922649282</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">l1</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d1</span> <span class="c-identifier">d2</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sky</span>
+<span class="c-identifier">d3</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">12.409866131515374</span> <span class="c-number">6.019560932231529</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">d4</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">12.946156095164767</span> <span class="c-number">3.9615580186473025</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">l2</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d3</span> <span class="c-identifier">d4</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-identifier">d5</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">12.34965061417798</span> <span class="c-number">1.8076651219890307</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">d6</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">4.203682161518668</span> <span class="c-number">3.0724690733556446</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">l3</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d5</span> <span class="c-identifier">d6</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sky</span>
+<span class="c-identifier">d7</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">3.52816598194719</span> <span class="c-number">5.945964578903082</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">d8</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">7.084383144798461</span> <span class="c-number">1.9700642273710234</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">l4</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d7</span> <span class="c-identifier">d8</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-identifier">d9</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">8.685823286349228</span> <span class="c-number">9.395766378991055</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">d10</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">1.441917081075652</span> <span class="c-number">2.492548867627988</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">l5</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d9</span> <span class="c-identifier">d10</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">forest</span>
+<span class="c-identifier">c1</span> <span class="c-punct">:</span> <span class="c-function">c_conic5l_l_l_l_l_l</span> <span class="c-identifier">l1</span> <span class="c-identifier">l5</span> <span class="c-identifier">l4</span> <span class="c-identifier">l3</span> <span class="c-identifier">l2</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">d11</span> <span class="c-punct">:</span> <span class="c-function">d_param_c_f</span> <span class="c-identifier">c1</span> <span class="c-number">-0.8965393521878267</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">l6</span> <span class="c-punct">:</span> <span class="c-function">l_polar_d_c</span> <span class="c-identifier">d11</span> <span class="c-identifier">c1</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">forest</span>
+<span class="c-identifier">d12</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">l3</span> <span class="c-identifier">l4</span>
+<span class="c-identifier">d13</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">l1</span> <span class="c-identifier">l2</span>
+<span class="c-identifier">l7</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d12</span> <span class="c-identifier">d13</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">d14</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">l5</span> <span class="c-identifier">l4</span>
+<span class="c-identifier">d15</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">l6</span> <span class="c-identifier">l2</span>
+<span class="c-identifier">l8</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d15</span> <span class="c-identifier">d14</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">d16</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">l5</span> <span class="c-identifier">l1</span>
+<span class="c-identifier">d17</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">l3</span> <span class="c-identifier">l6</span>
+<span class="c-identifier">l9</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d16</span> <span class="c-identifier">d17</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">d18</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">l7</span> <span class="c-identifier">l8</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span><span class="c-punct-section">]</span>
+<span class="c-keyword">active</span> <span class="c-number">0</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">9.36507913545399</span><span class="c-punct">,</span><span class="c-number">4.671912738585009</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">8.217732935640408</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">off</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">compact</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">8.752671317035992</span><span class="c-punct">,</span><span class="c-number">4.709098216851422</span> <span class="c-property">radius</span><span class="c-operator">=</span><span class="c-number">10.446785825198015</span> <span class="c-property">n</span><span class="c-operator">=</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">-1</span> <span class="c-property">e1</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">old_inf</span><span class="c-operator">=</span><span class="c-number">1</span>
+</code></pre>
+    </figure>
+    <p class="muted">Highlighting scopes follow the TextMate grammar in <code>editors/vscode/syntaxes/gmk3.tmLanguage.json</code> and are rendered with static HTML and CSS without JavaScript.</p>
+
+    <nav class="pager" aria-label="Example navigation">
+      <a href="../pascal_theorem/">← Previous: Pascal's Theorem</a>
+      <a href="../simson_theorem/">Next: Simson's Theorem →</a>
+    </nav>
+    <p><a href="../">Back to Examples</a> · <a href="../../gmk3_doc/">Explore GeoMKY 3 capabilities and architecture</a> · <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/brianchon.gmk3" rel="noopener">View original file on GitHub</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer navigation">
+      <a href="../../">Home</a>
+      <a href="../../gmk3_doc/">GMK3 Docs</a>
+      <a href="../../examples/">Examples</a>
+      <a href="../../history/">History &amp; Archive</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 Online</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 Source</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 Archive</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 Archive</a>
+    </nav>
+    <p>geomky.cloud is the official information source for the GeoMKY series, maintained by Duo / Duo-Star. Last updated: 2026-12-19.</p>
+    <p>Example source comes from the GMK3 repository <code>examples/</code> under the MIT license; see the repository <code>LICENSE</code> for the exact terms.</p>
+  </footer>
+</body>
+</html>

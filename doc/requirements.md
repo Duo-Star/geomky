@@ -41,20 +41,21 @@ GeoMKY 系列已经历三代：
 
 ## 3. 信息架构与导航
 
-站点共 23 个页面，已全部实现；任意页面可通过主导航、面包屑或正文在两次点击内到达：
+站点共 46 个页面（23 个中文 + 23 个英文镜像页），已全部实现；任意页面可通过主导航、面包屑或正文在两次点击内到达。中文位于根路径，英文位于 `/en/` 下对应路径；语言切换由右上角“中文 / EN”链接完成，不使用 JavaScript，也不按浏览器语言自动跳转：
 
 ```
-/                       首页：定位、速览、核心能力、进展与边界、历史入口、示例库入口、分发入口、FAQ、English Quick Facts
-/gmk3_doc/                  GMK3 深页：能力、架构精神、教育/科普/AI/几何意义、对比、边界、路线图、示例库入口
+/                       首页：定位、速览、示例橱窗、核心能力、进展与边界、历史入口、分发入口、作者卡片、FAQ、English Quick Facts
+/gmk3_doc/              文档：能力、架构、教育/科普/AI/几何意义、对比、边界、路线图、示例库入口
 /examples/              示例库总览：GMK3 仓库 examples/ 下现有全部 .gmk3 示例（当前 19 个）
-/examples/<slug>/       19 个示例详情页：说明、结构统计、所用方法、完整高亮源码、前后导航
+/examples/<slug>/       19 个示例详情页：说明、在线预览、结构统计、所用方法、完整高亮源码、前后导航
 /history/               历史页：GMK1 → GMK2 → GMK3，三代对照、继承与取舍、归档仓库与旧版归档入口
+/en/                    以上全部页面的英文镜像：/en/、/en/gmk3_doc/、/en/examples/、/en/examples/<slug>/、/en/history/
 ```
 
-- **顶部导航**：`GeoMKY 3` / `示例库` / `历史` / `在线体验`（外链 GMK3） / `GitHub`（外链 GMK3 仓库）。
-- **面包屑**：内页为 `首页 / 当前页` 或 `首页 / 示例库 / 示例标题`，其中“首页”链接回 `/`；正文也包含回首页链接。
-- **正文内链**：首页链接到 `/gmk3_doc/`、`/examples/` 与 `/history/`；GMK3 深页与首页链接到示例库；示例详情页提供返回示例库、上一个/下一个示例与 GitHub 原文件链接。
-- **页脚**：维护者署名 Duo / Duo-Star、首页 / 示例库 / GMK3 深页 / 历史页导航、GMK3 在线入口、三个 GitHub 仓库、最后更新日期、许可证说明（GMK1 Apache-2.0；GMK2、GMK3 MIT，指向仓库 LICENSE）。
+- **顶部导航**：`文档` / `示例库` / `历史` / `在线体验`（外链 GMK3） / `GitHub`（外链 GMK3 仓库） / 语言切换（中文页链到当前页 `/en/...` 对应版本，英文页链回中文对应版本；当前语言用 `aria-current` 标记）。
+- **面包屑**：内页为 `首页 / 当前页` 或 `首页 / 示例库 / 示例标题`（英文页为 `Home / Examples / Title` 等），其中“首页”链接回对应语言首页；正文也包含回首页链接。
+- **正文内链**：首页链接到 `/gmk3_doc/`、`/examples/` 与 `/history/`；GMK3 文档与首页链接到示例库；示例详情页提供返回示例库、上一个/下一个示例与 GitHub 原文件链接；英文页链接保持在同一英文子树内。
+- **页脚**：维护者署名 Duo / Duo-Star、首页 / 示例库 / GMK3 文档 / 历史页导航、GMK3 在线入口、三个 GitHub 仓库、最后更新日期、许可证说明（GMK1 Apache-2.0；GMK2、GMK3 MIT，指向仓库 LICENSE）。
 - 历史页承担旧版本分发，但旧版入口必须与 GMK3 主 CTA 区分并标注归档状态。
 
 ## 4. 分发入口要求
@@ -122,13 +123,14 @@ GeoMKY 系列已经历三代：
 
 - **内容在初始 HTML 中**：不依赖客户端渲染、滚动加载或点击展开。
 - **语义化 HTML**：每页一个 `h1`，标题层级连续；使用 `header` / `main` / `section` / `article` / `footer` / `nav`；关键信息不放在图片里。
-- **每页聚焦一个主题**：首页讲定位与入口；`/gmk3_doc/` 讲能力与架构；`/examples/` 与详情页讲真实示例；`/history/` 讲演进。
+- **每页聚焦一个主题**：首页讲定位与入口；`/gmk3_doc/` 讲能力与架构；`/examples/` 与详情页讲真实示例；`/history/` 讲演进；`/en/` 下为对应英文版本。
 - **可见内容与结构化数据一致**：JSON-LD 与页面可见正文、FAQ 文本一致。
+- **双语 SEO**：中文页 `lang="zh-CN"`、英文页 `lang="en"`；每个中英文页配对 `<link rel="alternate" hreflang="zh-CN|en|x-default">` 且互指，`x-default` 指向中文页；canonical 指向当前语言自身 URL；`og:locale` 为 `zh_CN` / `en_US` 并带 alternate；英文页的 title、description、OG / Twitter、JSON-LD、可见文本与 alt 均为英文，`.gmk3` 源码与标识符保持不变。
 
 ### 6.2 单页要求（已实现）
 
-- 唯一 `<title>`（约 30–60 中文字符）与 `<meta name="description">`（约 70–160 中文字符）。
-- `<link rel="canonical">`；中文页 `lang="zh-CN"`。
+- 唯一 `<title>` 与 `<meta name="description">`（中文约 30–60 字 / 70–160 字；英文约 50–65 字符 / 120–160 字符）。
+- `<link rel="canonical">`；中文页 `lang="zh-CN"`，英文页 `lang="en"`，并配置成对 `hreflang` 与语言切换链接。
 - Open Graph / Twitter Card 基础字段（标题、描述、URL；首版不配分享图）。
 - 清晰的 `h1` 与问题式 `h2`（FAQ 页）；FAQ 内容直接可见。
 - 最后更新日期与许可证说明；示例详情页含完整源码在初始 HTML 中。
@@ -136,7 +138,7 @@ GeoMKY 系列已经历三代：
 ### 6.3 站点级要求（已实现）
 
 - `robots.txt`：允许所有搜索与 AI 抓取器访问公开内容（显式允许常见 AI 抓取器并保留通配允许），不使用 `noai`；声明 sitemap 地址。
-- `sitemap.xml`：覆盖全部 23 个页面（`/`、`/gmk3_doc/`、`/examples/`、19 个 `/examples/<slug>/`、`/history/`），带 `lastmod`。
+- `sitemap.xml`：覆盖全部 46 个页面（23 个中文 + 23 个英文 `/en/` 镜像），带 `lastmod` 与 `xhtml:link` 中英文 `hreflang` alternate。
 - JSON-LD：
   - `WebSite`：站点名、URL、描述；
   - `SoftwareApplication`（GMK3）：名称、类别、操作系统、URL、`applicationUrl`、GitHub `sameAs`、MIT 许可证、版本；
@@ -144,7 +146,7 @@ GeoMKY 系列已经历三代：
   - `CollectionPage` + `ItemList`：示例库总览；
   - `SoftwareSourceCode`：每个示例详情页；
   - `BreadcrumbList`：所有内页面包屑。
-- `llms.txt`：站点根提供 Markdown 索引，列出栏目页、19 个示例链接与摘要、关键事实、边界与更新日期，与页面同步。
+- `llms.txt`：站点根提供 Markdown 索引，列出中英文栏目页、19 个示例的中英文链接与摘要、关键事实、边界与更新日期，与页面同步。
 - 仅首页示例橱窗使用本地压缩截图；不设置登录墙、验证码、noscript 空白页、自动播放媒体；无 JavaScript。
 
 ### 6.4 反模式
@@ -176,6 +178,7 @@ GeoMKY 系列已经历三代：
 - [x] 对比表只讲定位与边界，不贬损竞品。
 - [x] 全站无禁止性口径或误导性表述。
 - [x] 示例库完整收录 `examples/` 现有全部 19 个 `.gmk3` 示例（含 `boring.gmk3` 规模提示）；全部代码文本与仓库原文件逐字一致；高亮作用域与 VS Code TextMate 规则一致，配色为 GMK3 Gruvbox Night。
+- [x] 全站 46 页完成中英文双语：右上角语言切换、成对 `hreflang` / canonical / OG / JSON-LD / FAQ、英文 metadata 长度、`sitemap.xml` 46 URL alternate 与 `llms.txt` 中英文索引均通过本地校验。
 
 ### 分发
 

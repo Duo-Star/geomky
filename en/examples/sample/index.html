@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>First Demo: Hyperbola and Ellipse Cases — GeoMKY 3 Example</title>
+  <meta name="description" content="First Demo: Hyperbola and Ellipse Cases: complete .gmk3 source, live preview and syntax highlighting in the GeoMKY 3 (GMK3) example library.">
+  <link rel="canonical" href="https://geomky.cloud/en/examples/sample/">
+  <link rel="alternate" hreflang="zh-CN" href="https://geomky.cloud/examples/sample/">
+  <link rel="alternate" hreflang="en" href="https://geomky.cloud/en/examples/sample/">
+  <link rel="alternate" hreflang="x-default" href="https://geomky.cloud/examples/sample/">
+  <meta name="theme-color" content="#f6f2e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171510" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="First Demo: Hyperbola and Ellipse Cases — GeoMKY 3 Example">
+  <meta property="og:description" content="First Demo: Hyperbola and Ellipse Cases: complete .gmk3 source, live preview and syntax highlighting in the GeoMKY 3 (GMK3) example library.">
+  <meta property="og:url" content="https://geomky.cloud/en/examples/sample/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="First Demo: Hyperbola and Ellipse Cases — GeoMKY 3 Example">
+  <meta name="twitter:description" content="First Demo: Hyperbola and Ellipse Cases: complete .gmk3 source, live preview and syntax highlighting in the GeoMKY 3 (GMK3) example library.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://geomky.cloud/en/examples/sample/#source",
+      "name": "First Demo: Hyperbola and Ellipse Cases",
+      "description": "Starting from a conic determined by three points, demonstrates the overall construction relations among intersection DuDots, polars, QuDots, derivative lines and poles; the same document contains hyperbola and ellipse figures.",
+      "url": "https://geomky.cloud/en/examples/sample/",
+      "codeRepository": "https://github.com/Duo-Star/gmk3",
+      "programmingLanguage": "GMK3 DSL (.gmk3)",
+      "encodingFormat": "text/plain",
+      "inLanguage": "en",
+      "license": "https://github.com/Duo-Star/gmk3/blob/master/LICENSE",
+      "isPartOf": {
+        "@type": "SoftwareApplication",
+        "name": "GeoMKY 3",
+        "url": "https://geomky.cloud/en/gmk3_doc/"
+      },
+      "sameAs": "https://github.com/Duo-Star/gmk3/blob/master/examples/sample.gmk3"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/en/examples/sample/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://geomky.cloud/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Examples",
+          "item": "https://geomky.cloud/en/examples/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "First Demo: Hyperbola and Ellipse Cases",
+          "item": "https://geomky.cloud/en/examples/sample/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud home">GeoMKY</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../gmk3_doc/">Docs</a>
+      <a href="../../examples/" aria-current="page">Examples</a>
+      <a href="../../history/">History</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">Try Online</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+      <span class="lang-switch" aria-label="Language"><a href="../../../examples/sample/" hreflang="zh-CN" lang="zh-CN">中文</a> / <span aria-current="true">EN</span></span>
+    </nav>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">Home</a> / <a href="../">Examples</a> / <span aria-current="page">First Demo: Hyperbola and Ellipse Cases</span>
+    </nav>
+
+    <h1>First Demo: Hyperbola and Ellipse Cases</h1>
+    <p class="lead">Starting from a conic determined by three points, demonstrates the overall construction relations among intersection DuDots, polars, QuDots, derivative lines and poles; the same document contains hyperbola and ellipse figures.</p>
+
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th scope="row">Source file</th><td><code>examples/sample.gmk3</code> · <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/sample.gmk3" rel="noopener">View original on GitHub</a></td></tr>
+          <tr><th scope="row">Geometry figures</th><td>2 figures: Hyperbola case, Ellipse case</td></tr>
+          <tr><th scope="row">Construction statements</th><td>36 statements · 10 registered methods · 4 view definitions</td></tr>
+          <tr><th scope="row">Source size</th><td>55 lines · 1.9 KB</td></tr>
+          <tr><th scope="row">Part of</th><td>GeoMKY 3 (GMK3) current mainline · <a href="../../gmk3_doc/">Capabilities &amp; architecture</a></td></tr>
+          <tr><th scope="row">License</th><td>MIT (GMK3 repository <code>LICENSE</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="preview">Online Preview</h2>
+    <p>The GMK3 online version is embedded below with <code>sample.gmk3</code> loaded. If the window does not appear or you need a larger canvas, <a href="https://gmk3.mduo.cloud/?ex=sample.gmk3" rel="noopener">open it in a new window</a>.</p>
+    <div class="example-embed">
+      <iframe src="https://gmk3.mduo.cloud/?ex=sample.gmk3" title="GMK3 online preview: First Demo: Hyperbola and Ellipse Cases" loading="lazy" allowfullscreen></iframe>
+    </div>
+
+    <h2>How to Use This Example</h2>
+    <p>Open <code>sample.gmk3</code> in GMK3 via “File → Load Example”; you can also copy the complete .gmk3 source below, save it as a text file and import it, or view similar constructions in the <a href="https://gmk3.mduo.cloud/" rel="noopener">online version</a>.</p>
+
+    <h2>Construction Methods Used (10)</h2>
+    <p><code>d_xy_f_f</code>、<code>c_conic_cdh_d_d_d</code>、<code>l_join_d_d</code>、<code>dd_ins_c_l</code>、<code>x_polar_c_dd</code>、<code>d_center_x</code>、<code>qd_dd2_dd_dd</code>、<code>l_deriv_qd</code>、<code>l_polar_d_c</code>、<code>c_conic_cde_d_d_d</code></p>
+
+    <h2 id="source">Complete .gmk3 Source</h2>
+    <figure class="code-card">
+      <figcaption>
+        <span><code>.gmk3</code> · examples/sample.gmk3</span>
+        <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/sample.gmk3" rel="noopener">View original file on GitHub</a>
+      </figcaption>
+      <pre class="dsl-highlight" tabindex="0" aria-label="GMK3 .gmk3 example: First Demo: Hyperbola and Ellipse Cases"><code><span class="c-comment">// gmk3 0.0.5</span>
+<span class="c-comment">// 第一个演示</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">document</span><span class="c-punct-section">]</span>
+<span class="c-property">active</span><span class="c-operator">=</span><span class="c-identifier">双曲情形</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">双曲情形</span><span class="c-punct-section">]</span>
+<span class="c-identifier">p1</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">5</span> <span class="c-number">4</span>
+<span class="c-identifier">p2</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2.752046496661075</span> <span class="c-number">5.2424812426746215</span>
+<span class="c-identifier">p3</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">6.457714420731537</span> <span class="c-number">5.431513238836281</span>
+<span class="c-identifier">c0</span> <span class="c-punct">:</span> <span class="c-function">c_conic_cdh_d_d_d</span> <span class="c-identifier">p1</span> <span class="c-identifier">p2</span> <span class="c-identifier">p3</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">ube</span>
+<span class="c-identifier">F</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">3.3118768856535796</span> <span class="c-number">0.8617533966551214</span>
+<span class="c-identifier">G</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">4.1381563218617305</span> <span class="c-number">0.28637712528290926</span>
+<span class="c-identifier">H</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">1.7935448052752765</span> <span class="c-number">0.40894495932452735</span>
+<span class="c-identifier">f</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">F</span> <span class="c-identifier">G</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">navy</span>
+<span class="c-identifier">g</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">F</span> <span class="c-identifier">H</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">navy</span>
+<span class="c-identifier">dp1</span> <span class="c-punct">:</span> <span class="c-function">dd_ins_c_l</span> <span class="c-identifier">c0</span> <span class="c-identifier">f</span>
+<span class="c-identifier">dp2</span> <span class="c-punct">:</span> <span class="c-function">dd_ins_c_l</span> <span class="c-identifier">c0</span> <span class="c-identifier">g</span>
+<span class="c-identifier">xl1</span> <span class="c-punct">:</span> <span class="c-function">x_polar_c_dd</span> <span class="c-identifier">c0</span> <span class="c-identifier">dp1</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-identifier">xl2</span> <span class="c-punct">:</span> <span class="c-function">x_polar_c_dd</span> <span class="c-identifier">c0</span> <span class="c-identifier">dp2</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">forest</span>
+<span class="c-identifier">M</span> <span class="c-punct">:</span> <span class="c-function">d_center_x</span> <span class="c-identifier">xl1</span>
+<span class="c-identifier">N</span> <span class="c-punct">:</span> <span class="c-function">d_center_x</span> <span class="c-identifier">xl2</span>
+<span class="c-identifier">qp</span> <span class="c-punct">:</span> <span class="c-function">qd_dd2_dd_dd</span> <span class="c-identifier">dp1</span> <span class="c-identifier">dp2</span>
+<span class="c-identifier">tl</span> <span class="c-punct">:</span> <span class="c-function">l_deriv_qd</span> <span class="c-identifier">qp</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">l1</span> <span class="c-punct">:</span> <span class="c-function">l_polar_d_c</span> <span class="c-identifier">F</span> <span class="c-identifier">c0</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">双曲情形</span><span class="c-punct-section">]</span>
+<span class="c-keyword">active</span> <span class="c-number">0</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">5.875407943284635</span><span class="c-punct">,</span><span class="c-number">4.394569296359869</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">8.217732929272806</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">major</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">compact</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">5.302007893342065</span><span class="c-punct">,</span><span class="c-number">4.761391431837052</span> <span class="c-property">radius</span><span class="c-operator">=</span><span class="c-number">8.217732639792121</span> <span class="c-property">n</span><span class="c-operator">=</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">-1</span> <span class="c-property">e1</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">old_inf</span><span class="c-operator">=</span><span class="c-number">1</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">椭圆情形</span><span class="c-punct-section">]</span>
+<span class="c-identifier">p1</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">5</span> <span class="c-number">4</span>
+<span class="c-identifier">p2</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">8.91476594707842</span> <span class="c-number">5.058207426386707</span>
+<span class="c-identifier">p3</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">4.830859156264955</span> <span class="c-number">6.693642850832411</span>
+<span class="c-identifier">c0</span> <span class="c-punct">:</span> <span class="c-function">c_conic_cde_d_d_d</span> <span class="c-identifier">p1</span> <span class="c-identifier">p2</span> <span class="c-identifier">p3</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">ube</span>
+<span class="c-identifier">F</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">3.3703279544271223</span> <span class="c-number">2.7199012198974706</span>
+<span class="c-identifier">G</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">-1.6891479851579805</span> <span class="c-number">3.506557964835786</span>
+<span class="c-identifier">H</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">6.450583656602068</span> <span class="c-number">-0.9690324824555262</span>
+<span class="c-identifier">f</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">F</span> <span class="c-identifier">G</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">navy</span>
+<span class="c-identifier">g</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">F</span> <span class="c-identifier">H</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">navy</span>
+<span class="c-identifier">dp1</span> <span class="c-punct">:</span> <span class="c-function">dd_ins_c_l</span> <span class="c-identifier">c0</span> <span class="c-identifier">f</span>
+<span class="c-identifier">dp2</span> <span class="c-punct">:</span> <span class="c-function">dd_ins_c_l</span> <span class="c-identifier">c0</span> <span class="c-identifier">g</span>
+<span class="c-identifier">xl1</span> <span class="c-punct">:</span> <span class="c-function">x_polar_c_dd</span> <span class="c-identifier">c0</span> <span class="c-identifier">dp1</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-identifier">xl2</span> <span class="c-punct">:</span> <span class="c-function">x_polar_c_dd</span> <span class="c-identifier">c0</span> <span class="c-identifier">dp2</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">forest</span>
+<span class="c-identifier">M</span> <span class="c-punct">:</span> <span class="c-function">d_center_x</span> <span class="c-identifier">xl1</span>
+<span class="c-identifier">N</span> <span class="c-punct">:</span> <span class="c-function">d_center_x</span> <span class="c-identifier">xl2</span>
+<span class="c-identifier">qp</span> <span class="c-punct">:</span> <span class="c-function">qd_dd2_dd_dd</span> <span class="c-identifier">dp1</span> <span class="c-identifier">dp2</span>
+<span class="c-identifier">tl</span> <span class="c-punct">:</span> <span class="c-function">l_deriv_qd</span> <span class="c-identifier">qp</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">l1</span> <span class="c-punct">:</span> <span class="c-function">l_polar_d_c</span> <span class="c-identifier">F</span> <span class="c-identifier">c0</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">椭圆情形</span><span class="c-punct-section">]</span>
+<span class="c-keyword">active</span> <span class="c-number">0</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">4.283626762095156</span><span class="c-punct">,</span><span class="c-number">3.558408138680115</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">8.902163734133058</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">major</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">compact</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">4.830251083243796</span><span class="c-punct">,</span><span class="c-number">3.8234313867374454</span> <span class="c-property">radius</span><span class="c-operator">=</span><span class="c-number">9.643598930570448</span> <span class="c-property">n</span><span class="c-operator">=</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">-1</span> <span class="c-property">e1</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">old_inf</span><span class="c-operator">=</span><span class="c-number">1</span>
+</code></pre>
+    </figure>
+    <p class="muted">Highlighting scopes follow the TextMate grammar in <code>editors/vscode/syntaxes/gmk3.tmLanguage.json</code> and are rendered with static HTML and CSS without JavaScript.</p>
+
+    <nav class="pager" aria-label="Example navigation">
+      <span></span>
+      <a href="../sa/">Next: Complete Quadrangle and Conic →</a>
+    </nav>
+    <p><a href="../">Back to Examples</a> · <a href="../../gmk3_doc/">Explore GeoMKY 3 capabilities and architecture</a> · <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/sample.gmk3" rel="noopener">View original file on GitHub</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer navigation">
+      <a href="../../">Home</a>
+      <a href="../../gmk3_doc/">GMK3 Docs</a>
+      <a href="../../examples/">Examples</a>
+      <a href="../../history/">History &amp; Archive</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 Online</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 Source</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 Archive</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 Archive</a>
+    </nav>
+    <p>geomky.cloud is the official information source for the GeoMKY series, maintained by Duo / Duo-Star. Last updated: 2026-12-19.</p>
+    <p>Example source comes from the GMK3 repository <code>examples/</code> under the MIT license; see the repository <code>LICENSE</code> for the exact terms.</p>
+  </footer>
+</body>
+</html>

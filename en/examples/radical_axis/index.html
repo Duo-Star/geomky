@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radical Axis Demonstration — GeoMKY 3 Example</title>
+  <meta name="description" content="Radical Axis Demonstration: complete .gmk3 source, live preview and syntax highlighting in the GeoMKY 3 (GMK3) example library.">
+  <link rel="canonical" href="https://geomky.cloud/en/examples/radical_axis/">
+  <link rel="alternate" hreflang="zh-CN" href="https://geomky.cloud/examples/radical_axis/">
+  <link rel="alternate" hreflang="en" href="https://geomky.cloud/en/examples/radical_axis/">
+  <link rel="alternate" hreflang="x-default" href="https://geomky.cloud/examples/radical_axis/">
+  <meta name="theme-color" content="#f6f2e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171510" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="Radical Axis Demonstration — GeoMKY 3 Example">
+  <meta property="og:description" content="Radical Axis Demonstration: complete .gmk3 source, live preview and syntax highlighting in the GeoMKY 3 (GMK3) example library.">
+  <meta property="og:url" content="https://geomky.cloud/en/examples/radical_axis/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Radical Axis Demonstration — GeoMKY 3 Example">
+  <meta name="twitter:description" content="Radical Axis Demonstration: complete .gmk3 source, live preview and syntax highlighting in the GeoMKY 3 (GMK3) example library.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://geomky.cloud/en/examples/radical_axis/#source",
+      "name": "Radical Axis Demonstration",
+      "description": "Covers intersecting circles, disjoint circles, point circles and more, demonstrates the radical axis construction, and obtains the radical axis using the DuDot of two circle intersections and real-line extraction.",
+      "url": "https://geomky.cloud/en/examples/radical_axis/",
+      "codeRepository": "https://github.com/Duo-Star/gmk3",
+      "programmingLanguage": "GMK3 DSL (.gmk3)",
+      "encodingFormat": "text/plain",
+      "inLanguage": "en",
+      "license": "https://github.com/Duo-Star/gmk3/blob/master/LICENSE",
+      "isPartOf": {
+        "@type": "SoftwareApplication",
+        "name": "GeoMKY 3",
+        "url": "https://geomky.cloud/en/gmk3_doc/"
+      },
+      "sameAs": "https://github.com/Duo-Star/gmk3/blob/master/examples/radical_axis.gmk3"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/en/examples/radical_axis/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://geomky.cloud/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Examples",
+          "item": "https://geomky.cloud/en/examples/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Radical Axis Demonstration",
+          "item": "https://geomky.cloud/en/examples/radical_axis/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud home">GeoMKY</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../gmk3_doc/">Docs</a>
+      <a href="../../examples/" aria-current="page">Examples</a>
+      <a href="../../history/">History</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">Try Online</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+      <span class="lang-switch" aria-label="Language"><a href="../../../examples/radical_axis/" hreflang="zh-CN" lang="zh-CN">中文</a> / <span aria-current="true">EN</span></span>
+    </nav>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">Home</a> / <a href="../">Examples</a> / <span aria-current="page">Radical Axis Demonstration</span>
+    </nav>
+
+    <h1>Radical Axis Demonstration</h1>
+    <p class="lead">Covers intersecting circles, disjoint circles, point circles and more, demonstrates the radical axis construction, and obtains the radical axis using the DuDot of two circle intersections and real-line extraction.</p>
+
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th scope="row">Source file</th><td><code>examples/radical_axis.gmk3</code> · <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/radical_axis.gmk3" rel="noopener">View original on GitHub</a></td></tr>
+          <tr><th scope="row">Geometry figures</th><td>1 figure: main (default)</td></tr>
+          <tr><th scope="row">Construction statements</th><td>21 statements · 6 registered methods · 1 view definition</td></tr>
+          <tr><th scope="row">Source size</th><td>29 lines · 1.1 KB</td></tr>
+          <tr><th scope="row">Part of</th><td>GeoMKY 3 (GMK3) current mainline · <a href="../../gmk3_doc/">Capabilities &amp; architecture</a></td></tr>
+          <tr><th scope="row">License</th><td>MIT (GMK3 repository <code>LICENSE</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="preview">Online Preview</h2>
+    <p>The GMK3 online version is embedded below with <code>radical_axis.gmk3</code> loaded. If the window does not appear or you need a larger canvas, <a href="https://gmk3.mduo.cloud/?ex=radical_axis.gmk3" rel="noopener">open it in a new window</a>.</p>
+    <div class="example-embed">
+      <iframe src="https://gmk3.mduo.cloud/?ex=radical_axis.gmk3" title="GMK3 online preview: Radical Axis Demonstration" loading="lazy" allowfullscreen></iframe>
+    </div>
+
+    <h2>How to Use This Example</h2>
+    <p>Open <code>radical_axis.gmk3</code> in GMK3 via “File → Load Example”; you can also copy the complete .gmk3 source below, save it as a text file and import it, or view similar constructions in the <a href="https://gmk3.mduo.cloud/" rel="noopener">online version</a>.</p>
+
+    <h2>Construction Methods Used (6)</h2>
+    <p><code>d_xy_f_f</code>、<code>c_circle_cp_d_d</code>、<code>l_radaxis_c_c</code>、<code>c_asconic_d</code>、<code>dd_ins_c_c</code>、<code>l_line_dd</code></p>
+
+    <h2 id="source">Complete .gmk3 Source</h2>
+    <figure class="code-card">
+      <figcaption>
+        <span><code>.gmk3</code> · examples/radical_axis.gmk3</span>
+        <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/radical_axis.gmk3" rel="noopener">View original file on GitHub</a>
+      </figcaption>
+      <pre class="dsl-highlight" tabindex="0" aria-label="GMK3 .gmk3 example: Radical Axis Demonstration"><code><span class="c-comment">// gmk3 0.0.5</span>
+<span class="c-comment">// 演示根轴</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span><span class="c-punct-section">]</span>
+<span class="c-identifier">d6</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">15.242637495784372</span> <span class="c-number">16.09665236273811</span>
+<span class="c-identifier">d7</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">6.124874056934403</span> <span class="c-number">6.021179083805721</span>
+<span class="c-identifier">c2</span> <span class="c-punct">:</span> <span class="c-function">c_circle_cp_d_d</span> <span class="c-identifier">d6</span> <span class="c-identifier">d7</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-identifier">d8</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">29.567640784409335</span> <span class="c-number">10.850496304473156</span>
+<span class="c-identifier">d9</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">34.083369890331504</span> <span class="c-number">7.662455632973169</span>
+<span class="c-identifier">c3</span> <span class="c-punct">:</span> <span class="c-function">c_circle_cp_d_d</span> <span class="c-identifier">d8</span> <span class="c-identifier">d9</span>
+<span class="c-identifier">l1</span> <span class="c-punct">:</span> <span class="c-function">l_radaxis_c_c</span> <span class="c-identifier">c2</span> <span class="c-identifier">c3</span> <span class="c-comment">// 两个相交的圆的根轴</span>
+<span class="c-identifier">d1</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">20.643801257138026</span> <span class="c-number">38.601168538245396</span>
+<span class="c-identifier">d2</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">23.431946708141954</span> <span class="c-number">37.593687762233834</span>
+<span class="c-identifier">c1</span> <span class="c-punct">:</span> <span class="c-function">c_circle_cp_d_d</span> <span class="c-identifier">d1</span> <span class="c-identifier">d2</span>
+<span class="c-identifier">l2</span> <span class="c-punct">:</span> <span class="c-function">l_radaxis_c_c</span> <span class="c-identifier">c1</span> <span class="c-identifier">c2</span> <span class="c-comment">// 两个相离的圆的根轴</span>
+<span class="c-identifier">d3</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">8.839967003775488</span> <span class="c-number">14.161051292665764</span>
+<span class="c-identifier">c4</span> <span class="c-punct">:</span> <span class="c-function">c_asconic_d</span> <span class="c-identifier">d3</span>
+<span class="c-identifier">l3</span> <span class="c-punct">:</span> <span class="c-function">l_radaxis_c_c</span> <span class="c-identifier">c4</span> <span class="c-identifier">c2</span> <span class="c-comment">// 点圆对圆的根轴，极点 - 极线</span>
+<span class="c-identifier">c5</span> <span class="c-punct">:</span> <span class="c-function">c_asconic_d</span> <span class="c-identifier">d6</span>
+<span class="c-identifier">l4</span> <span class="c-punct">:</span> <span class="c-function">l_radaxis_c_c</span> <span class="c-identifier">c5</span> <span class="c-identifier">c2</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">ube</span> <span class="c-comment">// 无穷远直线</span>
+<span class="c-identifier">d4</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">-17.420394256761487</span> <span class="c-number">-29.771688883882252</span>
+<span class="c-identifier">d5</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">-27.07011543527307</span> <span class="c-number">-31.224091952489967</span>
+<span class="c-identifier">c6</span> <span class="c-punct">:</span> <span class="c-function">c_circle_cp_d_d</span> <span class="c-identifier">d4</span> <span class="c-identifier">d5</span>
+<span class="c-identifier">dd1</span> <span class="c-punct">:</span> <span class="c-function">dd_ins_c_c</span> <span class="c-identifier">c6</span> <span class="c-identifier">c2</span> <span class="c-comment">// 相离也没关系，不过是虚交点</span>
+<span class="c-identifier">l5</span> <span class="c-punct">:</span> <span class="c-function">l_line_dd</span> <span class="c-identifier">dd1</span> <span class="c-comment">// 实直线，根轴</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span><span class="c-punct-section">]</span>
+<span class="c-keyword">active</span> <span class="c-number">0</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">4</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+</code></pre>
+    </figure>
+    <p class="muted">Highlighting scopes follow the TextMate grammar in <code>editors/vscode/syntaxes/gmk3.tmLanguage.json</code> and are rendered with static HTML and CSS without JavaScript.</p>
+
+    <nav class="pager" aria-label="Example navigation">
+      <a href="../feuerbach_theorem/">← Previous: Feuerbach's Theorem</a>
+      <a href="../duo_tangent_bisector_theorem/">Next: Duo Tangent Bisector Theorem →</a>
+    </nav>
+    <p><a href="../">Back to Examples</a> · <a href="../../gmk3_doc/">Explore GeoMKY 3 capabilities and architecture</a> · <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/radical_axis.gmk3" rel="noopener">View original file on GitHub</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer navigation">
+      <a href="../../">Home</a>
+      <a href="../../gmk3_doc/">GMK3 Docs</a>
+      <a href="../../examples/">Examples</a>
+      <a href="../../history/">History &amp; Archive</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 Online</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 Source</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 Archive</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 Archive</a>
+    </nav>
+    <p>geomky.cloud is the official information source for the GeoMKY series, maintained by Duo / Duo-Star. Last updated: 2026-12-19.</p>
+    <p>Example source comes from the GMK3 repository <code>examples/</code> under the MIT license; see the repository <code>LICENSE</code> for the exact terms.</p>
+  </footer>
+</body>
+</html>

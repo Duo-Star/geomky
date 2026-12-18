@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nine-Point Conic Theorem — GeoMKY 3 Example</title>
+  <meta name="description" content="Nine-Point Conic Theorem: complete .gmk3 source, live preview and syntax highlighting in the GeoMKY 3 (GMK3) example library.">
+  <link rel="canonical" href="https://geomky.cloud/en/examples/nine_point_conic/">
+  <link rel="alternate" hreflang="zh-CN" href="https://geomky.cloud/examples/nine_point_conic/">
+  <link rel="alternate" hreflang="en" href="https://geomky.cloud/en/examples/nine_point_conic/">
+  <link rel="alternate" hreflang="x-default" href="https://geomky.cloud/examples/nine_point_conic/">
+  <meta name="theme-color" content="#f6f2e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171510" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="Nine-Point Conic Theorem — GeoMKY 3 Example">
+  <meta property="og:description" content="Nine-Point Conic Theorem: complete .gmk3 source, live preview and syntax highlighting in the GeoMKY 3 (GMK3) example library.">
+  <meta property="og:url" content="https://geomky.cloud/en/examples/nine_point_conic/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Nine-Point Conic Theorem — GeoMKY 3 Example">
+  <meta name="twitter:description" content="Nine-Point Conic Theorem: complete .gmk3 source, live preview and syntax highlighting in the GeoMKY 3 (GMK3) example library.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://geomky.cloud/en/examples/nine_point_conic/#source",
+      "name": "Nine-Point Conic Theorem",
+      "description": "In the configuration of triangle ABC and a planar point D, construct nine points — the midpoints of the three sides, the midpoints of AD/BD/CD, and their intersection points — and show they lie on the same conic. Contains hyperbola and ellipse figures.",
+      "url": "https://geomky.cloud/en/examples/nine_point_conic/",
+      "codeRepository": "https://github.com/Duo-Star/gmk3",
+      "programmingLanguage": "GMK3 DSL (.gmk3)",
+      "encodingFormat": "text/plain",
+      "inLanguage": "en",
+      "license": "https://github.com/Duo-Star/gmk3/blob/master/LICENSE",
+      "isPartOf": {
+        "@type": "SoftwareApplication",
+        "name": "GeoMKY 3",
+        "url": "https://geomky.cloud/en/gmk3_doc/"
+      },
+      "sameAs": "https://github.com/Duo-Star/gmk3/blob/master/examples/nine_point_conic.gmk3"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/en/examples/nine_point_conic/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://geomky.cloud/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Examples",
+          "item": "https://geomky.cloud/en/examples/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Nine-Point Conic Theorem",
+          "item": "https://geomky.cloud/en/examples/nine_point_conic/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud home">GeoMKY</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../gmk3_doc/">Docs</a>
+      <a href="../../examples/" aria-current="page">Examples</a>
+      <a href="../../history/">History</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">Try Online</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+      <span class="lang-switch" aria-label="Language"><a href="../../../examples/nine_point_conic/" hreflang="zh-CN" lang="zh-CN">中文</a> / <span aria-current="true">EN</span></span>
+    </nav>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">Home</a> / <a href="../">Examples</a> / <span aria-current="page">Nine-Point Conic Theorem</span>
+    </nav>
+
+    <h1>Nine-Point Conic Theorem</h1>
+    <p class="lead">In the configuration of triangle ABC and a planar point D, construct nine points — the midpoints of the three sides, the midpoints of AD/BD/CD, and their intersection points — and show they lie on the same conic. Contains hyperbola and ellipse figures.</p>
+
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th scope="row">Source file</th><td><code>examples/nine_point_conic.gmk3</code> · <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/nine_point_conic.gmk3" rel="noopener">View original on GitHub</a></td></tr>
+          <tr><th scope="row">Geometry figures</th><td>2 figures: hyperbola, ellipse</td></tr>
+          <tr><th scope="row">Construction statements</th><td>40 statements · 5 registered methods · 2 view definitions</td></tr>
+          <tr><th scope="row">Source size</th><td>72 lines · 2.2 KB</td></tr>
+          <tr><th scope="row">Part of</th><td>GeoMKY 3 (GMK3) current mainline · <a href="../../gmk3_doc/">Capabilities &amp; architecture</a></td></tr>
+          <tr><th scope="row">License</th><td>MIT (GMK3 repository <code>LICENSE</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="preview">Online Preview</h2>
+    <p>The GMK3 online version is embedded below with <code>nine_point_conic.gmk3</code> loaded. If the window does not appear or you need a larger canvas, <a href="https://gmk3.mduo.cloud/?ex=nine_point_conic.gmk3" rel="noopener">open it in a new window</a>.</p>
+    <div class="example-embed">
+      <iframe src="https://gmk3.mduo.cloud/?ex=nine_point_conic.gmk3" title="GMK3 online preview: Nine-Point Conic Theorem" loading="lazy" allowfullscreen></iframe>
+    </div>
+
+    <h2>How to Use This Example</h2>
+    <p>Open <code>nine_point_conic.gmk3</code> in GMK3 via “File → Load Example”; you can also copy the complete .gmk3 source below, save it as a text file and import it, or view similar constructions in the <a href="https://gmk3.mduo.cloud/" rel="noopener">online version</a>.</p>
+
+    <h2>Construction Methods Used (5)</h2>
+    <p><code>d_xy_f_f</code>、<code>l_join_d_d</code>、<code>d_mid_d_d</code>、<code>d_meet_l_l</code>、<code>c_conic5d_d_d_d_d_d</code></p>
+
+    <h2 id="source">Complete .gmk3 Source</h2>
+    <figure class="code-card">
+      <figcaption>
+        <span><code>.gmk3</code> · examples/nine_point_conic.gmk3</span>
+        <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/nine_point_conic.gmk3" rel="noopener">View original file on GitHub</a>
+      </figcaption>
+      <pre class="dsl-highlight" tabindex="0" aria-label="GMK3 .gmk3 example: Nine-Point Conic Theorem"><code><span class="c-comment">// gmk3 0.0.5</span>
+<span class="c-comment">// 九点圆的拓展 -- 九点圆锥曲线定理（Nine-point conic theorem）</span>
+<span class="c-comment">// 给定三角形ABC和平面上一点P，以下九个点通常落在同一条圆锥曲线上： ​1. 三角形ABC三边BC、CA、AB的中点（3个） ​2. 线段PA、PB、PC的中点（3个） ​3. 直线PA、PB、PC分别与对边BC、CA、AB的交点（3个） --- 三点形 A B C</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">document</span><span class="c-punct-section">]</span>
+<span class="c-property">active</span><span class="c-operator">=</span><span class="c-identifier">椭圆</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">双曲线</span><span class="c-punct-section">]</span>
+<span class="c-comment">// 演示双曲线下的九点圆锥曲线定理</span>
+<span class="c-identifier">A</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">7</span> <span class="c-number">3</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">navy</span>
+<span class="c-identifier">B</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2.5</span> <span class="c-number">3.5</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">navy</span>
+<span class="c-identifier">C</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">6</span> <span class="c-number">6</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">navy</span>
+<span class="c-comment">// 三线</span>
+<span class="c-identifier">lab</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">A</span> <span class="c-identifier">B</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-identifier">lbc</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">B</span> <span class="c-identifier">C</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-identifier">lac</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">A</span> <span class="c-identifier">C</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-comment">// 第四个点</span>
+<span class="c-identifier">D</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">5</span> <span class="c-number">2.5</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">forest</span>
+<span class="c-comment">// 联向三点</span>
+<span class="c-identifier">lad</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">A</span> <span class="c-identifier">D</span>
+<span class="c-identifier">lbd</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">B</span> <span class="c-identifier">D</span>
+<span class="c-identifier">lcd</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">C</span> <span class="c-identifier">D</span>
+<span class="c-comment">// D 对三点形中点</span>
+<span class="c-identifier">p1</span> <span class="c-punct">:</span> <span class="c-function">d_mid_d_d</span> <span class="c-identifier">A</span> <span class="c-identifier">D</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">p2</span> <span class="c-punct">:</span> <span class="c-function">d_mid_d_d</span> <span class="c-identifier">B</span> <span class="c-identifier">D</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">p3</span> <span class="c-punct">:</span> <span class="c-function">d_mid_d_d</span> <span class="c-identifier">C</span> <span class="c-identifier">D</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-comment">// 交点</span>
+<span class="c-identifier">p4</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">lbc</span> <span class="c-identifier">lad</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">p5</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">lab</span> <span class="c-identifier">lcd</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">p6</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">lbd</span> <span class="c-identifier">lac</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-comment">// 三点形边中点</span>
+<span class="c-identifier">p7</span> <span class="c-punct">:</span> <span class="c-function">d_mid_d_d</span> <span class="c-identifier">A</span> <span class="c-identifier">B</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">p8</span> <span class="c-punct">:</span> <span class="c-function">d_mid_d_d</span> <span class="c-identifier">B</span> <span class="c-identifier">C</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">p9</span> <span class="c-punct">:</span> <span class="c-function">d_mid_d_d</span> <span class="c-identifier">A</span> <span class="c-identifier">C</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-comment">// 那么 p{1~9} 共圆锥曲线</span>
+<span class="c-identifier">c</span> <span class="c-punct">:</span> <span class="c-function">c_conic5d_d_d_d_d_d</span> <span class="c-identifier">p1</span> <span class="c-identifier">p2</span> <span class="c-identifier">p3</span> <span class="c-identifier">p4</span> <span class="c-identifier">p5</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">双曲线</span><span class="c-punct-section">]</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">6.0547926223700586</span><span class="c-punct">,</span><span class="c-number">4.3641526492556855</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">5.967298823998879</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">椭圆</span><span class="c-punct-section">]</span>
+<span class="c-comment">// 演示椭圆下的九点圆锥曲线定理</span>
+<span class="c-identifier">A</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">7</span> <span class="c-number">3</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">navy</span>
+<span class="c-identifier">B</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2.5</span> <span class="c-number">3.5</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">navy</span>
+<span class="c-identifier">C</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">6</span> <span class="c-number">6</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">navy</span>
+<span class="c-comment">// 三线</span>
+<span class="c-identifier">lab</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">A</span> <span class="c-identifier">B</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-identifier">lbc</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">B</span> <span class="c-identifier">C</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-identifier">lac</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">A</span> <span class="c-identifier">C</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-comment">// 第四个点</span>
+<span class="c-identifier">D</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">5.594455636079069</span> <span class="c-number">4.5640600221630985</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">forest</span>
+<span class="c-comment">// 联向三点</span>
+<span class="c-identifier">lad</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">A</span> <span class="c-identifier">D</span>
+<span class="c-identifier">lbd</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">B</span> <span class="c-identifier">D</span>
+<span class="c-identifier">lcd</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">C</span> <span class="c-identifier">D</span>
+<span class="c-comment">// D 对三点形中点</span>
+<span class="c-identifier">p1</span> <span class="c-punct">:</span> <span class="c-function">d_mid_d_d</span> <span class="c-identifier">A</span> <span class="c-identifier">D</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">p2</span> <span class="c-punct">:</span> <span class="c-function">d_mid_d_d</span> <span class="c-identifier">B</span> <span class="c-identifier">D</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">p3</span> <span class="c-punct">:</span> <span class="c-function">d_mid_d_d</span> <span class="c-identifier">C</span> <span class="c-identifier">D</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-comment">// 交点</span>
+<span class="c-identifier">p4</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">lbc</span> <span class="c-identifier">lad</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">p5</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">lab</span> <span class="c-identifier">lcd</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">p6</span> <span class="c-punct">:</span> <span class="c-function">d_meet_l_l</span> <span class="c-identifier">lbd</span> <span class="c-identifier">lac</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-comment">// 三点形边中点</span>
+<span class="c-identifier">p7</span> <span class="c-punct">:</span> <span class="c-function">d_mid_d_d</span> <span class="c-identifier">A</span> <span class="c-identifier">B</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">p8</span> <span class="c-punct">:</span> <span class="c-function">d_mid_d_d</span> <span class="c-identifier">B</span> <span class="c-identifier">C</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-identifier">p9</span> <span class="c-punct">:</span> <span class="c-function">d_mid_d_d</span> <span class="c-identifier">A</span> <span class="c-identifier">C</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+<span class="c-comment">// 那么 p{1~9} 共圆锥曲线</span>
+<span class="c-identifier">c</span> <span class="c-punct">:</span> <span class="c-function">c_conic5d_d_d_d_d_d</span> <span class="c-identifier">p1</span> <span class="c-identifier">p2</span> <span class="c-identifier">p3</span> <span class="c-identifier">p4</span> <span class="c-identifier">p5</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">sun</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">椭圆</span><span class="c-punct-section">]</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">5.7608024459439955</span><span class="c-punct">,</span><span class="c-number">4.531452784571999</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">4.0000000014305135</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+</code></pre>
+    </figure>
+    <p class="muted">Highlighting scopes follow the TextMate grammar in <code>editors/vscode/syntaxes/gmk3.tmLanguage.json</code> and are rendered with static HTML and CSS without JavaScript.</p>
+
+    <nav class="pager" aria-label="Example navigation">
+      <a href="../duo_tangent_bisector_theorem/">← Previous: Duo Tangent Bisector Theorem</a>
+      <a href="../newton/">Next: Newton's Three Geometric Theorems →</a>
+    </nav>
+    <p><a href="../">Back to Examples</a> · <a href="../../gmk3_doc/">Explore GeoMKY 3 capabilities and architecture</a> · <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/nine_point_conic.gmk3" rel="noopener">View original file on GitHub</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer navigation">
+      <a href="../../">Home</a>
+      <a href="../../gmk3_doc/">GMK3 Docs</a>
+      <a href="../../examples/">Examples</a>
+      <a href="../../history/">History &amp; Archive</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 Online</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 Source</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 Archive</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 Archive</a>
+    </nav>
+    <p>geomky.cloud is the official information source for the GeoMKY series, maintained by Duo / Duo-Star. Last updated: 2026-12-19.</p>
+    <p>Example source comes from the GMK3 repository <code>examples/</code> under the MIT license; see the repository <code>LICENSE</code> for the exact terms.</p>
+  </footer>
+</body>
+</html>

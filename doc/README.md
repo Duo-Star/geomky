@@ -1,7 +1,7 @@
 # geomky.cloud 官网项目文档
 
 > 本目录只维护开发历史、需求、计划与现状；站点页面文本直接由根目录及各子目录的 HTML 维护，不在 `doc/` 保存文本草稿。
-> 最后更新：2026-12-18
+> 最后更新：2026-12-19
 
 ## 1. 项目一句话
 
@@ -16,21 +16,22 @@
 | [requirements.md](requirements.md) | 目标、信息架构、分发、内容口径、SEO/AI、技术约束与验收清单 |
 | [content-plan.md](content-plan.md) | 页面地图、各页结构计划、示例库计划、维护流程与待办 |
 
-## 3. 当前状态（2026-12-18）
+## 3. 当前状态（2026-12-19）
 
-- **静态站点已实现**：共 23 个页面（首页 `/`、GMK3 深页 `/gmk3_doc/`、示例库 `/examples/`、19 个示例详情页 `/examples/<slug>/`、历史页 `/history/`），配套 `assets/style.css`、`robots.txt`、`sitemap.xml`、`llms.txt`。
+- **静态站点已实现**：共 46 个页面，中文位于根路径（首页 `/`、文档 `/gmk3_doc/`、示例库 `/examples/`、19 个示例详情页 `/examples/<slug>/`、历史页 `/history/`），英文位于 `/en/` 下的对应镜像路径（`/en/`、`/en/gmk3_doc/`、`/en/examples/`、`/en/examples/<slug>/`、`/en/history/`）；配套 `assets/style.css`、`robots.txt`、`sitemap.xml`、`llms.txt`。
+- **双语机制**：右上角提供无 JavaScript 的“中文 / EN”链接切换，跳转到当前页面的对应语言版本；每页设置 `lang`、成对 `hreflang`（`zh-CN` / `en` / `x-default`）、自引用 `canonical` 与 `og:locale:alternate`；英文页的 metadata、正文、FAQ、JSON-LD 与无障碍文本均为英文，`.gmk3` 源码与代码标识保持不变。
 - **技术形态**：纯静态 HTML + 极少 CSS，无 JavaScript、无前端框架、无数据库；英文非代码字体使用本地 Jost 可变字体（`assets/fonts/`，SIL OFL 1.1，含许可证），代码保持系统等宽字体；仅首页示例橱窗使用 6 张本地压缩截图（`assets/examples/`）；支持系统亮暗色与移动端流式排版；站内使用相对路径，外链使用 HTTPS。
-- **功能内容**：GMK3 定位、能力、架构、边界与路线图；GMK1 → GMK2 → GMK3 历史与归档；GMK3 仓库 `examples/` 现有全部 19 个 `.gmk3` 示例的完整源码与静态语法高亮；每个示例详情页内嵌 GMK3 在线版预览窗口（`?ex=<slug>.gmk3`）；首页首屏设示例图书馆主按钮与 CSS 流水线截图橱窗。
+- **功能内容**：GMK3 定位、能力、架构、边界与路线图；GMK1 → GMK2 → GMK3 历史与归档；GMK3 仓库 `examples/` 现有全部 19 个 `.gmk3` 示例的完整源码与静态语法高亮；每个示例详情页内嵌 GMK3 在线版预览窗口（`?ex=<slug>.gmk3`）；首页首屏设示例图书馆主按钮与 CSS 流水线截图橱窗；中英文站点内容对应。
 - **视觉主题**：站点亮 / 暗色采用 Gruvbox 风格，底色、面板、边框、正文、弱化文字与强调色参考 GMK3 的 `src/gmk3_app/gruvbox.rs`、`components/colors.rs` 与 `monkey/theme.rs`。
 - **语法高亮**：作用域参考 GMK3 仓库 `editors/vscode/syntaxes/gmk3.tmLanguage.json`（VS Code TextMate 语法），使用预生成静态 `<span>` + CSS（GMK3 固定 Gruvbox Night 编辑器配色），无运行时高亮库。
-- **检索支持**：每页均有唯一 `title`、`description`、`canonical`、OG / Twitter 字段与 JSON-LD；包含 `WebSite`、`SoftwareApplication`、`FAQPage`、`CollectionPage` + `ItemList`、`SoftwareSourceCode`、`BreadcrumbList`；`sitemap.xml` 覆盖 23 个 URL，`llms.txt` 含站点事实与 19 个示例索引。
+- **检索支持**：每页均有唯一 `title`、`description`、`canonical`、OG / Twitter 字段与 JSON-LD；包含 `WebSite`、`SoftwareApplication`、`FAQPage`、`CollectionPage` + `ItemList`、`SoftwareSourceCode`、`BreadcrumbList`；`sitemap.xml` 覆盖全部 46 个 URL（含中英文 `xhtml:link` alternate），`llms.txt` 含中英文站点事实与 19 个示例索引。
 - **已核对关键事实**：
   - GMK3：复射影平面 CP²、10 类对象、145 个注册几何构造方法（其中 13 个为操作顺序变体）、4 主题、中英双语、AI 页占位、非定理证明器、无用户级动画时间轴、未继承 GPL；
   - 图片导出边界：PNG 离屏渲染与编码用于总览缩略图；PNG / SVG / PDF 文件导出与保存下载入口尚未接入；
   - GMK2：Flutter/Dart、60 个注册方法、13 个内置 demo、12 套已实现主题（不是 13 套）、18 种命名色、C1 不完整、已归档；
   - GMK1：2024、Android + AndroLua/Lua + 原生 Canvas、JSON 构造表、参数索引、GPL 随机模型验证（非形式化证明）、Lua 画布、MathForest、已归档；
   - 许可证：GMK1 Apache-2.0；GMK2、GMK3 MIT。
-- **本地校验**：23 页的 metadata 长度、canonical、站内链接与锚点、CSS 引用、JSON-LD 解析、FAQ 可见文本一致性、sitemap / llms 同步、19 个示例源码与仓库原文逐字一致，均通过（0 错误）。
+- **本地校验**：46 页的 metadata 长度、canonical、成对 hreflang 与语言切换、站内链接与锚点、CSS 引用、JSON-LD 解析、FAQ 可见文本一致性、sitemap / llms 同步、中英文 19 个示例源码一致且与仓库原文逐字一致，均通过（0 错误）。
 - **部署配置**：已添加 GitHub Pages 工作流 `.github/workflows/pages.yml` 与 `CNAME`（`geomky.cloud`）；推送到 `main` 或手动触发时，只将公开站点文件打包上传并部署到 GitHub Pages（不包含 `doc/`、`.github/`、`.winc/` 等内部文件）。工作流使用标准 Pages Actions，不调用 `enablement` 自动创建 Pages 站点。
 - **Vercel 部署（待配置 secrets）**：已添加 `.github/workflows/vercel.yml` 与 `vercel.json`（`cleanUrls` + `trailingSlash`）；推送到 `main` 或手动触发时只将公开站点文件复制到 `dist/`，通过 Vercel CLI 部署到 production（不包含 `doc/`、`.github/`、`.winc/` 等内部文件）。需在 GitHub 仓库配置 `VERCEL_TOKEN`、`VERCEL_ORG_ID`、`VERCEL_PROJECT_ID` 三个 secrets 后生效；`.vercel/` 已加入 `.gitignore`。
 - **待办**：首次使用需在 GitHub 仓库 Settings → Pages 将 Build and deployment → Source 手动设为 GitHub Actions（`GITHUB_TOKEN` 无权限自动创建 Pages 站点）；之后确认自定义域名 `geomky.cloud`、HTTPS 与 DNS 生效；部署后执行 Lighthouse、抓取测试与搜索引擎 / AI 检索收录验证；后续按维护流程同步内容。
@@ -65,7 +66,8 @@ GMK3 仓库内事实来源：`README.md`、`doc/work/README.md`、`doc/work/geom
 ├── examples/index.html        示例库总览（19 个示例）
 ├── examples/<slug>/index.html 19 个示例详情页
 ├── history/index.html         GMK1 → GMK2 → GMK3 历史页
-├── assets/style.css           样式与 .gmk3 语法高亮
+├── en/                        英文镜像站点（index.html、gmk3_doc/、examples/、history/）
+├── assets/style.css           样式与 .gmk3 语法高亮（含语言切换）
 ├── robots.txt                 抓取规则 + sitemap 声明
 ├── sitemap.xml                23 个页面 URL + lastmod
 ├── llms.txt                   面向 AI 检索的站点索引

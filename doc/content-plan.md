@@ -1,23 +1,27 @@
 # geomky.cloud 页面与内容规划
 
 > 本文件只记录页面结构、信息架构、示例库计划与维护流程；不保存页面文本草稿，页面文本直接由站点 HTML 维护。
-> 事实基准：GMK3 仓库文档与 `examples/` 2026-12-18；全部页面（共 23 页）已实现并通过本地校验。
+> 事实基准：GMK3 仓库文档与 `examples/` 2026-12-18；全部页面（共 46 页，中英文各 23 页）已实现并通过本地校验。
 
 ## 1. 页面地图
 
 ```
 /                               首页（总览与分发）                          index.html
-├── /gmk3_doc/                      GMK3 产品深页                                gmk3_doc/index.html
+├── /gmk3_doc/                  文档                                         gmk3_doc/index.html
 ├── /examples/                  示例库总览（现有全部 .gmk3 示例）             examples/index.html
 │   └── /examples/<slug>/       19 个示例详情页（完整源码 + 语法高亮）       examples/<slug>/index.html
 ├── /history/                   GMK1 → GMK2 → GMK3 历史与对照                history/index.html
-├── /assets/style.css           极简响应式样式（系统亮暗色，无 JS / 图片）   assets/style.css
+├── /en/                        以上全部页面的英文镜像（路径一致）           en/...
+├── /assets/style.css           极简响应式样式（系统亮暗色，无 JS）          assets/style.css
+├── /assets/fonts/              Jost 拉丁可变字体 + OFL 许可证               assets/fonts/
+├── /assets/examples/           首页示例橱窗本地压缩截图                     assets/examples/
+├── /assets/elaina_q.jpg        首页作者卡片头像                                assets/elaina_q.jpg
 ├── /robots.txt                 抓取规则 + sitemap 声明                       robots.txt
-├── /sitemap.xml                全部 23 个页面 URL + lastmod                  sitemap.xml
-└── /llms.txt                   机器可读事实、示例索引与链接                  llms.txt
+├── /sitemap.xml                全部 46 个 URL + lastmod + hreflang alternate sitemap.xml
+└── /llms.txt                   机器可读事实、中英文示例索引与链接            llms.txt
 ```
 
-导航：`文档`（/gmk3_doc/） · `示例库`（/examples/） · `历史`（/history/） · `在线体验`（gmk3.mduo.cloud） · `GitHub`（Duo-Star/gmk3）。
+导航：`文档`（/gmk3_doc/） · `示例库`（/examples/） · `历史`（/history/） · `在线体验`（gmk3.mduo.cloud） · `GitHub`（Duo-Star/gmk3） · 右上角语言切换（`中文 / EN`，链到当前页对应语言版本）。英文页对应导航为 `Docs / Examples / History / Try Online / GitHub`，切换回中文对应页。
 内页面包屑：`首页 / 当前页` 或 `首页 / 示例库 / 示例标题`，首页可点击回 `/`。
 页脚：GMK3 在线版与源码、GMK1/GMK2 归档仓库、首页 / 示例库 / GMK3 深页 / 历史页导航、最后更新日期、许可证（GMK1 Apache-2.0；GMK2、GMK3 MIT）。
 
@@ -139,6 +143,14 @@
 - 生成方式：离线将每个示例转换为静态 `<span class="c-*">`；CSS 位于 `assets/style.css`，配色参考 GMK3 固定的 Gruvbox Night 编辑器与暗色对象色板；无 JavaScript。
 - 校验要求：每个详情页去除标签后的源码文本必须与 `examples/<slug>.gmk3` 原文件逐字一致。
 
+## 4.5 英文镜像 `/en/`
+
+- 英文页面与中文页面一一对应：`/en/`、`/en/gmk3_doc/`、`/en/examples/`、`/en/examples/<slug>/`、`/en/history/`。
+- 所有英文页使用 `lang="en"`，右上角语言切换回到同一页面的中文版本；中文页对应切到 `/en/...`。
+- 每个中英文页配对 `hreflang="zh-CN"`、`hreflang="en"`、`hreflang="x-default"`（指向中文页），canonical 指向当前语言自身 URL，`og:locale` 对应 `zh_CN` / `en_US` 并带 alternate。
+- 英文页的 title、description、OG / Twitter、JSON-LD（BreadcrumbList 名称、FAQ 文本、SoftwareSourceCode 描述等）、正文、导航与 alt 全部为英文；示例页保留相同 `.gmk3` 源码与静态高亮 DOM；中文页保留原 English Quick Facts。
+- `sitemap.xml` 同时收录中英文 46 个 URL，并为每条 URL 提供 `xhtml:link` alternate。
+
 ## 5. 历史页 `/history/`
 
 **目标**：讲清三代谱系，保存历史资产，把旧版本流量导向归档仓库与旧版归档入口，同时不稀释 GMK3 焦点。
@@ -216,5 +228,5 @@
 - [ ] 部署后执行 Lighthouse、抓取测试、`site:` 查询与 AI 检索验证。
 - [ ] 当 GMK3 仓库 `examples/` 增删或改名示例时，重新生成示例库总览与详情页，并同步 `sitemap.xml`、`llms.txt`、文档中的数量与分类（当前 19 个）。
 - [ ] 决定 JSON-LD 中 GMK3 版本是否继续使用 `0.1.0` 或改为日期式版本；页面正文当前不展示版本号。
-- [ ] 是否增加独立英文页面（当前仅首页 Quick Facts）。
+- [x] 增加完整英文镜像站点（`/en/` 下 23 页，与中文页一一对应，含语言切换、hreflang、sitemap alternate 与英文 llms 入口）。
 - [ ] 是否增加 `/facts/`、更新日志页等后续栏目。

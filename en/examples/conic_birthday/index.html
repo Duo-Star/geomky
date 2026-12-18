@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conic Construction Showcase — GeoMKY 3 Example</title>
+  <meta name="description" content="Conic Construction Showcase: complete .gmk3 source, live preview and syntax highlighting in the GeoMKY 3 (GMK3) example library.">
+  <link rel="canonical" href="https://geomky.cloud/en/examples/conic_birthday/">
+  <link rel="alternate" hreflang="zh-CN" href="https://geomky.cloud/examples/conic_birthday/">
+  <link rel="alternate" hreflang="en" href="https://geomky.cloud/en/examples/conic_birthday/">
+  <link rel="alternate" hreflang="x-default" href="https://geomky.cloud/examples/conic_birthday/">
+  <meta name="theme-color" content="#f6f2e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171510" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="geomky.cloud">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="Conic Construction Showcase — GeoMKY 3 Example">
+  <meta property="og:description" content="Conic Construction Showcase: complete .gmk3 source, live preview and syntax highlighting in the GeoMKY 3 (GMK3) example library.">
+  <meta property="og:url" content="https://geomky.cloud/en/examples/conic_birthday/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Conic Construction Showcase — GeoMKY 3 Example">
+  <meta name="twitter:description" content="Conic Construction Showcase: complete .gmk3 source, live preview and syntax highlighting in the GeoMKY 3 (GMK3) example library.">
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://geomky.cloud/en/examples/conic_birthday/#source",
+      "name": "Conic Construction Showcase",
+      "description": "Six figures systematically demonstrate mixed-constraint conic construction: a parabola from two points and a tangent or two tangents, four points plus a tangent at one point, three points plus two tangents, a center plus three points, and four tangents plus a tangency point.",
+      "url": "https://geomky.cloud/en/examples/conic_birthday/",
+      "codeRepository": "https://github.com/Duo-Star/gmk3",
+      "programmingLanguage": "GMK3 DSL (.gmk3)",
+      "encodingFormat": "text/plain",
+      "inLanguage": "en",
+      "license": "https://github.com/Duo-Star/gmk3/blob/master/LICENSE",
+      "isPartOf": {
+        "@type": "SoftwareApplication",
+        "name": "GeoMKY 3",
+        "url": "https://geomky.cloud/en/gmk3_doc/"
+      },
+      "sameAs": "https://github.com/Duo-Star/gmk3/blob/master/examples/conic_birthday.gmk3"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://geomky.cloud/en/examples/conic_birthday/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://geomky.cloud/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Examples",
+          "item": "https://geomky.cloud/en/examples/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Conic Construction Showcase",
+          "item": "https://geomky.cloud/en/examples/conic_birthday/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="../../" aria-label="geomky.cloud home">GeoMKY</a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="../../gmk3_doc/">Docs</a>
+      <a href="../../examples/" aria-current="page">Examples</a>
+      <a href="../../history/">History</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">Try Online</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GitHub</a>
+      <span class="lang-switch" aria-label="Language"><a href="../../../examples/conic_birthday/" hreflang="zh-CN" lang="zh-CN">中文</a> / <span aria-current="true">EN</span></span>
+    </nav>
+  </header>
+
+  <main id="main">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../../">Home</a> / <a href="../">Examples</a> / <span aria-current="page">Conic Construction Showcase</span>
+    </nav>
+
+    <h1>Conic Construction Showcase</h1>
+    <p class="lead">Six figures systematically demonstrate mixed-constraint conic construction: a parabola from two points and a tangent or two tangents, four points plus a tangent at one point, three points plus two tangents, a center plus three points, and four tangents plus a tangency point.</p>
+
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><th scope="row">Source file</th><td><code>examples/conic_birthday.gmk3</code> · <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/conic_birthday.gmk3" rel="noopener">View original on GitHub</a></td></tr>
+          <tr><th scope="row">Geometry figures</th><td>6 figures: parabola from two points and a tangent direction, parabola from two points and a tangent direction 2, four points and a tangent at one point, three points and tangent directions at two points, center and three points, four tangents and one tangency point</td></tr>
+          <tr><th scope="row">Construction statements</th><td>47 statements · 10 registered methods · 8 view definitions</td></tr>
+          <tr><th scope="row">Source size</th><td>86 lines · 3.7 KB</td></tr>
+          <tr><th scope="row">Part of</th><td>GeoMKY 3 (GMK3) current mainline · <a href="../../gmk3_doc/">Capabilities &amp; architecture</a></td></tr>
+          <tr><th scope="row">License</th><td>MIT (GMK3 repository <code>LICENSE</code>)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="preview">Online Preview</h2>
+    <p>The GMK3 online version is embedded below with <code>conic_birthday.gmk3</code> loaded. If the window does not appear or you need a larger canvas, <a href="https://gmk3.mduo.cloud/?ex=conic_birthday.gmk3" rel="noopener">open it in a new window</a>.</p>
+    <div class="example-embed">
+      <iframe src="https://gmk3.mduo.cloud/?ex=conic_birthday.gmk3" title="GMK3 online preview: Conic Construction Showcase" loading="lazy" allowfullscreen></iframe>
+    </div>
+
+    <h2>How to Use This Example</h2>
+    <p>Open <code>conic_birthday.gmk3</code> in GMK3 via “File → Load Example”; you can also copy the complete .gmk3 source below, save it as a text file and import it, or view similar constructions in the <a href="https://gmk3.mduo.cloud/" rel="noopener">online version</a>.</p>
+
+    <h2>Construction Methods Used (10)</h2>
+    <p><code>d_xy_f_f</code>、<code>c_parab_tangent_d_d_d</code>、<code>l_polar_d_c</code>、<code>c_parab_tangents_d_d_d_d</code>、<code>c_conic_4pt_tangent_d_d_d_d_d</code>、<code>c_conic_3pt_2tangent_d_d_d_d_d</code>、<code>c_conic_center3_d_d_d_d</code>、<code>l_join_d_d</code>、<code>d_onl_l_f</code>、<code>c_conic_4l_contact_l_l_l_l_d</code></p>
+
+    <h2 id="source">Complete .gmk3 Source</h2>
+    <figure class="code-card">
+      <figcaption>
+        <span><code>.gmk3</code> · examples/conic_birthday.gmk3</span>
+        <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/conic_birthday.gmk3" rel="noopener">View original file on GitHub</a>
+      </figcaption>
+      <pre class="dsl-highlight" tabindex="0" aria-label="GMK3 .gmk3 example: Conic Construction Showcase"><code><span class="c-comment">// gmk3 0.0.5</span>
+<span class="c-comment">// 圆锥曲线构造相关</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">document</span><span class="c-punct-section">]</span>
+<span class="c-property">active</span><span class="c-operator">=</span><span class="c-identifier">三点和两点处切方向</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">两点和切方向构造抛物线</span><span class="c-punct-section">]</span>
+<span class="c-identifier">d1</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">9.260499940142187</span> <span class="c-number">7.315366007643299</span>
+<span class="c-identifier">d2</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">4.6870566833830996</span> <span class="c-number">3.685161698703484</span>
+<span class="c-identifier">d3</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">8.521281776674225</span> <span class="c-number">4.480524307051168</span>
+<span class="c-identifier">c1</span> <span class="c-punct">:</span> <span class="c-function">c_parab_tangent_d_d_d</span> <span class="c-identifier">d1</span> <span class="c-identifier">d2</span> <span class="c-identifier">d3</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-identifier">l1</span> <span class="c-punct">:</span> <span class="c-function">l_polar_d_c</span> <span class="c-identifier">d1</span> <span class="c-identifier">c1</span>
+<span class="c-identifier">l2</span> <span class="c-punct">:</span> <span class="c-function">l_polar_d_c</span> <span class="c-identifier">d2</span> <span class="c-identifier">c1</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">两点和切方向构造抛物线</span><span class="c-punct-section">]</span>
+<span class="c-keyword">active</span> <span class="c-number">1</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">7.779070246872525</span><span class="c-punct">,</span><span class="c-number">6.1405285800422265</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">13.280467982246744</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">compact</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">7.7678036122048795</span><span class="c-punct">,</span><span class="c-number">5.445983410854707</span> <span class="c-property">radius</span><span class="c-operator">=</span><span class="c-number">9.643598674782991</span> <span class="c-property">n</span><span class="c-operator">=</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">-1</span> <span class="c-property">e1</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">old_inf</span><span class="c-operator">=</span><span class="c-number">1</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">两点和切方向构造抛物线2</span><span class="c-punct-section">]</span>
+<span class="c-identifier">d1</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">4.3504790072869195</span> <span class="c-number">5.355424242094159</span>
+<span class="c-identifier">d2</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">1.868143057485029</span> <span class="c-number">3.7854557801038027</span>
+<span class="c-identifier">d3</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">4.352314242631225</span> <span class="c-number">4.214161949232221</span>
+<span class="c-identifier">d4</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">3.337286708822514</span> <span class="c-number">3.5768929413161943</span>
+<span class="c-identifier">c1</span> <span class="c-punct">:</span> <span class="c-function">c_parab_tangents_d_d_d_d</span> <span class="c-identifier">d1</span> <span class="c-identifier">d3</span> <span class="c-identifier">d2</span> <span class="c-identifier">d4</span> <span class="c-punct-attr">#</span> <span class="c-attr-color">red</span>
+<span class="c-identifier">l1</span> <span class="c-punct">:</span> <span class="c-function">l_polar_d_c</span> <span class="c-identifier">d1</span> <span class="c-identifier">c1</span>
+<span class="c-identifier">l2</span> <span class="c-punct">:</span> <span class="c-function">l_polar_d_c</span> <span class="c-identifier">d2</span> <span class="c-identifier">c1</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">两点和切方向构造抛物线2</span><span class="c-punct-section">]</span>
+<span class="c-keyword">active</span> <span class="c-number">1</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">4.406071377756084</span><span class="c-punct">,</span><span class="c-number">5.658059704117477</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">4</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">compact</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">3.2544693899637207</span><span class="c-punct">,</span><span class="c-number">4.274599487468114</span> <span class="c-property">radius</span><span class="c-operator">=</span><span class="c-number">4</span> <span class="c-property">n</span><span class="c-operator">=</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">-1</span> <span class="c-property">e1</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">old_inf</span><span class="c-operator">=</span><span class="c-number">1</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">四点和一点处切方向</span><span class="c-punct-section">]</span>
+<span class="c-identifier">d1</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2.599027849151574</span> <span class="c-number">5.258880701847374</span>
+<span class="c-identifier">d2</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">4.510718277164978</span> <span class="c-number">4.572691765613854</span>
+<span class="c-identifier">d3</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">4.339993994402514</span> <span class="c-number">3.040499140508473</span>
+<span class="c-identifier">d4</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2.8618130746011152</span> <span class="c-number">2.48093703109771</span>
+<span class="c-identifier">d5</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">1.409317304351414</span> <span class="c-number">3.059447237290442</span>
+<span class="c-identifier">c1</span> <span class="c-punct">:</span> <span class="c-function">c_conic_4pt_tangent_d_d_d_d_d</span> <span class="c-identifier">d1</span> <span class="c-identifier">d2</span> <span class="c-identifier">d3</span> <span class="c-identifier">d4</span> <span class="c-identifier">d5</span>
+<span class="c-identifier">l1</span> <span class="c-punct">:</span> <span class="c-function">l_polar_d_c</span> <span class="c-identifier">d1</span> <span class="c-identifier">c1</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">四点和一点处切方向</span><span class="c-punct-section">]</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">3.883364119067277</span><span class="c-punct">,</span><span class="c-number">3.6692696241661906</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">4</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">三点和两点处切方向</span><span class="c-punct-section">]</span>
+<span class="c-identifier">d1</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">1.951998094927569</span> <span class="c-number">0.6759684681892395</span>
+<span class="c-identifier">d2</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2.39220647228894</span> <span class="c-number">-1.8833256959915161</span>
+<span class="c-identifier">d3</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">0.6748584124234764</span> <span class="c-number">-2.143048517405987</span>
+<span class="c-identifier">d4</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">4.240813194977289</span> <span class="c-number">1.3910580184310675</span>
+<span class="c-identifier">d5</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">3.8029781869581107</span> <span class="c-number">-2.4428877038881183</span>
+<span class="c-identifier">c1</span> <span class="c-punct">:</span> <span class="c-function">c_conic_3pt_2tangent_d_d_d_d_d</span> <span class="c-identifier">d1</span> <span class="c-identifier">d2</span> <span class="c-identifier">d3</span> <span class="c-identifier">d4</span> <span class="c-identifier">d5</span>
+<span class="c-identifier">l1</span> <span class="c-punct">:</span> <span class="c-function">l_polar_d_c</span> <span class="c-identifier">d1</span> <span class="c-identifier">c1</span>
+<span class="c-identifier">l2</span> <span class="c-punct">:</span> <span class="c-function">l_polar_d_c</span> <span class="c-identifier">d2</span> <span class="c-identifier">c1</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">三点和两点处切方向</span><span class="c-punct-section">]</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">2.994794179219291</span><span class="c-punct">,</span><span class="c-number">-0.2635507518425584</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">4</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">中心和三点</span><span class="c-punct-section">]</span>
+<span class="c-identifier">d1</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">5.5306999855667325</span> <span class="c-number">4.265158470720053</span>
+<span class="c-identifier">d2</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">8.308604804630287</span> <span class="c-number">6.816997635314241</span>
+<span class="c-identifier">d3</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">8.818289866195288</span> <span class="c-number">4.6716046296060085</span>
+<span class="c-identifier">d4</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2.7500767093562866</span> <span class="c-number">1.2636655531823635</span>
+<span class="c-identifier">c1</span> <span class="c-punct">:</span> <span class="c-function">c_conic_center3_d_d_d_d</span> <span class="c-identifier">d1</span> <span class="c-identifier">d2</span> <span class="c-identifier">d3</span> <span class="c-identifier">d4</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">中心和三点</span><span class="c-punct-section">]</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">5.309879447822613</span><span class="c-punct">,</span><span class="c-number">2.8300613185667025</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">5.967298958623284</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">1</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">geometry</span> <span class="c-section-name">四切线和其一切点</span><span class="c-punct-section">]</span>
+<span class="c-identifier">d1</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2.906178492949571</span> <span class="c-number">5.769254377111793</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">d2</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">7.506316225798449</span> <span class="c-number">5.849333932623267</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">l1</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d1</span> <span class="c-identifier">d2</span>
+<span class="c-identifier">d3</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2.355879921590664</span> <span class="c-number">5.666015885770321</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">d4</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">2.105305579903707</span> <span class="c-number">3.848951168358326</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">l2</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d3</span> <span class="c-identifier">d4</span>
+<span class="c-identifier">d5</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">3.4918085336875455</span> <span class="c-number">2.474276565015316</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">d6</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">5.259991022811295</span> <span class="c-number">2.133172534406185</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">l3</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d5</span> <span class="c-identifier">d6</span>
+<span class="c-identifier">d7</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">8.385201585182388</span> <span class="c-number">4.192811230197549</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">d8</span> <span class="c-punct">:</span> <span class="c-function">d_xy_f_f</span> <span class="c-number">7.014814240912066</span> <span class="c-number">3.20058187097311</span> <span class="c-punct-attr">#</span> <span class="c-attr-style">hidden</span>
+<span class="c-identifier">l4</span> <span class="c-punct">:</span> <span class="c-function">l_join_d_d</span> <span class="c-identifier">d7</span> <span class="c-identifier">d8</span>
+<span class="c-identifier">d9</span> <span class="c-punct">:</span> <span class="c-function">d_onl_l_f</span> <span class="c-identifier">l1</span> <span class="c-number">23.17681068021565</span>
+<span class="c-identifier">c1</span> <span class="c-punct">:</span> <span class="c-function">c_conic_4l_contact_l_l_l_l_d</span> <span class="c-identifier">l1</span> <span class="c-identifier">l2</span> <span class="c-identifier">l3</span> <span class="c-identifier">l4</span> <span class="c-identifier">d9</span>
+
+<span class="c-punct-section">[</span><span class="c-keyword-section">views</span> <span class="c-section-name">四切线和其一切点</span><span class="c-punct-section">]</span>
+<span class="c-keyword">view</span> <span class="c-property">mode</span><span class="c-operator">=</span><span class="c-identifier">projective</span> <span class="c-property">center</span><span class="c-operator">=</span><span class="c-number">5.876061117767048</span><span class="c-punct">,</span><span class="c-number">3.564448386483622</span> <span class="c-property">half_height</span><span class="c-operator">=</span><span class="c-number">7.002689754505233</span> <span class="c-property">proj</span><span class="c-operator">=</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">0</span><span class="c-punct">,</span><span class="c-number">1</span> <span class="c-property">grid</span><span class="c-operator">=</span><span class="c-identifier">full</span> <span class="c-property">axes</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">ticks</span><span class="c-operator">=</span><span class="c-number">0</span> <span class="c-property">horizon</span><span class="c-operator">=</span><span class="c-number">0</span>
+</code></pre>
+    </figure>
+    <p class="muted">Highlighting scopes follow the TextMate grammar in <code>editors/vscode/syntaxes/gmk3.tmLanguage.json</code> and are rendered with static HTML and CSS without JavaScript.</p>
+
+    <nav class="pager" aria-label="Example navigation">
+      <a href="../conic_ruler/">← Previous: Conic Ruler</a>
+      <a href="../construction/">Next: Conic Construction Problems →</a>
+    </nav>
+    <p><a href="../">Back to Examples</a> · <a href="../../gmk3_doc/">Explore GeoMKY 3 capabilities and architecture</a> · <a href="https://github.com/Duo-Star/gmk3/blob/master/examples/conic_birthday.gmk3" rel="noopener">View original file on GitHub</a></p>
+  </main>
+
+  <footer class="site-footer">
+    <nav aria-label="Footer navigation">
+      <a href="../../">Home</a>
+      <a href="../../gmk3_doc/">GMK3 Docs</a>
+      <a href="../../examples/">Examples</a>
+      <a href="../../history/">History &amp; Archive</a>
+      <a href="https://gmk3.mduo.cloud/" rel="noopener">GMK3 Online</a>
+      <a href="https://github.com/Duo-Star/gmk3" rel="noopener">GMK3 Source</a>
+      <a href="https://github.com/Duo-Star/gmk1" rel="noopener">GMK1 Archive</a>
+      <a href="https://github.com/Duo-Star/gmk2" rel="noopener">GMK2 Archive</a>
+    </nav>
+    <p>geomky.cloud is the official information source for the GeoMKY series, maintained by Duo / Duo-Star. Last updated: 2026-12-19.</p>
+    <p>Example source comes from the GMK3 repository <code>examples/</code> under the MIT license; see the repository <code>LICENSE</code> for the exact terms.</p>
+  </footer>
+</body>
+</html>

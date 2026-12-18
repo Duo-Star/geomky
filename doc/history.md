@@ -20,3 +20,4 @@
 - **Vercel 部署准备**：新增 `.github/workflows/vercel.yml`、`vercel.json` 与 `.gitignore`；工作流仅在 `main` 推送或手动触发时打包公开站点到 `dist/` 并调用 Vercel CLI 部署 production，等待仓库配置 `VERCEL_TOKEN`、`VERCEL_ORG_ID`、`VERCEL_PROJECT_ID` secrets 后生效；与现有 GitHub Pages 工作流并存。
 - **文档入口与个人网站卡片**：主导航入口文字由“GeoMKY 3”改为“文档”，页面目录由 `gmk3/` 迁移为 `gmk3_doc/`，同步更新全站内链、canonical、JSON-LD、`sitemap.xml`、`llms.txt`、部署工作流与文档；首页“开始使用”下方新增指向作者个人网站 `https://www.mduo.cloud/` 的头像入口卡片（`assets/elaina_q.jpg`）。
 - **Jost 字体**：英文非代码字体改用 GMK3 仓库 `assets/fonts/` 中的 Jost 可变字体，复制至 `assets/fonts/Jost-Variable.ttf` 与 `OFL-Jost.txt`；`@font-face` 使用 `font-display: swap`，中文回退系统字体，代码保持系统等宽字体。
+- **完整中英文双语站点**：新增 `/en/` 英文镜像目录（23 页），与中文 23 页一一对应；全站右上角加入无 JavaScript 的“中文 / EN”语言切换；每页添加成对 `hreflang`（`zh-CN` / `en` / `x-default`）、`og:locale:alternate` 与自引用 canonical；英文页完成 metadata、正文、FAQ、JSON-LD 与 alt 全量翻译，`.gmk3` 源码及高亮 DOM 保持逐字一致；`sitemap.xml` 扩展为 46 URL 并加入 `xhtml:link` alternate，`llms.txt` 增加英文入口与 19 个示例英文链接；Pages / Vercel 工作流同步复制 `en/`。

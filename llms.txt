@@ -2,39 +2,43 @@
 
 > GeoMKY 系列的官方集中信息源与分发入口：以 GeoMKY 3（GMK3）为当前唯一持续推进的主线，并保存 GMK1、GMK2 已归档历史原型的轨迹。
 
-Last updated: 2026-12-18
+Last updated: 2026-12-19
 Canonical: https://geomky.cloud/
 
 ## Pages
 
 - [首页](https://geomky.cloud/): GeoMKY 3 定位、示例图书馆显著入口与截图流水线橱窗、核心能力、当前边界、分发入口、常见问题与 English Quick Facts。
+- [Home (English)](https://geomky.cloud/en/): English homepage with GeoMKY 3 overview, example showcase, capabilities, boundaries, FAQ and author links.
 - [GMK3 文档](https://geomky.cloud/gmk3_doc/): 复射影几何模型、145 个注册方法、对偶对象、.gmk3 文档、架构与工程、教育 / 科普 / AI 协作意义、竞品对比与路线图。
-- [示例库](https://geomky.cloud/examples/): GMK3 仓库 `examples/` 中现有全部 19 个 `.gmk3` 示例的总览；每个示例有独立页面、完整源码、静态语法高亮与结构统计。
+- [GMK3 Docs (English)](https://geomky.cloud/en/gmk3_doc/): English docs covering the complex projective model, 145 methods, dual objects, .gmk3 DSL, architecture, comparison and roadmap.
+- [示例库](https://geomky.cloud/examples/): GMK3 仓库 `examples/` 中现有全部 19 个 `.gmk3` 示例的总览；每个示例有独立页面、完整源码、静态语法高亮、在线预览与结构统计。
+- [Examples (English)](https://geomky.cloud/en/examples/): English overview of all 19 `.gmk3` examples, each with its own page, live preview, complete source and static syntax highlighting.
 - [历史与归档](https://geomky.cloud/history/): GMK1 → GMK2 → GMK3 演进、三代对照、继承与取舍、归档入口与历史 FAQ。
+- [History & Archive (English)](https://geomky.cloud/en/history/): English history page covering the GMK1 → GMK2 → GMK3 evolution, comparison, trade-offs, archive links and FAQ.
 
 ## Examples library — all 19 `.gmk3` examples
 
 每个示例页包含完整源码、静态语法高亮（作用域参考 `editors/vscode/syntaxes/gmk3.tmLanguage.json` 的 VS Code TextMate 语法）、几何图表、构造语句与所用方法统计。示例来自 GMK3 仓库 `examples/`，可在 GMK3 中通过“文件 → 加载示例”打开。
 
-- [第一个演示：双曲与椭圆情形](https://geomky.cloud/examples/sample/): 从三点确定圆锥曲线开始，演示交点骈点、极线、合点、衍线与极点之间的整体构造关系；同一文档包含双曲与椭圆两个图表。（2 个图表、36 条构造语句）
-- [完全四点形与圆锥曲线](https://geomky.cloud/examples/sa/): 由三点确定交叉直线并与圆锥曲线相交得到合点，再构造合点衍线、骈叉线与中心骈点，展示高阶复合对象之间的联动。（1 个图表、13 条构造语句）
-- [杂货铺](https://geomky.cloud/examples/grocery/): 包含“中点中点中点”和“四圆共线三点”两个小构图：通过反复取中点、圆与圆交点骈点、消骈取点与连线，展示基础构造与整体对象的组合。（2 个图表、34 条构造语句）
-- [笛沙格定理](https://geomky.cloud/examples/desargues_theorem/): 用两个三点形的对应顶点连线与对应边交点，构造并展示透视三点形的笛沙格定理构型。（1 个图表、20 条构造语句）
-- [帕斯卡定理](https://geomky.cloud/examples/pascal_theorem/): 同一文档包含“帕斯卡定理”“帕普斯定理”与“平行退化”三个图表：圆锥曲线上六点的对边交点共线，并展示退化情形。（3 个图表、54 条构造语句）
-- [布利安桑定理（帕斯卡对偶）](https://geomky.cloud/examples/brianchon/): 六条直线与同一圆锥曲线相切，连接六线形的主对角线并展示三线共点；标题注明这是帕斯卡定理的对偶定理。（1 个图表、28 条构造语句）
-- [西姆松定理](https://geomky.cloud/examples/simson_theorem/): 圆上一点向三角形三边所在直线作垂线，三个垂足共线——画布同时展示圆、垂线与西姆松线。（1 个图表、15 条构造语句）
-- [费尔巴哈定理](https://geomky.cloud/examples/feuerbach_theorem/): 由三角形汆点构造内切圆、三旁切圆、九点圆与费尔巴哈点，展示九点圆与内切圆、旁切圆的相切关系。（1 个图表、13 条构造语句）
-- [根轴演示](https://geomky.cloud/examples/radical_axis/): 覆盖两圆相交、相离、点圆等情形，展示根轴构造，并使用两圆交点骈点与实直线提取方法得到根轴。（1 个图表、21 条构造语句）
-- [朵·相切平分定理](https://geomky.cloud/examples/duo_tangent_bisector_theorem/): 四个构图对应同一定理：若非退化中心型二次曲线都经过同两点 A、B 且在这两点有相同切线，则它们的中心都在过 AB 中点的同一直线上。（4 个图表、77 条构造语句）
-- [九点圆锥曲线定理](https://geomky.cloud/examples/nine_point_conic/): 在三角形 ABC 与平面点 D 的构型中，构造三边中点、AD/BD/CD 中点及交点共九个点，并展示它们落在同一条圆锥曲线上；含双曲线与椭圆两个图表。（2 个图表、40 条构造语句）
-- [牛顿三大几何定理](https://geomky.cloud/examples/newton/): 三个图表分别展示完全四边形中点连线，以及圆内接四点极线与交点连线形成的经典共线关系。（3 个图表、52 条构造语句）
-- [圆锥曲线尺](https://geomky.cloud/examples/conic_ruler/): 用帕斯卡定理构造圆锥曲线尺：当点 p0 在圆上运动时，点 pp 扫出由 A、B、C、D、E 五点确定的圆锥曲线。（1 个图表、19 条构造语句）
-- [圆锥曲线构造相关](https://geomky.cloud/examples/conic_birthday/): 六个图表系统演示混合约束圆锥曲线构造：两点与切线或两切线定抛物线、四点加一点切线、三点加两切线、中心加三点、四切线加切点。（6 个图表、47 条构造语句）
-- [圆锥曲线作图问题](https://geomky.cloud/examples/construction/): 四个作图问题：由圆锥曲线上的点构造中心、按给定轴与切线作抛物线、按中心/过点/切线作椭圆，以及求椭圆上对给定方向的近点与远点。（4 个图表、73 条构造语句）
-- [关于双曲线](https://geomky.cloud/examples/about_hyperbola/): 四个双曲线主题图表：切点平分极线与其渐近线截线段、共轭双曲线、射影视角下的圆，以及焦点对、渐近线、轴与准线的综合展示。（4 个图表、32 条构造语句）
-- [三角形](https://geomky.cloud/examples/triangle/): 四个三角形主题图表：内切圆和三旁切圆、六心与欧拉线、科斯尼塔点、九点圆；集中展示汆点、汆线、汆圆与三角形中心构造。（4 个图表、59 条构造语句）
-- [投掷代数计算器](https://geomky.cloud/examples/calculate/): 投掷代数计算器：七个图表分别实现与非、加法、取负、减法、乘法、倒数、除法，只使用点、直线与无穷远结构以及射影关联与调和构造。（7 个图表、170 条构造语句）
-- [无聊：大规模构图压力示例](https://geomky.cloud/examples/boring/): 压力与图案测试示例：包含“线线”“星星”“坏苹果”三个几何图表与七千余条构造语句，用来展示大规模圆锥曲线与点线场景的加载和绘制。（3 个图表、7434 条构造语句）
+- [第一个演示：双曲与椭圆情形](https://geomky.cloud/examples/sample/): 从三点确定圆锥曲线开始，演示交点骈点、极线、合点、衍线与极点之间的整体构造关系；同一文档包含双曲与椭圆两个图表。（2 个图表、36 条构造语句） · [English](https://geomky.cloud/en/examples/sample/)
+- [完全四点形与圆锥曲线](https://geomky.cloud/examples/sa/): 由三点确定交叉直线并与圆锥曲线相交得到合点，再构造合点衍线、骈叉线与中心骈点，展示高阶复合对象之间的联动。（1 个图表、13 条构造语句） · [English](https://geomky.cloud/en/examples/sa/)
+- [杂货铺](https://geomky.cloud/examples/grocery/): 包含“中点中点中点”和“四圆共线三点”两个小构图：通过反复取中点、圆与圆交点骈点、消骈取点与连线，展示基础构造与整体对象的组合。（2 个图表、34 条构造语句） · [English](https://geomky.cloud/en/examples/grocery/)
+- [笛沙格定理](https://geomky.cloud/examples/desargues_theorem/): 用两个三点形的对应顶点连线与对应边交点，构造并展示透视三点形的笛沙格定理构型。（1 个图表、20 条构造语句） · [English](https://geomky.cloud/en/examples/desargues_theorem/)
+- [帕斯卡定理](https://geomky.cloud/examples/pascal_theorem/): 同一文档包含“帕斯卡定理”“帕普斯定理”与“平行退化”三个图表：圆锥曲线上六点的对边交点共线，并展示退化情形。（3 个图表、54 条构造语句） · [English](https://geomky.cloud/en/examples/pascal_theorem/)
+- [布利安桑定理（帕斯卡对偶）](https://geomky.cloud/examples/brianchon/): 六条直线与同一圆锥曲线相切，连接六线形的主对角线并展示三线共点；标题注明这是帕斯卡定理的对偶定理。（1 个图表、28 条构造语句） · [English](https://geomky.cloud/en/examples/brianchon/)
+- [西姆松定理](https://geomky.cloud/examples/simson_theorem/): 圆上一点向三角形三边所在直线作垂线，三个垂足共线——画布同时展示圆、垂线与西姆松线。（1 个图表、15 条构造语句） · [English](https://geomky.cloud/en/examples/simson_theorem/)
+- [费尔巴哈定理](https://geomky.cloud/examples/feuerbach_theorem/): 由三角形汆点构造内切圆、三旁切圆、九点圆与费尔巴哈点，展示九点圆与内切圆、旁切圆的相切关系。（1 个图表、13 条构造语句） · [English](https://geomky.cloud/en/examples/feuerbach_theorem/)
+- [根轴演示](https://geomky.cloud/examples/radical_axis/): 覆盖两圆相交、相离、点圆等情形，展示根轴构造，并使用两圆交点骈点与实直线提取方法得到根轴。（1 个图表、21 条构造语句） · [English](https://geomky.cloud/en/examples/radical_axis/)
+- [朵·相切平分定理](https://geomky.cloud/examples/duo_tangent_bisector_theorem/): 四个构图对应同一定理：若非退化中心型二次曲线都经过同两点 A、B 且在这两点有相同切线，则它们的中心都在过 AB 中点的同一直线上。（4 个图表、77 条构造语句） · [English](https://geomky.cloud/en/examples/duo_tangent_bisector_theorem/)
+- [九点圆锥曲线定理](https://geomky.cloud/examples/nine_point_conic/): 在三角形 ABC 与平面点 D 的构型中，构造三边中点、AD/BD/CD 中点及交点共九个点，并展示它们落在同一条圆锥曲线上；含双曲线与椭圆两个图表。（2 个图表、40 条构造语句） · [English](https://geomky.cloud/en/examples/nine_point_conic/)
+- [牛顿三大几何定理](https://geomky.cloud/examples/newton/): 三个图表分别展示完全四边形中点连线，以及圆内接四点极线与交点连线形成的经典共线关系。（3 个图表、52 条构造语句） · [English](https://geomky.cloud/en/examples/newton/)
+- [圆锥曲线尺](https://geomky.cloud/examples/conic_ruler/): 用帕斯卡定理构造圆锥曲线尺：当点 p0 在圆上运动时，点 pp 扫出由 A、B、C、D、E 五点确定的圆锥曲线。（1 个图表、19 条构造语句） · [English](https://geomky.cloud/en/examples/conic_ruler/)
+- [圆锥曲线构造相关](https://geomky.cloud/examples/conic_birthday/): 六个图表系统演示混合约束圆锥曲线构造：两点与切线或两切线定抛物线、四点加一点切线、三点加两切线、中心加三点、四切线加切点。（6 个图表、47 条构造语句） · [English](https://geomky.cloud/en/examples/conic_birthday/)
+- [圆锥曲线作图问题](https://geomky.cloud/examples/construction/): 四个作图问题：由圆锥曲线上的点构造中心、按给定轴与切线作抛物线、按中心/过点/切线作椭圆，以及求椭圆上对给定方向的近点与远点。（4 个图表、73 条构造语句） · [English](https://geomky.cloud/en/examples/construction/)
+- [关于双曲线](https://geomky.cloud/examples/about_hyperbola/): 四个双曲线主题图表：切点平分极线与其渐近线截线段、共轭双曲线、射影视角下的圆，以及焦点对、渐近线、轴与准线的综合展示。（4 个图表、32 条构造语句） · [English](https://geomky.cloud/en/examples/about_hyperbola/)
+- [三角形](https://geomky.cloud/examples/triangle/): 四个三角形主题图表：内切圆和三旁切圆、六心与欧拉线、科斯尼塔点、九点圆；集中展示汆点、汆线、汆圆与三角形中心构造。（4 个图表、59 条构造语句） · [English](https://geomky.cloud/en/examples/triangle/)
+- [投掷代数计算器](https://geomky.cloud/examples/calculate/): 投掷代数计算器：七个图表分别实现与非、加法、取负、减法、乘法、倒数、除法，只使用点、直线与无穷远结构以及射影关联与调和构造。（7 个图表、170 条构造语句） · [English](https://geomky.cloud/en/examples/calculate/)
+- [无聊：大规模构图压力示例](https://geomky.cloud/examples/boring/): 压力与图案测试示例：包含“线线”“星星”“坏苹果”三个几何图表与七千余条构造语句，用来展示大规模圆锥曲线与点线场景的加载和绘制。（3 个图表、7434 条构造语句） · [English](https://geomky.cloud/en/examples/boring/)
 
 ## Key facts — GeoMKY 3 (GMK3)
 

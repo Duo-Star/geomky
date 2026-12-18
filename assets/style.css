@@ -20,7 +20,7 @@
   --on-accent-soft: #3b0a20;
   --link: #387478;
   --code-bg: #f1ece1;
-  --max: 860px;
+  --max: 989px;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -121,6 +121,19 @@ main {
   max-width: var(--max);
   margin: 0 auto;
   padding: 36px 24px 60px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.lang-switch [aria-current="true"] {
+  color: var(--text);
+  font-weight: 600;
 }
 
 .breadcrumb {

@@ -27,9 +27,10 @@ jobs:
           rm -rf dist
           mkdir -p dist
           cp index.html robots.txt sitemap.xml llms.txt vercel.json dist/
-          cp -R assets gmk3_doc examples history dist/
+          cp -R assets gmk3_doc examples history en dist/
           test -f dist/index.html
           test -f dist/gmk3_doc/index.html
+          test -f dist/en/index.html
           test -f dist/examples/index.html
           test -f dist/history/index.html
           test -f dist/assets/style.css
