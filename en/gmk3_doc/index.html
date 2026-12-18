@@ -135,7 +135,6 @@
         </tbody>
       </table>
     </div>
-    <p class="muted">Capabilities and status above are based on the GMK3 repository documentation; last verified: 2026-12-19.</p>
 
     <h2 id="problem">What Problem It Solves</h2>
     <p>Traditional dynamic geometry software often takes the Euclidean plane as its default world, then treats parallelism, tangency, complex intersections, coincidences and objects at infinity as cases requiring extra checks. This leads to recurring user-facing issues:</p>
@@ -247,7 +246,7 @@
     <p>The canvas, object list, action bar and code page share one document model. Presentation state such as selection, highlight and filtering is not written into the DSL. The code page supports full .gmk3 editing and automatic apply, showing structured line/column diagnostics on parse failure; document-level undo / redo lives in memory only and is not written into .gmk3.</p>
 
     <h3 id="example-dsl">Example Library: 19 Real .gmk3 Examples</h3>
-    <p>All <strong>19 .gmk3 examples</strong> currently in the GMK3 repository <code>examples/</code> are collected in the <a href="../examples/">Example Library</a>: each has its own page with the complete source and static syntax highlighting, with scopes following the VS Code TextMate grammar in <code>editors/vscode/syntaxes/gmk3.tmLanguage.json</code>; pure HTML / CSS, no JavaScript, and the text can be copied directly.</p>
+    <p>All <strong>19 .gmk3 examples</strong> currently in the GMK3 repository <code>examples/</code> are collected in the <a href="../examples/">Example Library</a>: each has its own page with the complete source and syntax highlighting, which can be copied directly or opened in GMK3 via “File → Load Example”.</p>
     <p>From classic theorems to conic constructions and projective computation:</p>
     <div class="grid">
       <article class="card">
@@ -300,8 +299,8 @@
     <ul>
       <li><strong>UI/core layering</strong>: the core document, session and export frames do not depend on egui; the UI shell stays in the application layer;</li>
       <li><strong>Rust / egui / wgpu</strong>: source targets desktop (Linux / Windows / macOS), Web (wasm / Trunk) and Android;</li>
-      <li><strong>Examples and fonts</strong>: examples are embedded at compile time via <code>build.rs</code>; the Latin font is embedded, while Chinese uses system font fallback on desktop and Android; wasm Chinese font coverage depends on the runtime environment;</li>
-      <li><strong>Image pipeline</strong>: PNG offscreen rendering and encoding are implemented and currently consumed by the overview preview matrix; file save, download and share flows are not yet wired up.</li>
+      <li><strong>Examples and fonts</strong>: examples are embedded at compile time and need no files at runtime; the Latin font is embedded while Chinese uses system font fallback;</li>
+      <li><strong>Image export</strong>: PNG offscreen rendering is used for overview previews; file save, download and share flows are not yet wired up.</li>
     </ul>
 
     <h2 id="significance">Significance for Education, Outreach, AI Collaboration and Geometry Exploration</h2>
@@ -376,7 +375,6 @@
     <p>GMK3 does not aim to “surpass GeoGebra in every feature count”. It chooses a narrower route: making projective geometry and conics a unified, stable, text-reproducible, program-readable interactive environment.</p>
 
     <h2 id="roadmap">Development Progress and Roadmap</h2>
-    <p class="muted">The status below is based on GMK3 repository documentation; last verified: 2026-12-19.</p>
 
     <h3>Already in Place</h3>
     <ul>

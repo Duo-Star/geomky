@@ -224,7 +224,6 @@
     </section>
 
     <h2 id="at-a-glance">30 秒了解 GeoMKY 3</h2>
-    <p class="muted">以下能力统计与状态依据 GMK3 仓库开发文档，最后核对：2026-12-18。</p>
     <ul class="facts">
       <li>
         <strong>它是什么</strong>
@@ -299,7 +298,7 @@
       <article class="card">
         <h3>三端与实现</h3>
         <p>GMK3 使用 Rust 2024 编写，界面基于 egui / eframe / egui-wgpu 0.38，画布由 wgpu 30 渲染。源码面向桌面（Linux / Windows / macOS）、Web（wasm，使用 Trunk）与 Android 构建。</p>
-        <p>核心文档、解算与导出帧不依赖 egui 界面框架。示例在编译期内嵌，运行时不需要读取文件；PNG 离屏渲染与编码管线已用于总览预览。</p>
+        <p>核心文档、解算与导出帧不依赖 egui 界面框架。示例在编译期内嵌，运行时不需要读取文件；PNG 离屏渲染已用于总览预览。</p>
       </article>
     </div>
 
@@ -322,7 +321,6 @@
     <p><a href="gmk3_doc/#architecture">在 GMK3 深页阅读完整架构说明</a></p>
 
     <h2 id="progress">开发进展与当前边界</h2>
-    <p class="muted">以下状态依据 GMK3 仓库开发文档，最后核对：2026-12-18。</p>
 
     <h3>已落地的主要能力</h3>
     <ul>
@@ -331,7 +329,7 @@
       <li>.gmk3 解析、诊断、序列化、注释往返，代码页编辑与对象列表注释 / 数值编辑；</li>
       <li>操作栏、自动建点、取消回滚、构造待定条，以及属性栏中的构造解释；</li>
       <li>四主题、中英双语、文档级内存撤销 / 重做；</li>
-      <li>示例编译期内嵌；PNG 离屏渲染、编码与总览缩略图，视图导出预设可随 .gmk3 往返；</li>
+      <li>示例编译期内嵌；PNG 离屏渲染用于总览预览，视图导出预设可随 .gmk3 往返；</li>
       <li>面向桌面、Web 与 Android 的构建配置与平台适配层。</li>
     </ul>
 
@@ -456,7 +454,7 @@
         <li>Status: actively developed; GMK3 is a construction and visualization environment, not a theorem prover.</li>
         <li>Mathematical model: complex projective plane CP² with homogeneous coordinates, the line at infinity, and the circular points I and J. Constructions are total: degenerate, complex, imaginary, and zero objects are valid results that remain available to downstream constructions.</li>
         <li>Core abstractions: first-class composite objects such as DuDot (an unordered pair of points), CrossLine (a pair of lines), TriDot, TriLine, TriCircle, QuDot, and DuCrossLine, with point–line duality built into the object model.</li>
-        <li>Scale: 145 registered geometric construction methods (including 13 argument-order UI variants; as of the repository documentation dated 2026-12-18), covering conic constructions, polarity, tangents, centers, incircles/excircles, nine-point circle, inversion, symmetry, and more.</li>
+        <li>Scale: 145 registered geometric construction methods (including 13 argument-order UI variants; as of 2026-12-19), covering conic constructions, polarity, tangents, centers, incircles/excircles, nine-point circle, inversion, symmetry, and more.</li>
         <li>Document format: <code>.gmk3</code>, a human-readable text DSL that serves as the single source of truth for the canvas, object list, action bar, and code editor. A document can contain multiple geometry sheets, multiple views, annotations, and style attributes.</li>
         <li>Interaction: projective canvas with tilt/rotation and a compact disk view for directions; multi-sheet and multi-view workflows; action bar with multi-step construction; Chinese and English UI; four themes.</li>
         <li>Implementation: Rust 2024, egui/eframe/egui-wgpu 0.38, wgpu 30; source targets desktop (Linux/Windows/macOS), WebAssembly, and Android.</li>

@@ -231,7 +231,6 @@
     </section>
 
     <h2 id="at-a-glance">GeoMKY 3 in 30 Seconds</h2>
-    <p class="muted">Capability statistics and status below are based on the GMK3 repository documentation; last verified: 2026-12-19.</p>
     <ul class="facts">
       <li>
         <strong>What it is</strong>
@@ -306,7 +305,7 @@
       <article class="card">
         <h3>Three platforms and implementation</h3>
         <p>GMK3 is written in Rust 2024; the UI uses egui / eframe / egui-wgpu 0.38 and the canvas renders with wgpu 30. The source targets desktop (Linux / Windows / macOS), Web (wasm with Trunk) and Android.</p>
-        <p>The core document, solver and export frames do not depend on the egui UI framework. Examples are embedded at compile time and need no filesystem at runtime; a PNG offscreen rendering and encoding pipeline is already used for overview previews.</p>
+        <p>The core document, solver and export frames do not depend on the egui UI framework. Examples are embedded at compile time and need no filesystem at runtime; PNG offscreen rendering is used for overview previews.</p>
       </article>
     </div>
 
@@ -338,7 +337,7 @@
       <li>.gmk3 parsing, diagnostics, serialization and comment round-tripping; code page editing and in-place comment / numeric editing in the object list;</li>
       <li>Action bar, automatic point creation, cancel/rollback, pending-construction bar and construction explanations in the properties panel;</li>
       <li>Four themes, Chinese/English UI, document-level in-memory undo / redo;</li>
-      <li>Compile-time embedded examples; PNG offscreen rendering, encoding and overview thumbnails, with view export presets round-tripping in .gmk3;</li>
+      <li>Compile-time embedded examples; PNG offscreen rendering for overview previews, with view export presets round-tripping in .gmk3;</li>
       <li>Build configuration and platform adaptation layers for desktop, Web and Android.</li>
     </ul>
 

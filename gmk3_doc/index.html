@@ -128,7 +128,6 @@
         </tbody>
       </table>
     </div>
-    <p class="muted">以上能力与状态依据 GMK3 仓库开发文档，最后核对：2026-12-18。</p>
 
     <h2 id="problem">它要解决什么问题</h2>
     <p>传统动态几何软件往往以欧氏平面为默认世界，再把平行、相切、虚交点、重合、无穷远当成需要额外判断的情况。于是用户会看到一些反复出现的体验问题：</p>
@@ -240,7 +239,7 @@
     <p>画布、对象列表、操作栏和代码页共享同一份文档模型。选中、高亮、筛选等表现状态不写入 DSL。代码页支持完整 .gmk3 编辑与自动应用，解析失败时显示带行列的结构化诊断；文档级撤销 / 重做只保存在内存中，不写入 .gmk3。</p>
 
     <h3 id="example-dsl">示例库：19 个真实 .gmk3 示例</h3>
-    <p>GMK3 仓库 <code>examples/</code> 中现有的全部 <strong>19 个 .gmk3 示例</strong>都已收录到<a href="../examples/">示例库</a>：每个示例都有独立页面，保留完整源码与静态语法高亮，作用域参考仓库 <code>editors/vscode/syntaxes/gmk3.tmLanguage.json</code> 的 VS Code TextMate 语法；纯 HTML / CSS，不依赖 JavaScript，文本可直接复制。</p>
+    <p>GMK3 仓库 <code>examples/</code> 中现有的全部 <strong>19 个 .gmk3 示例</strong>都已收录到<a href="../examples/">示例库</a>：每个示例都有独立页面，保留完整源码与语法高亮，可直接复制阅读，也可在 GMK3 中通过“文件 → 加载示例”打开。</p>
     <p>从经典定理到圆锥曲线构造与射影计算：</p>
     <div class="grid">
       <article class="card">
@@ -293,8 +292,8 @@
     <ul>
       <li><strong>界面与核心分层</strong>：核心文档、会话与导出帧不依赖 egui；界面壳层集中在应用层；</li>
       <li><strong>Rust / egui / wgpu</strong>：源码面向桌面（Linux / Windows / macOS）、Web（wasm / Trunk）与 Android；</li>
-      <li><strong>示例与字体</strong>：示例通过 <code>build.rs</code> 编译期内嵌；拉丁字体内嵌，中文在桌面与 Android 走系统字体回退；wasm 中文字体覆盖依赖运行环境；</li>
-      <li><strong>图片管线</strong>：PNG 离屏渲染与编码已实现，当前消费方是总览预览矩阵；文件保存、下载与分享入口尚未接入。</li>
+      <li><strong>示例与字体</strong>：示例在编译期内嵌，运行时无需读取文件；拉丁字体内嵌，中文使用系统字体回退；</li>
+      <li><strong>图片导出</strong>：PNG 离屏渲染已用于总览预览；文件保存、下载与分享入口尚未接入。</li>
     </ul>
 
     <h2 id="significance">对教育、科普、AI 协作与几何探索的意义</h2>
@@ -369,7 +368,6 @@
     <p>GMK3 不追求“功能数量上全面超过 GeoGebra”。它选择的是一条更窄的路线：把射影几何与圆锥曲线做成统一、稳定、可文本复现、可被程序读取的交互环境。</p>
 
     <h2 id="roadmap">开发进展与路线图</h2>
-    <p class="muted">以下状态依据 GMK3 仓库开发文档，最后核对：2026-12-18。</p>
 
     <h3>已落地</h3>
     <ul>
